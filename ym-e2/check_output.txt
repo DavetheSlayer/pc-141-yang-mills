@@ -1,0 +1,10 @@
+[PASS] 0. Certified rational brackets for e and pi (pure Fraction)
+[PASS] 1. Exact antiderivative polynomials Q_3(x) and Q_4(x)
+[PASS] 2. Lemmas 2.1-2.3 polynomial/trigonometric/quadratic identities
+[PASS] 3. Theorem 1: 3/5 correlation inequality & diagonal-only chain
+[PASS] 4. Theorem 2: C_CF beats #6421 Eq(6) by 3.69x-6.22x; C_MS < 985/1000 (>7.309x)
+[PASS] 5. Theorem 3: Time-translation-invariant centroid (>31x to >20,000x) & Blaschke
+[PASS] 6. Theorem 4: Spectral-weight constant < 9/500 & gap-enhanced monotonicity
+[PASS] 7. Negative controls: 6/6 failed perturbed claims as required
+
+ALL_CHECKS_PASSED (elapsed: 7ms, pure Fraction, zero floats)
