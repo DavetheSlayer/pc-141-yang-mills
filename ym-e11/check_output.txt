@@ -1,0 +1,17 @@
+[Theorem 1] Vertex-cover flux-subgroup bounds, discrete theta-sectors & Parseval sum rule
+  PASS: All 64 flux subsets classified (tau counts {0:1, 1:22, 2:40, 3:1});
+        electric (tau=1, exp 2, L^4), magnetic (tau=2, exp 4, L^16), 5-flux (tau=2);
+        exact discrete theta-sector projection algebra & Parseval sum rule certified.
+[Theorem 2] Universal all-coupling single-face extremum across compact simple Lie groups
+  PASS: Z_2, unit-disk Z_3 (including outside Delta_3), unit-disk Z_4 (Pythagorean triples),
+        exact Z_2 x Z_2 factorization, and general Z_m scales all certified in exact rationals.
+[Theorem 3] 10-face closed-chain gap, exact D=78, Fuss-Catalan bound & sharp asymptotics
+  PASS: Exact D=78 (vs 132), D_face=18, Delta=20; 10-face gap certified (size 6 & 10 exist);
+        rho = 19^19/18^18 < 503/10; domain 5/503 vs 1/800 (>7.95x wider);
+        remainder at eta=1/1000 is > 3.65e10x sharper than #6411 Eq. (13).
+[Theorem 4] Signed-integral Wilson-endpoint transfer, finite-t enclosure & reverse transfer
+  PASS: Signed-integral gap 3/2 > #6411 cap 1 certified for gamma=-1/2;
+        finite-t spectral-weight enclosure & reverse-transfer identity certified.
+[Negative Controls] Verifying 8 hypothesis-perturbation rejections
+  PASS: 8/8 negative controls cleanly detected hypothesis violations.
+ALL_CHECKS_PASSED (exact Fraction arithmetic, 0 floats, 8/8 negative controls, elapsed=0.5259s)
