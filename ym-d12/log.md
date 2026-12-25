@@ -1,0 +1,11 @@
+# PC-141 · YM-D12 Research & Audit Log
+
+- **2026-12-25 (Startup):** Initialized fresh `rmpr4-alpha` `4.0.0-alpha.5` project in `/workspace/yang-mills/rmpr4/pc141/ym-d12/` (manifest `daafd06fbc9c2e38e8cfe054d60d728158f5157ac1e3eaf255bfaa9e15e1f627`). Inspected `feeds/yangmills.json`, `GhostBoxSource.lean`, `ghost-box-cutoff.json`, and Physics Commons issues `#4275`, `#4435`, `#4807` (confirmed no newer YM-D12 issues exist). Verified zero overlap with `ym-d8/`.
+- **2026-12-25 (Derivations):**
+  - Derived canonical edge weights $w_{ij}(\mathbf{a})$ and universal polynomial identities ($\sum w_{ij} = \sum w_{ij} d_{ij}^2 = 0$, $\sum w_{ij} d_{ij}^4 = 10$), arbitrary-knot $C_\infty(\mathbf{a})$, confluent limits $(0,0,1,1)$ and $(0,0,1,2)$, arbitrary-polarization-angle $I_2(\mathbf{a}), I_4(\mathbf{a})$, exact universal collapse $I_4(\mathbf{a}) = 2 I_2(\mathbf{a}) + 4/3$, and longitudinal $\log 2$ cancellation $C_\infty^{\mathrm{long}}(0,1,2,3) = 2 - \frac{9}{4}\log 3$. Independently cross-checked $I_2, I_4$ at $(0,1,2,3)$ by direct 4D polar momentum-space quadrature (agreement to $5.3\times 10^{-9}$ and $9.7\times 10^{-7}$).
+  - Derived exact all-order $f_k, d_k$, 5th-order integer recurrence, Gevrey-1 envelope, and universal general-knot sign theorem ($d_0(\mathbf{a}) > 0, d_1(\mathbf{a}) < 0$).
+  - Discovered and proved 3-line concave-quadratic global maximum $\sup_{\mathbb{R}^4} g(k) = 1/16$ and $O(3)_\perp$-averaged bound $g_{\mathrm{avg}} \le 1/80$ ($320/9\times$ tighter exterior bound than `#4807`).
+- **2026-12-25 (Adversarial Audit & Verification):**
+  - First run of `verify_certificate.py` caught an over-optimistic sign assumption in the draft Gevrey-1 upper envelope at odd $k = 1$; tightened and proved the exact two-sided envelope showing $(-1)^k f_k < 16/15$ strictly for all $k \ge 1$, and updated `NC-5` accordingly.
+  - Bumped artanh log series from $K=180$ to $K=190$ so $C_{64}$ achieves width $4.67 \times 10^{-111} < 10^{-110}$.
+  - Final run: `python3 verify_certificate.py` → `ALL_CHECKS_PASSED in 1797 ms` (exit 0); `python3 -O verify_certificate.py` → exit 2. All 5 deliverables (`proof.md`, `verify_certificate.py`, `check_output.txt`, `RESULTS.md`, `log.md`) verified on disk.

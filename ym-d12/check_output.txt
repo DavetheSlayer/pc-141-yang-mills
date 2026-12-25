@@ -1,0 +1,11 @@
+=== PC-141 YM-D12 Exact-Rational Certificate Verifier ===
+[PASS] Check 1 (Theorem 1): Arbitrary knots (8 sets), universal polarization law I4 = 2*I2 + 4/3, longitudinal collapse 2 - (9/4) log 3, confluent limits.
+[PASS] Check 2 (Theorem 2): F_*(z) (12 pts), d_0..d_45, 5th-order recurrence, Gevrey-1 envelope, remainder dominance (833213/3060288 < 64/75), general-knot d_0>0 & d_1<0.
+[PASS] Check 3 (Theorem 3): Symbolic global max g(k) <= 1/16, attainment at (k_par=-3/2, r_perp^2=3/4), O(3)_perp avg <= 1/80, 320/9x tighter exterior bound.
+  R= 8 (N=19): C_R in [0.09598527929831768942154738110796, 0.09598528660710857696187036484871], width=7.309e-9, Delta_width=7.309e-9
+  R=16 (N=43): C_R in [0.09600062347124610463591828111142, 0.09600062347124610463591828112015], width=8.722e-30, Delta_width=8.722e-30
+  R=32 (N=43): C_R in [0.09600087863848437497652225901885, 0.09600087863848437497652225901886], width=9.242e-83, Delta_width=9.242e-83
+  R=64 (N=43): C_R in [0.09600088269078478069311769978613, 0.09600088269078478069311769978614], width=4.666e-111, Delta_width=4.666e-111
+[PASS] Check 4 (Theorem 4): Certified rational enclosures at R=8,16,32,64 (nested in #4807; 344x tighter at R=16, >10^55x at R=32), 768-node bias verified, Catalan C_{n-1} for n=2..6.
+[PASS] All 8/8 negative controls (NC-1..NC-8) passed as expected.
+ALL_CHECKS_PASSED in 1797 ms (exact Fraction arithmetic, zero floats, zero math.*).
