@@ -1,0 +1,17 @@
+[PASS] Cert 1 ([-1,1]^4 1-cochain lower bound, both [-L,L]^4 & [-L,L+1]^4):
+       v >= 7442/15275 = 0.4872013093  (vs #6570: 4/9 = 0.4444444444)
+       b(1-f_L) >= 29768/45825 = 0.6496017458  (vs #6570: 16/27 = 0.5925925926)
+[PASS] Cert 2 ([0,1]^4 universal upper bound, both [-L,L]^4 & [-L,L+1]^4, 10 integer vectors):
+       v <= 17/24 = 0.7083333333  (vs #6570: 45/61 = 0.7377049180)
+       b(1-f_L) <= 17/18 = 0.9444444444  (vs #6570: 60/61 = 0.9836065574)
+[PASS] Cert 3 ([-1,1]^4 sharp upper bound on [-L,L]^4, 31 diag + 8 site integer vectors):
+       v <= 0.5288404833 < 52885/100000  (vs #6570: 45/61 = 0.7377049180)
+       b(1-f_L) <= 0.7051206444 < 1763/2500  (vs #6570: 60/61 = 0.9836065574)
+[PASS] Combined free-vs-periodic window on [-L,L]^4:
+       b(f_L - p_M) in [-0.038454, +0.017065] + O(M^(-1/2) + b^(-1/10))
+       Window width = 0.055519 vs #6570's 0.391014 (7.04x tighter)
+[PASS] Combined free-vs-periodic window on [-L,L+1]^4:
+       b(f_L - p_M) in [-5/18, +782/45825] = [-0.277778, +0.017065] + O(M^(-1/2) + b^(-1/10))
+[PASS] Periodic 2nd-difference identities (j=1..40, n=1..12) & finite-b remainder 190/3 < 320/3 (c4 < 9.284504 < 19/2)
+[PASS] All 5 negative controls failed as expected (NC1..NC5)
+ALL_CHECKS_PASSED in 0.785s
