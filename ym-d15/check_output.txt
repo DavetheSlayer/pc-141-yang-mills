@@ -1,0 +1,15 @@
+YM-D15 EXACT-RATIONAL CERTIFICATE VERIFIER (pure Python 3 stdlib, zero floats)
+Suite 1 (Theorem 1 — Two-loop invariant & T3/T4): PASSED {'t4_fund_cases': 1295, 'rho_YM': '102/121', 'proca_H0_coeff': 96, 'proca_nlo_ratio': '-1/4'}
+Suite 2 (Theorem 2 — Sym(6) double minimality & chiral OPE): PASSED {'stage_dims': (1, 10, 20, 21), 'min_vectors': 4, 'chiral_contractions_checked': 54, 'cartan_families_checked': 11}
+Suite 3 (Theorem 3 — d>=3 Ward annihilation & O(4) contact): PASSED {'dims_checked': [3, 4, 5, 6], 'two_stress_cohomology': {'ord0': (2, 2, 0), 'ord2': (4, 3, 1), 'ord4': (5, 3, 2)}}
+Suite 4 (Theorem 4 — Wick cumulant, Hankel/Stieltjes, T5): PASSED {'wick_spectra_checked': 6, 'hankel_order': 3, 't5_cyclic_defect': 1}
+Suite 5 (Negative controls: 8/8 passed):
+  - NC-1 (T4 SU(3) n_f=1 perturbs rho to 804/961 != 102/121)
+  - NC-2 (Proca T3 gives H_T3(0^+)=96>0 and H_T3(2r)-H_T3(r)<0, opposite to YM)
+  - NC-3 (Stage-2 truncation in Sym(6) stalls at rank 20 < 21, missing star6)
+  - NC-4 (3-vector hyperplane perturbation caps Stage-3 Sym(6) rank at 12 <= 12 < 21)
+  - NC-5 (Abelian T2 C_A=0 kills chiral cubic normalization M0[C^+,C^-]=0)
+  - NC-6 (Order-4 contact perturbation breaks transversality: div=[Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)] != 0)
+  - NC-7 (Gaussian T1/T1' has W4=0, violating composite lower bound 12/r > 0)
+  - NC-8 (Sub-gap atom s=2<m^2=4 yields negative Stieltjes det=-245/2 < 0)
+ALL_CHECKS_PASSED (elapsed=2.852s)
