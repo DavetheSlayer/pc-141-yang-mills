@@ -1,0 +1,7 @@
+[OK] Check 1: Theorem 1 3D Green-function shell bound (<= 1 + 48k) and exponents T^{-1/6}, b^{-1/24} certified
+[OK] Check 2: Widened threshold rho_max=299/25000 (+19.6%), g3^2<1/3, q(rho)<1, q(rho)<80*rho certified
+[OK] Check 3: Center-vortex recurrence (M=16/3, 1/8 factor, C_vol=10/9, C_rec=4, D=320) certified
+[OK] Check 4: Strict string-tension dominance over #6744 (2.79x at 1/100 to >13.7x at 1e-5; new range up to 299/25000) certified
+[OK] Check 5: Theorem 3 explicit plaquette defect (<= 55/b), Stage 1/2 detour bounds (700000m/b), b_0=233334, and 1/18 constant certified
+[OK] Check 6: All 6 negative controls triggered as expected
+ALL_CHECKS_PASSED in 0.012s
