@@ -1,0 +1,35 @@
+=== [T1] Phi^4_3 Coercivity Obstruction & Gram-Matrix Spectral Classification ===
+  [PASS] Q_4(A) = (Tr G)^2 - Tr(G^2) verified on 7 exact rational witnesses
+  [PASS] Sharp envelope 0 <= Q_4(A) <= (2/3)|A|^4 (attained at isotropic frame: 6/9 = 2/3)
+  [PASS] Codimension-4 Abelian null cone witness: |A|^2 = 203/2 > 0, Q_4(A) = 0
+  [PASS] Sharp transverse bound Q_4(A) <= 4*lambda_2*|A|^2 (l1=10000, l2=l3=1 gives ratio 6667/1667 = 3.999400)
+=== [T2] Hodge-DeTurck L^2 Factorization & Positive-L^{2p}-Growth Invariant Submanifold ===
+  [PASS] Exact Hodge-DeTurck L^2 factorization and discriminant = 1/4 verified
+  [PASS] Helical invariant submanifold verified pointwise across 5 Pythagorean unit-circle points x 4 parameter sets
+  [PASS] Exact 1/8 sharpness attained at b = -(2/3)k (defect = 0, <A,D(A)> = (1/8)Q_4 = (1/9)k^2 a^2)
+  [PASS] Strictly positive L^{2p} growth verified at b = -(3/4)k for p = 1,2,3,4; first integral dI/dt = 0
+=== [T3] 3D Weitzenbock-Bochner Curvature Identity & Magnetic-Stretching Obstruction ===
+  [PASS] Exact 3D Bianchi & Weitzenbock identities verified on generic 3-jet
+  [PASS] DeTurck gauge-transport cancellation <F_ij, [d^*A, F_ij]> = 0 verified
+  [PASS] Magnetic determinant identity sum <F_ij, [F_ik, F_kj]> = -6 det(B) = -94103/36
+  [PASS] Sharp Hadamard bound (-6 det B)^2 <= (4/3)|B|^6 (equality at B = -2 I_3: 2304 = (4/3)*1728)
+=== [T4] 3D Lattice SU(N) Wilson-Langevin Foster-Lyapunov & Continuum UV-Divergence Law ===
+  [PASS] Exact SU(2) Casimir C_2 = 3/4 (rate 3) and SU(3) Casimir C_2 = 4/3 (rate 16/3) verified
+  [PASS] Exact BCH plaquette constant 1 - (1/2)Tr(U_p) = (a^4/8)|F|^2 + O(a^6) => beta = 4/(g_0^2 a)
+  [PASS] Exact Doob/AM-GM identity (1+2X)^2 - 8X = (1-2X)^2 >= 0 and stopping-uniform maximal bound verified
+  [PASS] Exact continuum UV-divergence law: lattice-time (36 L^3/g_0^2) a^{-4}, physical-time 36 L^3 a^{-5}
+=== [T5] Transverse-Eigenvalue Conditional Nonexplosion Criterion ===
+  [PASS] Sharp transverse Grönwall rate: d/dt ||A||_2^2 <= (||lambda_2(A)||_inf + 2C + 1)||A||_2^2 + ||f||_2^2
+  [PASS] Pure Abelian cone (l1=100, l2=l3=0): exact growth rate = 0 despite |A|^2 = 100
+  [PASS] Anisotropic witness (l1=1000, l2=l3=1/10): transverse bound is >1600x sharper than |A|_{inf}^2 bound
+=== [NC] Running 8 Genuine Hypothesis-Perturbation Negative Controls ===
+  [NC1 PASS] Perturbed T1 constant 2/3 - 1/1000 falsified by isotropic frame (Q_4/|A|^4 = 2/3)
+  [NC2 PASS] Claimed Phi^4_3-style coercivity Q_4 >= 10^{-6}|A|^4 falsified on Abelian cone (Q_4 = 0, |A|^4 = 196)
+  [NC3 PASS] Perturbed T1 transverse constant 3.99 falsified at (l1,l2,l3)=(1000,1,1) (ratio = 4002/1002 > 3.99)
+  [NC4 PASS] Claimed L^2 monotonicity <A, D(A)> <= 0 falsified by divergence-free helical mode (+1/8 > 0)
+  [NC5 PASS] Perturbed T2 upper constant 1/8 - 1/1000 falsified at b = -2/3 (<A,D(A)>/Q_4 = 1/8)
+  [NC6 PASS] Claimed curvature-stretching damping -6 det(B) <= 0 falsified by B = -I_3 (+6 > 0)
+  [NC7 PASS] Perturbed T3 Hadamard constant 4/3 - 1/1000 falsified by B = -I_3 (36/27 = 4/3)
+  [NC8 PASS] Perturbed T4 Doob/AM-GM constant 2 - 1/100 falsified at X = 1/2 ((1.995)^2 < 4)
+
+ALL_CHECKS_PASSED (5 theorems, 8/8 negative controls, exact rationals, 65 ms)
