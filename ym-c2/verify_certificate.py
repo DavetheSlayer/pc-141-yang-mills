@@ -366,6 +366,66 @@ def check_scaling_exponents():
 
 
 # ---------------------------------------------------------------------------
+# Check 4b: Exact Step 2 Uniqueness & Existence Bootstrap Closure at beta >= A*d^5
+# ---------------------------------------------------------------------------
+def check_step2_uniqueness_and_existence():
+    d_exp = Fraction(1, 5)
+    tau_exp = 3 * d_exp - 1  # -2/5
+    assert tau_exp == Fraction(-2, 5)
+
+    # 1. Exact 3D Dirichlet Sobolev constant: C_{Sob,D}^6 = 64/27 < (6/5)^6 < (8/5)^6 = C_Sob^6
+    c_sob_d6 = Fraction(64, 27)
+    assert c_sob_d6 < Fraction(6, 5) ** 6
+    assert c_sob_d6 < Fraction(8, 5) ** 6
+
+    # 2. L^3 interpolation of ||U^0 - 1||_3 <= ||U^0 - 1||_inf^(1/3) * ||U^0 - 1||_2^(2/3) ~ d^(5/6) * m^(1/2)
+    u0_inf_d = Fraction(1, 2)
+    u0_inf_m = Fraction(1, 2)
+    u0_l2_d = Fraction(1, 1)
+    u0_l2_m = Fraction(1, 2)
+    u0_l3_d = Fraction(1, 3) * u0_inf_d + Fraction(2, 3) * u0_l2_d
+    u0_l3_m = Fraction(1, 3) * u0_inf_m + Fraction(2, 3) * u0_l2_m
+    assert u0_l3_d == Fraction(5, 6)
+    assert u0_l3_m == Fraction(1, 2)
+    u0_l3_beta = u0_l3_d * d_exp + u0_l3_m * tau_exp
+    assert u0_l3_beta == Fraction(-1, 30) < 0  # O(d^(-1/6)) -> 0
+
+    # 3. Uniqueness via 3D Dirichlet Sobolev: ||h - 1||_inf <= C_{Sob,D} ||grad h||_2 ~ d * sqrt(tau)
+    h_inf_beta = d_exp + tau_exp / 2
+    assert h_inf_beta == 0  # controlled by sqrt(A_0/A) << 1/4
+
+    # Geodesic L^3 bound ||Y(r)||_3 ~ max(d^(1/2)*sqrt(tau), d*sqrt(tau), d^(5/6)*sqrt(tau))
+    assert d_exp / 2 + tau_exp / 2 == Fraction(-1, 10) < 0
+    assert d_exp + tau_exp / 2 == 0
+    assert u0_l3_beta < 0
+
+    # 4. Exact Hessian coercivity margin along geodesic: (3/8)*(7/8)^2 - 1/4 = 19/512 > 0
+    hess_margin = Fraction(3, 8) * (Fraction(7, 8) ** 2) - Fraction(1, 4)
+    assert hess_margin == Fraction(19, 512) > 0
+
+    # 5. Existence path U(t) = exp(t Y^unif) U^0:
+    #    E_c(U(t)) <= 3 E_c(U) + 12 E_c(U^0) + 384 ||Y^unif||_4^4 <= C_0 * tilde_tau
+    #    Vertical links: ||Y^unif_vert||_4^4 ~ d^2 * tau^2 -> beta-exp = -2/5 = tau_exp
+    vert_l4_beta = 2 * d_exp + 2 * tau_exp
+    assert vert_l4_beta == tau_exp
+    #    Horizontal links: ||Y^unif_horiz||_4^4 ~ d^3 * tau^2 = (d^6/beta)*tau -> beta-exp = -1/5
+    tilde_tau_beta = 3 * d_exp + 2 * tau_exp
+    assert tilde_tau_beta == Fraction(-1, 5)
+    assert tilde_tau_beta == tau_exp + d_exp  # O(d * tau) at beta = A*d^5
+
+    #    Check every continuity bootstrap smallness condition with tilde_tau:
+    #    (a) ||Y(t)||_inf <= ||Y(t)||_6 ~ sqrt(tilde_tau): beta-exp = -1/10 < 0
+    assert tilde_tau_beta / 2 == Fraction(-1, 10) < 0
+    #    (b) Quadratic bootstrap & Hessian L^3 smallness: d^(1/2) * sqrt(tilde_tau):
+    #        beta-exp = (1/2)*d_exp + (1/2)*tilde_tau_beta = 1/10 - 1/10 = 0 (controlled by A_0/A)
+    assert d_exp / 2 + tilde_tau_beta / 2 == 0
+    #    (c) Divergence perturbation ||U^0 - 1||_3: beta-exp = -1/30 < 0
+    assert u0_l3_beta < 0
+
+    print("PASS [Check 4b]: Step 2 uniqueness (Dirichlet Sobolev + L^3 interp) & existence (uniform vertical gauge, E_c<=C*d*tau) close at beta>=A*d^5")
+
+
+# ---------------------------------------------------------------------------
 # Check 5: Exact Rational Certificate for Sharp Haar TV Prefactor 10 (vs 27)
 # ---------------------------------------------------------------------------
 def exp_upper_bound(x, terms=20):
@@ -385,7 +445,7 @@ def check_tv_prefactor():
     S0 = Fraction(38, 25)
     # Branch 1 (S <= S0): TV <= 1 <= exp(3*S0/2) * B_1 = exp(57/25) * B_1
     e_ub = exp_upper_bound(Fraction(3, 2) * S0, terms=20)
-    assert e_ub < Fraction(10, 1), f"exp(57/25) ub = {float(e_ub)} >= 10"
+    assert e_ub < Fraction(10, 1), f"exp(57/25) ub = {e_ub} >= 10"
 
     # Branch 2 (S >= S0): TV <= (1/2) * B_1 * sqrt(4 + 4^S0 * sum_{m>=3} m^(2 - 2*S0))
     # Note 2*S0 - 2 = 26/25, so m^(2 - 2*S0) = m^(-26/25) = (1/m) * m^(-1/25).
@@ -408,8 +468,10 @@ def check_tv_prefactor():
 
     # Now check (1/2) * sqrt(4 + 4^S0 * tail_ub) < 10 <=> 4 + pow4_ub * tail_ub < 400!
     lhs = 4 + pow4_ub * tail_ub
-    assert lhs < Fraction(400, 1), f"4 + 4^S0*tail_ub = {float(lhs)} >= 400"
-    print(f"PASS [Check 5]: Sharp Haar TV prefactor 10 (vs #6645's 27): exp(57/25)<{float(e_ub):.4f}<10, L2^2/B1^2<{float(lhs):.2f}<400")
+    assert lhs < Fraction(400, 1), f"4 + 4^S0*tail_ub = {lhs} >= 400"
+    assert e_ub < Fraction(97767, 10000)
+    assert lhs == Fraction(5116, 25)
+    print("PASS [Check 5]: Sharp Haar TV prefactor 10 (vs #6645's 27): exp(57/25)<97767/10000<10, L2^2/B1^2<=5116/25<400")
 
 
 # ---------------------------------------------------------------------------
@@ -507,20 +569,32 @@ def check_negative_controls():
     gg_bad = g_poly(g_poly(rho_bad))
     assert not (gg_bad * gg_bad < rho_bad)
 
-    print("PASS [Check 7]: All 6 negative controls properly rejected")
+    # NC7: Old uniqueness path-integration bound d * sqrt(d * m) = d^(3/2) * sqrt(tau) fails at beta = A*d^5
+    d_exp = Fraction(1, 5)
+    tau_exp = 3 * d_exp - 1  # -2/5
+    old_uniq_beta = Fraction(3, 2) * d_exp + tau_exp / 2
+    assert old_uniq_beta == Fraction(1, 10) > 0  # diverges as d^(1/2), NOT <= 0
+
+    # NC8: Unspread vertical forest gauge top-link L^4 norm d^5 * tau^2 fails bootstrap at beta = A*d^5
+    unspread_tau_beta = 5 * d_exp + 2 * tau_exp  # +1/5
+    unspread_boot_beta = d_exp / 2 + unspread_tau_beta / 2
+    assert unspread_boot_beta == Fraction(1, 5) > 0  # diverges as d, NOT <= 0
+
+    print("PASS [Check 7]: All 8 negative controls properly rejected")
 
 
 def main():
-    t0 = time.perf_counter()
+    t0_ns = time.perf_counter_ns()
     check_gaffney_and_dof()
     check_sobolev_certificate()
     check_quaternion_fp_identities()
     check_scaling_exponents()
+    check_step2_uniqueness_and_existence()
     check_tv_prefactor()
     check_conditional_area_law()
     check_negative_controls()
-    dt = time.perf_counter() - t0
-    print(f"ALL_CHECKS_PASSED in {dt:.3f}s")
+    dt_ms = (time.perf_counter_ns() - t0_ns) // 1_000_000
+    print(f"ALL_CHECKS_PASSED in {dt_ms // 1000}.{dt_ms % 1000:03d}s")
 
 
 if __name__ == "__main__":

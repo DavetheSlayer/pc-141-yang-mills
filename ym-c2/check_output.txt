@@ -2,7 +2,8 @@ PASS [Check 1]: Exact 3D discrete Gaffney identity (curl^2 + div^2 == grad_mixed
 PASS [Check 2]: Exact 3D mixed-BC Sobolev bound C_Sob^6 <= 256/21 < (8/5)^6; (Q^-1)_ee <= 64/25
 PASS [Check 3]: Exact quaternion Hessian, sine-coordinate Jacobian det==1/s, skew trace==0, tr(Ad(W)-I)==-4|y|^2
 PASS [Check 4]: Exact exponent & scaling closure for L(beta) = beta^(3/10) (gap +1/70 over #6645, +1/20 over #4731)
-PASS [Check 5]: Sharp Haar TV prefactor 10 (vs #6645's 27): exp(57/25)<9.7767<10, L2^2/B1^2<204.64<400
+PASS [Check 4b]: Step 2 uniqueness (Dirichlet Sobolev + L^3 interp) & existence (uniform vertical gauge, E_c<=C*d*tau) close at beta>=A*d^5
+PASS [Check 5]: Sharp Haar TV prefactor 10 (vs #6645's 27): exp(57/25)<97767/10000<10, L2^2/B1^2<=5116/25<400
 PASS [Check 6]: Sharpened conditional area-law (rho <= 10/241, q(rho)=g(g(rho))^2/rho < 24*rho; induction closes for all C>=16)
-PASS [Check 7]: All 6 negative controls properly rejected
-ALL_CHECKS_PASSED in 0.022s
+PASS [Check 7]: All 8 negative controls properly rejected
+ALL_CHECKS_PASSED in 0.037s

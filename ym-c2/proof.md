@@ -113,7 +113,7 @@ $$
  \|Y\|_2 \le \frac{d}{2}\, H.
  \tag{2}
 $$
-Moreover, letting $Q := (D^* D)|_\Sigma$ and $-\Delta_D := \nabla^* \nabla$ on $H^1_0(V_{\mathrm{int}})$, every interior link $e \in E_{\mathrm{int}}$ and every interior vertex $x \in V_{\mathrm{int}}$ satisfy
+Similarly, for every scalar or $\mathbb{R}^k$-valued vertex field $u$ on $[0, d]^3$ vanishing on all of $\partial c$ (Dirichlet BC in all three directions), $\|u\|_\infty \le \|u\|_6 \le C_{\mathrm{Sob}, D}\,\|\nabla u\|_2$ with $C_{\mathrm{Sob}, D} := 2/\sqrt{3} < C_{\mathrm{Sob}}$. Moreover, letting $Q := (D^* D)|_\Sigma$ and $-\Delta_D := \nabla^* \nabla$ on $H^1_0(V_{\mathrm{int}})$, every interior link $e \in E_{\mathrm{int}}$ and every interior vertex $x \in V_{\mathrm{int}}$ satisfy
 $$
  (Q^{-1})_{ee} \le C_{\mathrm{Sob}}^2 = \frac{64}{25},
  \qquad
@@ -137,7 +137,7 @@ by Cauchy–Schwarz with weight $t = 8/9$, $(4\sqrt{x} + \tfrac{1}{2}\sqrt{y})^2
 $$
  (18x + \tfrac{9}{4}y) y z = \frac{144}{7}\left(x + \frac{1}{8}y\right)\left(\frac{7}{8}y\right) z \le \frac{144}{7}\left(\frac{x+y+z}{3}\right)^3 = \frac{16}{21} E^3.
 $$
-Thus $\|u\|_6^6 \le 16 \cdot \frac{16}{21} E^3 = \frac{256}{21} E^3 < (8/5)^6 E^3$. Summing over the three components (using $\ell^6 \le \ell^2$ on $\mathbb{R}^3$ and Lemma 2.1) yields $\|Y\|_6 \le C_{\mathrm{Sob}} H$. The $\ell^4$, $\ell^3$, and $\ell^2$ bounds follow by Hölder and 1D Dirichlet Poincaré. Finally, (3) follows immediately from the variational identity
+Thus $\|u\|_6^6 \le 16 \cdot \frac{16}{21} E^3 = \frac{256}{21} E^3 < (8/5)^6 E^3$. Summing over the three components (using $\ell^6 \le \ell^2$ on $\mathbb{R}^3$ and Lemma 2.1) yields $\|Y\|_6 \le C_{\mathrm{Sob}} H$. For a vertex field $u$ with Dirichlet BC in all three directions, all three faces obey the Dirichlet bound $2\|u\|_6^3\|\Delta_i u\|_2$, so Loomis–Whitney gives $\|u\|_6^6 \le 64 a^2 b^2 c^2 \le \frac{64}{27} E^3$, i.e. $C_{\mathrm{Sob}, D} = (64/27)^{1/6} = 2/\sqrt{3} < 8/5$ (and summing over $\mathbb{R}^k$ components preserves the constant). The $\ell^4$, $\ell^3$, and $\ell^2$ bounds follow by Hölder and 1D Dirichlet Poincaré. Finally, (3) follows immediately from the variational identity
 $$
  (Q^{-1})_{ee} = \sup_{Y \in \Sigma \setminus \{0\}} \frac{|Y_e|^2}{\|DY\|_2^2} \le \sup_{Y \in \Sigma \setminus \{0\}} \frac{\|Y\|_6^2}{\|DY\|_2^2} \le C_{\mathrm{Sob}}^2 = \frac{64}{25},
 $$
@@ -180,6 +180,14 @@ Fix $\tau := A_0 d^3 / \beta$ for a sufficiently large absolute $A_0$, then take
 - Whenever $E_c(U) > \tau$ or $m > \tau$, define $g_c(U)$ to be the vertical forest gauge of #6645 (with forest axis $z$), which satisfies $\sum_{e \perp z} |U_e^{g_c} - U_e^0|^2 \le C d^2 E_c(U)$ unconditionally. For $\frac{\lambda d^2 \max w_e}{\beta} \le c_0$, we have $\lambda \sum_e w_e |U_e^{g_c} - U_e^0|^2 \le \frac{\beta}{4d} E_c(U)$, so the large-field integral $E_c > \tau$ is bounded by $e^{-\gamma(m+\tau)/4} Z_c(\gamma/2) \le G e^{C d^2 - c\beta m}$ exactly as in #6645, and the $m > \tau$ lower bound follows identically by restricting the $M$ forest-free links to a $\beta^{-1/2}$-neighborhood of $U^0$.
 
 **Step 2 (Existence and uniqueness of 3D covariant Coulomb gauge on $E_c(U) \le \tau$, $m \le \tau$).**
+First, interpolating $\ell^3$ between the $\ell^\infty$ and $\ell^2$ bounds of (5) gives, for all $m \le \tau = A_0 d^3/\beta$ and $\beta \ge A d^5$,
+$$
+ \|U^0 - 1\|_3 \le \|U^0 - 1\|_\infty^{1/3} \|U^0 - 1\|_2^{2/3}
+ \le C d^{5/6} m^{1/2}
+ \le C\sqrt{A_0}\, d^{7/3}\beta^{-1/2}
+ \le C\sqrt{A_0/A}\, d^{-1/6} \ll 1.
+ \tag{5'}
+$$
 For $W_e := (g \cdot U)_e (U^0_e)^{-1} \in SU(2)$ with $\operatorname{sc}(W_e) > 0$, use the sine-coordinate $Y_e := \operatorname{Im}(W_e) \in \mathfrak{su}(2)$, so $W_e = s_e + Y_e$ with $s_e = \sqrt{1 - |Y_e|^2}$. Define the gauge-fixing functional $\mathcal{F}(g; U) := \sum_{e \in E_{\mathrm{int}}} (1 - \operatorname{sc} W_e)$. Its stationarity condition $\nabla_\theta \mathcal{F} = 0$ is the covariant Coulomb condition
 $$
  (\operatorname{div}_{U^0} Y)(x) := \sum_{i=1}^3 \big(Y_i(x) - \operatorname{Ad}(U^0_i(x - e_i))^{-1} Y_i(x - e_i)\big) = 0
@@ -192,23 +200,75 @@ $$
  = \frac{s}{2} |\alpha - \beta|^2 - \det(\alpha - \beta, y, \beta).
  \tag{7}
 $$
-Summing (7) over $e = (x, y) \in E_{\mathrm{int}}$ with $\alpha = \theta_x$, $\beta = \operatorname{Ad}(U^0_e)\theta_y$ and applying Hölder ($\frac{1}{2} + \frac{1}{3} + \frac{1}{6} = 1$) together with (2) yields
+Summing (7) over $e = (x, y) \in E_{\mathrm{int}}$ with $\alpha = \theta_x$, $\beta = \operatorname{Ad}(U^0_e)\theta_y$ ($\theta|_{\partial c} = 0$), write $(\nabla_{U^0}\theta)_e := \theta_x - \operatorname{Ad}(U^0_e)\theta_y = (\theta_x - \theta_y) - (\operatorname{Ad}(U^0_e) - I)\theta_y$. By Hölder ($\frac{1}{2} = \frac{1}{3} + \frac{1}{6}$), Lemma 2.2 ($\|\theta\|_6 \le C_{\mathrm{Sob}, D}\|\nabla\theta\|_2$, with each vertex incident to at most $6$ edges), and (5'),
 $$
- \operatorname{Hess} \mathcal{F}(W)[\theta, \theta] \ge \left(\tfrac{1}{2}\min_e s_e - C_{\mathrm{Sob}}(\|Y\|_3 + \|U^0 - 1\|_3)\right) \|\nabla \theta\|_2^2 \ge \tfrac{1}{4}\|\nabla \theta\|_2^2
+ \|\nabla_{U^0}\theta - \nabla\theta\|_2
+ \le 2 \cdot 6^{1/6} C_{\mathrm{Sob}, D} \|U^0 - 1\|_3 \|\nabla\theta\|_2
+ \le \tfrac{1}{8}\|\nabla\theta\|_2,
 $$
-whenever $\min_e s_e \ge 3/4$ and $\|Y\|_3 + \|U^0 - 1\|_3 \ll 1$.
+so $\frac{7}{8}\|\nabla\theta\|_2 \le \|\nabla_{U^0}\theta\|_2 \le \frac{9}{8}\|\nabla\theta\|_2$. Applying Hölder ($\frac{1}{2} + \frac{1}{3} + \frac{1}{6} = 1$) to the determinant term in (7) gives
+$$
+ \operatorname{Hess} \mathcal{F}(W)[\theta, \theta]
+ \ge \left(\frac{3}{8}\left(\frac{7}{8}\right)^2 - \frac{9}{8} \cdot 6^{1/6} C_{\mathrm{Sob}, D} \|Y\|_3\right)\|\nabla\theta\|_2^2
+ \ge \frac{1}{4}\|\nabla\theta\|_2^2
+ \tag{7'}
+$$
+whenever $\min_e s_e \ge 3/4$ and $\|Y\|_3 \le c_1$ for a sufficiently small absolute constant $c_1 > 0$ (since $\frac{3}{8}(\frac{7}{8})^2 = \frac{147}{512} > \frac{1}{4}$).
 
-*Existence by continuity and bootstrap:* Starting from #6645's forest representative $g_{\mathrm{for}} \cdot U = e^{Y_{\mathrm{for}}} U^0$ (where $\|Y_{\mathrm{for}}\|_\infty \le C d\sqrt{\tau} \ll 1$), consider the path $U(t) := e^{t Y_{\mathrm{for}}} U^0$ ($t \in [0, 1]$), which satisfies $E_c(U(t)) \le C\tau$ for all $t \in [0, 1]$. At any $t$ where a branch $g(t)$ exists with $Y(t) \in \Sigma_{U^0}$ and $\|Y(t)\|_\infty \le 1/8$, Lemma 2.1 and (5) give
-$$
- \|\nabla_{\mathrm{mixed}} Y\|_2^2 = \|D Y\|_2^2 + \|\operatorname{div} Y\|_2^2 \le \|D Y\|_2^2 + C d^2 m \|Y\|_\infty^2,
-$$
-and since $d^2 m \le d^2 \tau = A_0 d^5/\beta \ll 1$, Lemma 2.2 gives $\|Y\|_6 \le 2 C_{\mathrm{Sob}} \|D Y\|_2$. On each plaquette, $|(D Y)_p| \le |U_p - U^0_p| + C(|U^0 - 1||Y| + |Y|^2)$, whence
-$$
- \|D Y\|_2 \le 2\sqrt{2 E_c} + C (d\sqrt{m} + d^{1/2}\|Y\|_6)\|Y\|_6.
-$$
-Since $d\sqrt{m} \le C d^{5/2}\beta^{-1/2} \ll 1$ and $d^{1/2}\|Y\|_6 \ll 1$ at $\beta \ge A d^5$, bootstrapping yields $\|Y(t)\|_\infty \le \|Y(t)\|_6 \le C_1\sqrt{\tau} \ll 1/16$ and $\|Y(t)\|_3 \le 2 C_{\mathrm{Sob}} d^{1/2} C_1\sqrt{\tau} = O(d^2 \beta^{-1/2}) \ll 1$. Thus $\operatorname{Hess}\mathcal{F} \ge \frac{1}{4}(-\Delta_D)$ is strictly invertible, so the set of solvable $t \in [0, 1]$ is nonempty (contains $0$), open by the Implicit Function Theorem, and closed by compactness, hence equals $[0, 1]$.
+*Existence via uniform vertical gauge, path energy bound, and continuity bootstrap:* Start from the vertical forest gauge $g_{\mathrm{for}}$ rooted at $z = 0$ ($g_{\mathrm{for}}|_{\partial c} = 1$, $(g_{\mathrm{for}} \cdot U)_{(x,y,z),3} = U^0_{(x,y,z),3}$ for $0 \le z \le d-2$). Because $g_{\mathrm{for}}$ concentrates each column's vertical holonomy discrepancy onto the single top link $z = d-1$ (whose $\ell^4$ norm would scale as $d^5\tau^2$), we first spread each vertical holonomy evenly across all $d$ links of the column:
+- For each $(x,y) \in \{0,\dots,d\}^2$, let $R(x,y)$ and $Q(x,y)$ be the $(g_{\mathrm{for}} \cdot U)$- and $U^0$-holonomies along $(x,y,0) \to (x,y,d)$, and set $H(x,y) := R(x,y) Q(x,y)^{-1}$ (so $H = 1$ on $x \in \{0,d\}$ or $y \in \{0,d\}$). Across each $1 \times d$ vertical strip $S_{x,y}$ between $(x,y)$ and $(x+1,y)$ (whose bottom edge $e_0$ and top edge $e_d$ both lie on $\partial c$, where $g_{\mathrm{for}} \cdot U = U^0$), the $U^0_{e_d}$ factors cancel identically:
+  $$
+   H(x,y) = \mathrm{Hol}_{g_{\mathrm{for}} \cdot U}(S_{x,y}) \big(U^0_{e_0} H(x+1,y) (U^0_{e_0})^{-1}\big) \mathrm{Hol}_{U^0}(S_{x,y})^{-1},
+  $$
+  so $|H(x,y) - U^0_{e_0} H(x+1,y)(U^0_{e_0})^{-1}| \le 2\sqrt{d}\,\sigma_{x,y}$, where $\sigma_{x,y}^2 := \sum_{p \in S_{x,y}}(d_p(U) + d_p(U^0))$. Telescoping from $x = 0$ yields $|H(x,y) - 1| \le 2 d S_y \le 2\sqrt{2}\,d\sqrt{\tau} \ll 1/4$ (where $S_y^2 := \sum_{p \in \mathrm{slice}(y)}(d_p(U) + d_p(U^0))$), so $\widehat V(x,y) := \log H(x,y) \in \mathfrak{su}(2)$ satisfies $|\widehat V(x,y)| \le 4 d S_y$.
+- Let $P_z(x,y)$ be $U^0$-parallel transport from $(x,y,0)$ to $(x,y,z)$, define $\tilde g(x,y,z) := P_z(x,y)^{-1} H(x,y)^{-z/d} P_z(x,y)$ for $0 \le z \le d-1$ and $\tilde g(x,y,d) := 1$ (so $\tilde g|_{\partial c} = 1$), and set $g_{\mathrm{unif}} := \tilde g\, g_{\mathrm{for}}$, $W^{\mathrm{unif}}_e := (g_{\mathrm{unif}} \cdot U)_e (U^0_e)^{-1} = e^{Y^{\mathrm{unif}}_e}$.
+- On every *vertical* link $(x,y,z) \to (x,y,z+1)$ ($0 \le z \le d-1$), direct substitution gives $W^{\mathrm{unif}}_e = P_z^{-1} e^{\frac{1}{d}\widehat V(x,y)} P_z$, so $|Y^{\mathrm{unif}}_e| = \frac{1}{d}|\widehat V(x,y)| \le 4 S_y$ and (since the $xz$-slices are disjoint) $\sum_{e\,\mathrm{vert}} |Y^{\mathrm{unif}}_e|^4 \le 256 d^2 \sum_y S_y^4 \le 1024 d^2 \tau^2$.
+- On every *horizontal* $x$-link $e$ at height $z \in \{1,\dots,d-1\}$, the $1 \times z$ strip $R_z$ below $e$ gives $|W^{\mathrm{for}}_e - 1| \le 2\sqrt{d}\,\sigma_{x,y}$. Conjugating $\tilde g(x,y,z) - U^0_e \tilde g(x+1,y,z)(U^0_e)^{-1}$ by $P_z(x,y)$ and writing $P_z(x,y) U^0_e P_z(x+1,y)^{-1} = \Gamma_z U^0_{e_0}$ (with $\Gamma_z = \mathrm{Hol}_{U^0}(R_z)$ satisfying $|\Gamma_z - 1| \le \sqrt{2d}\,\sigma_{x,y}$) gives, using 2-Lipschitz $\log$ on $B_{1/4}(1)$ and 1-Lipschitz $\exp$,
+  $$
+   |W^{\mathrm{unif}}_e - 1| \le |W^{\mathrm{for}}_e - 1| + 2|H(x,y) - U^0_{e_0} H(x+1,y)(U^0_{e_0})^{-1}| + 2|H(x+1,y)^{-z/d} - 1|\,|\Gamma_z - 1| \le 7\sqrt{d}\,\sigma_{x,y},
+  $$
+  so $|Y^{\mathrm{unif}}_e| \le 14\sqrt{d}\,\sigma_{x,y}$ (and identically for horizontal $y$-links). Since the strips $S_{x,y}$ are pairwise disjoint, $\sum_{e\,\mathrm{horiz}} |Y^{\mathrm{unif}}_e|^4 \le 8 \cdot 14^4 d^3 \tau^2$. Summing over all $e \in E_{\mathrm{int}}$ yields $\|Y^{\mathrm{unif}}\|_4^4 \le C d^3 \tau^2 = C A_0 (d^6/\beta)\tau$.
 
-*Uniqueness:* If $g_1, g_2$ both produce $W^{(1)}, W^{(2)}$ with $Y^{(i)} \in \Sigma_{U^0}$ and $\|Y^{(i)}\|_\infty \le C_1\sqrt{\tau}$, then $h := g_2 g_1^{-1}$ satisfies $|h_x - h_y| \le C(\sqrt{\tau} + \sqrt{dm})$ on every edge. Integrating along a straight path of length $\le d$ from $\partial c$ (where $h = 1$) gives $\|h - 1\|_\infty \le C d(\sqrt{\tau} + \sqrt{dm}) = O(d^{5/2}\beta^{-1/2}) \ll 1/4$. Thus $h = e^\theta$ lies in the convex small ball where $\mathcal{F}$ is strictly convex ($\operatorname{Hess}\mathcal{F} \ge \frac{1}{4}(-\Delta_D)$), forcing $\theta = 0$, i.e. $g_1 = g_2$. We set $g_c(U) := g(1)$ on $\{E_c \le \tau\}$.
+Now define the smooth path $U(t) := e^{t Y^{\mathrm{unif}}} U^0$ ($t \in [0, 1]$), connecting $U(0) = U^0$ to $U(1) = g_{\mathrm{unif}} \cdot U$ with fixed boundary $U(t)|_{\partial c} = U^0|_{\partial c}$. On each plaquette $p$, $f(t) := U(t)_p (U^0_p)^{-1} = e^{t\tilde Y_1} e^{t\tilde Y_2} e^{-t\tilde Y_3} e^{-t\tilde Y_4}$ ($|\tilde Y_k| = |Y^{\mathrm{unif}}_{e_k}|$) satisfies $|f''(s)| \le (\sum_{k=1}^4 |Y^{\mathrm{unif}}_{e_k}|)^2 \le 4\sum_{k=1}^4 |Y^{\mathrm{unif}}_{e_k}|^2$ for all $s \in [0, 1]$. Eliminating $f'(0)$ between Taylor expansions at $t$ and $1$ gives $|f(t) - 1| \le t|f(1) - 1| + 4\sum_{e \in \partial p} |Y^{\mathrm{unif}}_e|^2$, hence $|U(t)_p - 1| \le \sqrt{2 d_p(U)} + 2\sqrt{2 d_p(U^0)} + 4\sum_{e \in \partial p} |Y^{\mathrm{unif}}_e|^2$. Squaring, weighting by $w_p$, and summing over $p \subset c$ yields, for every $t \in [0, 1]$,
+$$
+ E_c(U(t)) \le 3 E_c(U) + 12 E_c(U^0) + 384\|Y^{\mathrm{unif}}\|_4^4 \le C_0\,\tilde\tau,
+ \qquad
+ \tilde\tau := \left(1 + A_0\frac{d^6}{\beta}\right)\tau = \frac{A_0 d^3}{\beta} + \frac{A_0^2 d^9}{\beta^2}
+ \tag{7''}
+$$
+(note $\tilde\tau = O(d\tau)$ at $\beta = A d^5$). Define
+$$
+ I := \big\{t \in [0, 1] : \exists g(t) \in SU(2)^{V_{\mathrm{int}}}\text{ with } g(t)|_{\partial c} = 1,\; \operatorname{sc}(W(t)_e) > 0,\; Y(t) \in \Sigma_{U^0},\; \|Y(t)\|_6 \le B\sqrt{\tilde\tau}\big\},
+$$
+where $B := 4 C_{\mathrm{Sob}}(\sqrt{2 C_0} + \sqrt{2})$. At any $t \in I$, every smallness condition closes at $\beta \ge A d^5$ (for $A$ sufficiently large depending only on $A_0$ and absolute constants):
+1. *Divergence perturbation:* By (6) and (5'), $\|\operatorname{div} Y\|_2 \le 6\|U^0 - 1\|_3 \|Y\|_6 \le C\sqrt{A_0/A}\, d^{-1/6}\|Y\|_6$. Lemma 2.1 and Lemma 2.2 then give $\|Y\|_6 \le \frac{4}{3} C_{\mathrm{Sob}}\|DY\|_2$.
+2. *Pointwise smallness:* $\sqrt{\tilde\tau} \le \sqrt{A_0/A}\, d^{-1} + (A_0/A)\, d^{-1/2} \ll 1$, so $\|Y(t)\|_\infty \le \|Y(t)\|_6 \le B\sqrt{\tilde\tau} \ll 1/16$ and $\min_e s(t)_e > 3/4$.
+3. *Curl bootstrap & Hessian $L^3$ smallness:* Expanding $(g(t) \cdot U(t))_p - U^0_p$ on each plaquette gives $|(DY)_p| \le |(g(t)\cdot U(t))_p - U^0_p| + C\sum_{j,k \in \partial p}|U^0_j - 1|\,|Y_k| + C\sum_{k \in \partial p}|Y_k|^2$, whence by (7''), (5'), and (2),
+   $$
+    \|DY\|_2 \le (\sqrt{2 C_0} + \sqrt{2})\sqrt{\tilde\tau} + C\big(\|U^0 - 1\|_3 + d^{1/2}\|Y\|_6\big)\|Y\|_6.
+   $$
+   Crucially, at $\beta \ge A d^5$,
+   $$
+    d^{1/2}\sqrt{\tilde\tau} \le \sqrt{\frac{A_0}{A}}\, d^{-1/2} + \frac{A_0}{A} \ll 1,
+   $$
+   with **no positive power of $d$ remaining**. Thus the quadratic term $C d^{1/2} B\sqrt{\tilde\tau}$ is absorbed, strictly improving the bootstrap bound to $\|Y(t)\|_6 \le \frac{1}{2} B\sqrt{\tilde\tau}$, while simultaneously $\|Y(t)\|_3 \le 2 C_{\mathrm{Sob}} d^{1/2}\|Y(t)\|_6 \le C(\sqrt{A_0/A}\, d^{-1/2} + A_0/A) \ll c_1$, so $\operatorname{Hess}\mathcal{F}(W(t)) \ge \frac{1}{4}(-\Delta_D)$ by (7') is strictly invertible.
+
+Hence $I$ is nonempty ($0 \in I$ with $g(0) = 1$), open in $[0, 1]$ by the Implicit Function Theorem (since $\|Y(t)\|_6 \le \frac{1}{2} B\sqrt{\tilde\tau} < B\sqrt{\tilde\tau}$), and closed by compactness of $SU(2)^{V_{\mathrm{int}}}$, so $I = [0, 1]$. At $t = 1$, $g_c(U) := g(1) g_{\mathrm{unif}}$ satisfies $E_c(g_c(U) \cdot U) = E_c(U) \le \tau$; re-applying the exact same curl/Sobolev bound with $E_c \le \tau$ immediately upgrades the endpoint to $\|Y(1)\|_\infty \le \|Y(1)\|_6 \le C_1\sqrt{\tau}$ and $\|Y(1)\|_3 \le 2 C_{\mathrm{Sob}} d^{1/2} C_1\sqrt{\tau} = O(d^2\beta^{-1/2})$.
+
+*Uniqueness on $\{Y \in \Sigma_{U^0} : \|Y\|_6 \le C_1\sqrt{\tau}\}$ (valid for all $m \le \tau$ and $\beta \ge A d^5$):* Suppose $g_1, g_2 \in SU(2)^{V_{\mathrm{int}}}$ ($g_i|_{\partial c} = 1$) both produce $W^{(i)} = s^{(i)} + Y^{(i)}$ with $\operatorname{sc}(W^{(i)}_e) > 0$, $Y^{(i)} \in \Sigma_{U^0}$, and $\|Y^{(i)}\|_6 \le C_1\sqrt{\tau}$. By the curl bound, Lemma 2.1, and Lemma 2.2, $\|Y^{(i)}\|_2 \le \frac{d}{2}\|\nabla_{\mathrm{mixed}} Y^{(i)}\|_2 \le C d\sqrt{\tau}$, hence $\|W^{(i)} - 1\|_2 \le \sqrt{2}\|Y^{(i)}\|_2 \le C d\sqrt{\tau}$. Set $h := g_2 g_1^{-1}$ ($h|_{\partial c} = 1$). On every interior edge $e = (x, y) \in E_{\mathrm{int}}$, the identity $W^{(2)}_e U^0_e = h_x W^{(1)}_e U^0_e h_y^{-1}$ rearranges to
+$$
+ h_x - h_y = h_x(1 - W^{(1)}_e U^0_e) - (1 - W^{(2)}_e U^0_e) h_y
+ \implies |h_x - h_y| \le |W^{(1)}_e - 1| + |W^{(2)}_e - 1| + 2|U^0_e - 1|.
+$$
+Taking the $\ell^2(E_{\mathrm{int}})$ norm and using (5) ($\|U^0 - 1\|_2 \le C d\sqrt{m} \le C d\sqrt{\tau}$) yields $\|\nabla h\|_2 \le C d\sqrt{\tau}$. Applying the 3D discrete Dirichlet Sobolev inequality (Lemma 2.2) to $h - 1 : [0, d]^3 \to \mathbb{H} \cong \mathbb{R}^4$ (which vanishes on all of $\partial c$) gives
+$$
+ \|h - 1\|_\infty \le \|h - 1\|_6 \le C_{\mathrm{Sob}, D} \|\nabla h\|_2 \le C d\sqrt{\tau} = C\sqrt{A_0}\, d^{5/2}\beta^{-1/2} \le C\sqrt{A_0/A} \ll \frac{1}{4}.
+$$
+Hence $h = e^\theta$ with $\theta \in \mathfrak{su}(2)^{V_{\mathrm{int}}}$, $\theta|_{\partial c} = 0$, $\|\theta\|_\infty \le 2\|h - 1\|_\infty \ll 1/2$, and $\|\nabla\theta\|_2 \le 2\|\nabla h\|_2 \le C d\sqrt{\tau}$ (as $\log$ is 2-Lipschitz on $B_{1/4}(1)$). Along the geodesic $g(r) := e^{r\theta} g_1$ ($r \in [0, 1]$), $W(r)_e = e^{r\theta_x} W^{(1)}_e e^{-r\operatorname{Ad}(U^0_e)\theta_y}$ satisfies $|W(r)_e - 1| \le |W^{(1)}_e - 1| + |\theta_x - \theta_y| + 2|U^0_e - 1|\,|\theta_y|$ (as $\exp$ is 1-Lipschitz on $\mathfrak{su}(2)$), so uniformly for all $r \in [0, 1]$:
+- $\|W(r) - 1\|_\infty \le C d\sqrt{\tau} \ll 1/4 \implies \min_e s(r)_e \ge 3/4$, and
+- $\|Y(r)\|_3 \le \|W(r) - 1\|_3 \le \|W^{(1)} - 1\|_3 + \|\nabla\theta\|_2 + 2\|U^0 - 1\|_3\|\theta\|_\infty \le C d\sqrt{\tau} = O(d^{5/2}\beta^{-1/2}) \ll c_1$ (using $\ell^2 \hookrightarrow \ell^3$ and (5')).
+
+By (7'), $\frac{d^2}{dr^2}\mathcal{F}(g(r); U) = \operatorname{Hess}\mathcal{F}(W(r))[\theta, \theta] \ge \frac{1}{4}\|\nabla\theta\|_2^2$ for all $r \in [0, 1]$. Since $g_1 = g(0)$ and $g_2 = g(1)$ are both critical points of $\mathcal{F}(\cdot; U)$, integrating gives $0 = \int_0^1 \frac{d^2}{dr^2}\mathcal{F}(g(r); U)\,dr \ge \frac{1}{4}\|\nabla\theta\|_2^2$, forcing $\theta = 0$ and $g_1 = g_2$.
 
 **Step 3 (Exact Faddeev–Popov Jacobian and skew-symmetry trace cancellation).**
 Consider $\Phi : SU(2)^{V_{\mathrm{int}}} \times \Sigma_{U^0} \to SU(2)^{E_{\mathrm{int}}}$, $\Phi(g, Y) := g \cdot (W(Y) U^0)$. By left Haar invariance, its Jacobian is independent of $g$. Right-translating $d\Phi_{(1, Y)}$ by $(W U^0)^{-1}$ gives:
@@ -343,4 +403,4 @@ Run the standalone pure-Python 3 stdlib exact rational verifier:
 ```bash
 python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-c2/verify_certificate.py
 ```
-Expected output: 7 `PASS` lines (including 6 failing negative controls) ending in `ALL_CHECKS_PASSED`. Running with `-O` exits with code `2`.
+Expected output: 8 `PASS` lines (including 8 failing negative controls) ending in `ALL_CHECKS_PASSED`. Running with `-O` exits with code `2`.
