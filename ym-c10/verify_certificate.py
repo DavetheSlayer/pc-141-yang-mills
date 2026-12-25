@@ -19,15 +19,16 @@ import time
 import zlib
 
 if not __debug__:
-    raise RuntimeError("Refusing to run under -O / -OO (asserts must stay enabled).")
+    sys.stderr.write("ERROR: Refusing to run under -O / -OO (asserts must stay enabled).\n")
+    sys.exit(2)
 
-CERT_ZLIB_B64 = """eNqVWtuOHbcR/Jd9noHYvFOPQR6NAA7gp8BYrBXZEaLLxnYiI0b+PVXV5Oyci+JYmnOW7CE5HLK7
-urp5fn345vH9p89vf3x4/TDqsFcW8O9he/ju8ft3H9/9/PbxT7hj0Xgrlnnr/dOPP/idmFO3V7zB
-O8+P/3x+1lgVMgreP/2DAz28/vXhr28/fvrw8DryAdvD57fvfvjbzz89vP5L6TVtJZS+FdzbUm9j
+CERT_ZLIB_B64 = """eNqVWtuOHbcR/Jd9noHYvFOPQR6NAA7gp8BYrBXZEaLLxnYiI4b/PVXV5Oyci2JYmnOW7CE5HLK7
+urp5fn345vH9p89vf3x4/TDqsFcW8O9he/ju8ft3H9/9/PbxL7hj0Xgrlnnr/dOPP/idmFO3V7zB
+O8+P/35+1lgVMgreP/2LAz28/vXh728/fvrw8DryAdvD57fvfvjHzz89vP5b6TVtJZS+FdzbUm9j
 iyNvsZfNcilbUJEia/j0uOUSNwsJd1ijdOiy1rbdbGy9LlEZbSu5by2PLRXbzGpEPxfjuT1vLeFW
 wsOsDN6C6Eti9kDP68EwPsV7wgdN9hptazF5BULcx9XRiSN5bY+8YkGDMSspYdQNA8Ww7a2ynvOW
 8ZyA90eX2lm7FWQ2PfUrrFvYsJAYmO+ABRuU8H/ELLGs1tI2BXUK7lZvOuCFMGRlpXP6kuDJHduF
-KWE98NbG17+RoGlWZy5bx7BxaLa3kszN/a3hINHDL+ZSfDqYEOYd83oJw+2KVSt5q53tuRV7sy1i
+KWE98NbG17+RoGlWZy5bx7BxaLa3kszN/b3hINHDL+ZSfDqYEOYd83oJw+2KVSt5q53tuRV7sy1i
 /StWLdzU1eLUx6iLe8K6c/9qtQ0W4xUKsY2cP+Yw6taggaxCiAdDJS8/3P/5sX5Tx67l04U3hbIV
 Tu2izDfa8Bhr8xuzszq/K2/q6yw9t1Z3PI420+s2Et6lU2NZk1xLIoULx/9mt8VbGfQ6cguxehYG
 q9izok3FLDj2ZSVRdyN7Ynst5PvVkr44QNYY5fTIzKpsog5qJ5cVprsZB6mVG4ZWYWi+l3U0aRe9
@@ -35,66 +36,80 @@ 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
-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"""
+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
+fvsfUhtFZQ=="""
 
 def load_cert():
     raw = zlib.decompress(base64.b64decode(CERT_ZLIB_B64))
     return json.loads(raw.decode("utf-8"))
+
+def fmt_dec(x, digits=6):
+    neg = x < 0
+    ax = -x if neg else x
+    scale = 10 ** digits
+    num = ax.numerator * scale
+    den = ax.denominator
+    q, r = divmod(num, den)
+    if 2 * r >= den:
+        q += 1
+    whole, frac = divmod(q, scale)
+    sign = "-" if neg and (whole or frac) else ""
+    return f"{sign}{whole}.{frac:0{digits}d}"
 
 # ==============================================================================
 # 1. Lattice geometry, stencil builder, and plaquette-tiling BFS
@@ -366,15 +381,17 @@ def bernstein_min_2d(poly, x0, x1, c0, c1):
 # 3. Main verification routine
 # ==============================================================================
 def verify_all():
-    t0 = time.time()
+    t0 = time.perf_counter_ns()
     cert = load_cert()
     beta = F(10)
     l_F = F("0.949")
+    m_F = F(cert["m_4702"])
     z0_F = F("0.73")
     U_F = F(cert["U_lower"])
     b_fin_F = F(cert["b_finite_N"])
     b_inf_F = F(cert["b_large_N"])
     p_u = F(cert["p_upper"])
+    assert m_F == F(9757, 10000)
     assert U_F == F(9691, 10000)
     assert b_fin_F == F(12191, 12500)
     assert b_inf_F == F(24381, 25000)
@@ -446,7 +463,7 @@ def verify_all():
         assert Jz * Jz > B_l * hz
         assert z_rms * z_rms > B_l / (B_l + 1)
         loop_summary[name] = dict(edges=len(rows_l), pairs=len(pairs_l), span=span_l,
-                                  B_U=f"{float(B_l):.6f}", z_re=str(z_re), z_rms=str(z_rms))
+                                  B_U=fmt_dec(B_l, 6), z_re=str(z_re), z_rms=str(z_rms))
 
     # --- Step 6: Exact rational bivariate Bernstein certificate for Q(u) ---
     bq = cert["biv_Q"]
@@ -480,8 +497,8 @@ def verify_all():
     nx, nc = bq["nx"], bq["nc"]
     L0_exact = None
     for ix in range(nx):
-        x0 = l_F + (b_inf_F - l_F) * F(ix, nx)
-        x1 = l_F + (b_inf_F - l_F) * F(ix + 1, nx)
+        x0 = l_F + (m_F - l_F) * F(ix, nx)
+        x1 = l_F + (m_F - l_F) * F(ix + 1, nx)
         for ic in range(nc):
             c0 = z0_F + (1 - z0_F) * F(ic, nc)
             c1 = z0_F + (1 - z0_F) * F(ic + 1, nc)
@@ -498,7 +515,7 @@ def verify_all():
     w6_rms = F(cert["loops"]["w6"]["z_rms"])
     w8_re = F(cert["loops"]["w8"]["z_re"])
     wc_re = F(cert["loops"]["wc"]["z_re"])
-    ex2_U = (l_F + b_inf_F) * U_F - l_F * b_inf_F
+    ex2_U = (l_F + m_F) * U_F - l_F * m_F
     m_rms = F(cert["elim"]["m_rms"])
     assert m_rms * m_rms > ex2_U
     D_U = 4 * (2 * w8_re + 2 * m_rms * w6_rms + F(1, 5) * (3 * w6_re + 3 * ex2_U)
@@ -551,7 +568,40 @@ def verify_all():
         wrap_caught = True
     assert wrap_caught, "NC4 failed"
 
-    elapsed = time.time() - t0
+    # NC5: Under-tuned v1 parameters (tuned only up to 0.97524) must fail on full #4702 range [0.949, 0.9757]
+    v1_c1, v1_c2 = F(3433, 2000), F(-3477, 500)
+    v1_kap, v1_gam = F(3701, 500000), F(2227, 2500)
+    v1_a0p, v1_a1p, v1_a2p, v1_L1 = F(-99, 50000), F(3, 10000), F(1, 1000), F(-80539, 50000)
+    v1_poly = poly_add_2d(poly_add_2d(P1, PT, v1_c1), PT2, v1_c2)
+    v1_poly2 = poly_mul_2d(v1_poly, v1_poly)
+    v1_D = poly_add_2d(PX, poly_add_2d(PT2, PH, F(-1, 2)), v1_c1)
+    v1_D = poly_add_2d(v1_D, poly_add_2d(poly_mul_2d({(1, 0): F(2)}, PT2), PT3), v1_c2)
+    v1_aX = {(1, 0): -2 * (1 - v1_kap * B_low_U)}
+    v1_aX = poly_add_2d(v1_aX, PH, -2 * v1_kap * B_low_U * v1_c1)
+    v1_aX = poly_add_2d(v1_aX, P1, v1_a0p)
+    v1_aX = poly_add_2d(v1_aX, P_xU, v1_a1p)
+    v1_aX = poly_add_2d(v1_aX, poly_mul_2d(P_xU, P_xU), v1_a2p)
+    v1_inner = poly_add_2d({k: v * B_low_U for k, v in poly_mul_2d(POMC2, v1_poly2).items()}, v1_D, -2 * v1_gam)
+    v1_inner = poly_add_2d(v1_inner, P1, v1_gam * v1_gam)
+    v1_Phi = poly_add_2d(POMC2, v1_inner, -v1_kap)
+    v1_Phi = poly_add_2d(v1_Phi, poly_mul_2d(v1_aX, PT), F(-1))
+    v1_Phi = poly_add_2d(v1_Phi, PX, -v1_L1)
+    v1_L0 = None
+    for ix in range(nx):
+        x0 = l_F + (m_F - l_F) * F(ix, nx)
+        x1 = l_F + (m_F - l_F) * F(ix + 1, nx)
+        for ic in range(nc):
+            c0 = z0_F + (1 - z0_F) * F(ic, nc)
+            c1 = z0_F + (1 - z0_F) * F(ic + 1, nc)
+            mb = bernstein_min_2d(v1_Phi, x0, x1, c0, c1)
+            if v1_L0 is None or mb < v1_L0:
+                v1_L0 = mb
+    v1_Q = (1 - beta * v1_L1) * U_F - beta * v1_L0
+    v1_R = F(1747, 5000)
+    assert v1_R * v1_R - (4 * U_F - 2 * v1_R) * (v1_Q - v1_R) < 0, "NC5 site check failed"
+    assert (4 * U_F - v1_R) ** 2 - v1_Q * (D_U + v1_R) < 0, "NC5 bond check failed"
+
+    elapsed_ms = int((time.perf_counter_ns() - t0) // 1_000_000)
     width = b_inf_F - U_F
     width_6761 = F("0.9755") - F("0.9685")
     width_4702 = F("0.9757") - F("0.9662")
@@ -559,38 +609,39 @@ def verify_all():
 
     out = {
         "status": "ALL_CHECKS_PASSED",
-        "elapsed_sec": round(elapsed, 3),
+        "elapsed_sec": fmt_dec(F(elapsed_ms, 1000), 3),
         "plaquette_stencil": {"edges": len(rows_p3), "pairs": len(pairs_p3), "span": span_p3, "min_L": 10},
         "finite_N_upper_bound": {
             "exact": str(b_fin_F),
-            "decimal": f"{float(b_fin_F):.6f}",
-            "B_at_b": f"{float(B_fin_b):.6f}",
-            "cond1_gap": f"{float(cond1_fin):.6f}",
-            "cond2_gap": f"{float(cond2_fin):.6f}",
-            "mono_gap": f"{float(mono_fin):.6f}",
+            "decimal": fmt_dec(b_fin_F, 6),
+            "B_at_b": fmt_dec(B_fin_b, 6),
+            "cond1_gap": fmt_dec(cond1_fin, 6),
+            "cond2_gap": fmt_dec(cond2_fin, 6),
+            "mono_gap": fmt_dec(mono_fin, 6),
             "uses_4702": False,
         },
         "large_N_enclosure": {
+            "random_trace_range_4702": [str(l_F), str(m_F)],
             "lower_exact": str(U_F),
-            "lower_decimal": f"{float(U_F):.6f}",
+            "lower_decimal": fmt_dec(U_F, 6),
             "upper_exact": str(b_inf_F),
-            "upper_decimal": f"{float(b_inf_F):.6f}",
+            "upper_decimal": fmt_dec(b_inf_F, 6),
             "width_exact": str(width),
-            "width_decimal": f"{float(width):.6f}",
-            "reduction_vs_6761_pct": f"{100.0 * float(1 - width / width_6761):.2f}%",
-            "reduction_vs_4702_pct": f"{100.0 * float(1 - width / width_4702):.2f}%",
-            "B_inf_at_b": f"{float(B_inf_b):.6f}",
-            "B_low_at_U": f"{float(B_low_U):.6f}",
-            "Q_U": f"{float(Q_U):.6f}",
-            "slope_Q": f"{float(slope_Q):.6f}",
-            "D_U": f"{float(D_U):.6f}",
+            "width_decimal": fmt_dec(width, 6),
+            "reduction_vs_6761_pct": fmt_dec(100 * (1 - width / width_6761), 2) + "%",
+            "reduction_vs_4702_pct": fmt_dec(100 * (1 - width / width_4702), 2) + "%",
+            "B_inf_at_b": fmt_dec(B_inf_b, 6),
+            "B_low_at_U": fmt_dec(B_low_U, 6),
+            "Q_U": fmt_dec(Q_U, 6),
+            "slope_Q": fmt_dec(slope_Q, 6),
+            "D_U": fmt_dec(D_U, 6),
             "R": str(R),
-            "site_gap": f"{float(site_gap):.6f}",
-            "bond_gap": f"{float(bond_gap):.6f}",
-            "deriv_at_U": f"{float(deriv_at_U):.6f}",
+            "site_gap": fmt_dec(site_gap, 6),
+            "bond_gap": fmt_dec(bond_gap, 6),
+            "deriv_at_U": fmt_dec(deriv_at_U, 6),
         },
         "loops": loop_summary,
-        "negative_controls_passed": 4,
+        "negative_controls_passed": 5,
     }
     print(json.dumps(out, indent=2))
 

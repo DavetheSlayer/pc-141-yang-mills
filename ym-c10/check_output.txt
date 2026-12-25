@@ -1,6 +1,6 @@
 {
   "status": "ALL_CHECKS_PASSED",
-  "elapsed_sec": 1.807,
+  "elapsed_sec": "3.073",
   "plaquette_stencil": {
     "edges": 704,
     "pairs": 4434,
@@ -22,6 +22,10 @@
     "uses_4702": false
   },
   "large_N_enclosure": {
+    "random_trace_range_4702": [
+      "949/1000",
+      "9757/10000"
+    ],
     "lower_exact": "9691/10000",
     "lower_decimal": "0.969100",
     "upper_exact": "24381/25000",
@@ -32,13 +36,13 @@
     "reduction_vs_4702_pct": "35.37%",
     "B_inf_at_b": "19.672262",
     "B_low_at_U": "19.568687",
-    "Q_U": "0.387800",
-    "slope_Q": "17.107800",
-    "D_U": "31.714134",
-    "R": "1747/5000",
-    "site_gap": "0.000061",
-    "bond_gap": "0.005500",
-    "deriv_at_U": "-520.320527"
+    "Q_U": "0.387693",
+    "slope_Q": "17.090000",
+    "D_U": "31.714156",
+    "R": "7003/20000",
+    "site_gap": "0.003366",
+    "bond_gap": "0.003343",
+    "deriv_at_U": "-519.768993"
   },
   "loops": {
     "w6": {
@@ -81,5 +85,5 @@
       "z_rms": "47547/50000"
     }
   },
-  "negative_controls_passed": 4
+  "negative_controls_passed": 5
 }

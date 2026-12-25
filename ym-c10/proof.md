@@ -164,7 +164,7 @@ For the elementary plaquette $\gamma = (1, 2, -1, -2)$, taking all edges with BF
 
 ## 4. Proof of Theorem 1, Part 2 (Lower Bound $u \ge 0.9691$)
 
-Fix a subsequential limit $u \in [l, b] = [0.949, 0.97524]$ as $L, N \to \infty$, and assume for contradiction that $u \le U := 9691/10000 = 0.9691$.
+Fix a subsequential limit $u \in [l, b] = [0.949, 0.97524]$ as $L, N \to \infty$, and assume for contradiction that $u \le U := 9691/10000 = 0.9691$. Note carefully that while the mean satisfies $u \le b = 0.97524$ by §3, the random trace $x = \operatorname{tr} C$ is only controlled on the full #4702 range $[l, m] = [0.949, 0.9757]$ with probability tending to $1$; both the bivariate Bernstein grid in §4.1 and the chord bound for $\mathbb{E}[x^2]$ in §4.2 therefore use the full upper endpoint $m = 9757/10000 = 0.9757$.
 
 ### 4.1 Quadratic Spectral Test and Bivariate Bernstein Certificate for $q = u - \beta \mathbb{E}[\operatorname{tr} S^2]$
 On the 704-edge plaquette stencil, `verify_certificate.py` certifies a weight vector $c_{\text{low}}$ with $\alpha_1 > 0$ such that for all $u \in [l, U]$,
@@ -197,14 +197,14 @@ For any quadratic polynomial $a(x)$, $\operatorname{tr}(a(x)(C - xI)) = 0$ ident
 $$
 \Phi(x, c) := (1 - c^2) - \kappa\Big(B_0 (1 - c^2)(1 + c_1 t + c_2 t^2)^2 - 2\gamma\big(x + c_1(t^2 - \tfrac{1-x^2}{2}) + c_2(2 x t^2 + t^3)\big) + \gamma^2\Big) - a(x) t - L_1 x.
 $$
-By #4702 §§1–7, with probability tending to $1$, $x \in [l, b]$ and every eigenvalue $c_j$ of $C$ lies in $[z_0, 1]$. Therefore, if $\Phi(x, c) \ge L_0$ for all $(x, c) \in [l, b] \times [z_0, 1]$, averaging over the eigenvalues of $C$ and taking expectations gives
+By #4702 §§1–7, with probability tending to $1$, $x \in [l, m] = [0.949, 0.9757]$ and every eigenvalue $c_j$ of $C$ lies in $[z_0, 1] = [0.73, 1]$. Therefore, if $\Phi(x, c) \ge L_0$ for all $(x, c) \in [l, m] \times [z_0, 1]$, averaging over the eigenvalues of $C$ and taking expectations gives
 $$
 \mathbb{E}[\operatorname{tr} S^2] \ge L_0 + L_1 u \implies q := u - \beta \mathbb{E}[\operatorname{tr} S^2] \le Q(u) := (1 - 10 L_1) u - 10 L_0.
 $$
-In `verify_certificate.py`, we fix rational parameters $(c_1, c_2, \kappa, \gamma, a(x), L_1)$ and subdivide $[l, b] \times [z_0, 1]$ into an $8 \times 16$ grid of $128$ sub-rectangles. On each sub-rectangle, we convert $\Phi(x, c)$ exactly into the bivariate Bernstein basis over $\mathbb{Q}$ and take the minimum of all Bernstein coefficients, certifying a rigorous rational lower bound $L_0$ and hence an exact affine bound $q \le Q(u)$ with positive slope $S_Q = 1 - 10 L_1 = 17.1078 > 0$ and
-$$
-Q(U) \approx 0.387800.
-$$
+In `verify_certificate.py`, we fix exact rational parameters $(c_1, c_2, \kappa, \gamma, a_0', a_1', a_2', L_1) = (\frac{8217}{5000}, -\frac{64817}{10000}, \frac{3717}{500000}, \frac{3589}{4000}, -\frac{143}{100000}, \frac{277}{5000}, -\frac{103}{250}, -\frac{1609}{1000})$ and subdivide the full #4702 rectangle $[l, m] \times [z_0, 1] = [0.949, 0.9757] \times [0.73, 1]$ into an $8 \times 16$ grid of $128$ sub-rectangles. On each sub-rectangle, we convert $\Phi(x, c)$ exactly into the bivariate Bernstein basis over $\mathbb{Q}$ and take the minimum of all Bernstein coefficients, certifying a rigorous rational lower bound $L_0$ and hence an exact affine bound $q \le Q(u)$ with positive slope $S_Q = 1 - 10 L_1 = 1709/100 = 17.09 > 0$ and
+$
+Q(U) \approx 0.387693.
+$
 
 ### 4.2 Transported-Derivative Loop Bounds for the Bond Cut Cost $D_0$
 From Yu (#4702, §8) and Titov (#6761, `lower.md` §§A–C) — which use only transfer-matrix positivity, reflection at a common time slice, two time-dependent integration identities without any decay assumption, and the polynomial commutator at a single marked temporal bond — any subsequential limit $(u, q, r)$ (with $r = \beta \mathbb{E}\operatorname{tr}(B_0 S_0)$) satisfies
@@ -215,7 +215,7 @@ where $D_0$ is the sum over differentiated spatial plaquette words:
 $$
 D_0 = 4\!\left[2\,\mathbb{E}[\operatorname{Re} Z_{8,\text{same}}] + 2\,\mathbb{E}[\operatorname{Re}(Z_1 Z_6)] + \frac{1}{5}\big(3\,\mathbb{E}[\operatorname{Re} Z_6] + 3\,\mathbb{E}[\operatorname{Re}(Z_1 Z_1')]\big) + \frac{4}{25} u + \frac{1}{125}\right] + 12\,\mathbb{E}[\operatorname{Re} Z_{8,\text{diff}}].
 $$
-Here $Z_1, Z_1'$ are single temporal plaquette traces (with $\mathbb{E}[\operatorname{Re} Z_1] = u$, $x \in [l, b]$, $y \to 0$), $Z_6$ is the 6-link corner loop $(2, 1, 4, -1, -2, -4)$, $Z_{8,\text{same}}$ is the 8-link same-detour loop $(2, 1, -2, 4, 2, -1, -2, -4)$, and $Z_{8,\text{diff}}$ is the 8-link distinct-detour loop $(2, 1, -2, 4, 3, -1, -3, -4)$.
+Here $Z_1, Z_1'$ are single temporal plaquette traces (with $\mathbb{E}[\operatorname{Re} Z_1] = u$, $x \in [l, m]$, $y \to 0$), $Z_6$ is the 6-link corner loop $(2, 1, 4, -1, -2, -4)$, $Z_{8,\text{same}}$ is the 8-link same-detour loop $(2, 1, -2, 4, 2, -1, -2, -4)$, and $Z_{8,\text{diff}}$ is the 8-link distinct-detour loop $(2, 1, -2, 4, 3, -1, -3, -4)$.
 
 We tighten every term of $D_0$ rigorously:
 1. **Radius-2 transported-derivative stencils on the three loops:** Using BFS radius $2$ around each simple loop (301, 392, and 380 edges respectively; all embed injectively in $\Lambda_L$ for $L \ge 10$), `verify_certificate.py` certifies exact rational bounds $B_6(U) \approx 12.5610$, $B_{8,\text{same}}(U) \approx 10.5552$, and $B_{8,\text{diff}}(U) \approx 9.4471$ (with positive slopes $\alpha_1 > 0$, hence valid for all $u \in [l, U]$).
@@ -223,25 +223,25 @@ We tighten every term of $D_0$ rigorously:
    $$
    \mathbb{E}[\operatorname{Re} Z_6] \le \frac{96179}{100000}, \qquad \mathbb{E}[\operatorname{Re} Z_{8,\text{same}}] \le \frac{95487}{100000}, \qquad \mathbb{E}[\operatorname{Re} Z_{8,\text{diff}}] \le \frac{47493}{50000} = 0.94986.
    $$
-3. **RMS and chord bounds for product runs:** For the 6-link RMS bound, the complex-trace test $F = x_6 \operatorname{Im} W_6 - y_6 \operatorname{Re} W_6$ (#6761, `lower.md` §C) with $B_6(U)$ yields $\sqrt{\mathbb{E}|Z_6|^2} \le \sqrt{B_6(U)/(B_6(U)+1)} < 96243/100000$. For single temporal plaquettes with $x \in [l, b]$, $y \to 0$, and mean $u \le U$, the chord bound gives $\mathbb{E}|Z_1|^2 = \mathbb{E}[x^2] \le (l + b) U - l b < (96917/100000)^2$.
+3. **RMS and chord bounds for product runs:** For the 6-link RMS bound, the complex-trace test $F = x_6 \operatorname{Im} W_6 - y_6 \operatorname{Re} W_6$ (#6761, `lower.md` §C) with $B_6(U)$ yields $\sqrt{\mathbb{E}|Z_6|^2} \le \sqrt{B_6(U)/(B_6(U)+1)} < 96243/100000$. For single temporal plaquettes with $x \in [l, m] = [0.949, 0.9757]$, $y \to 0$, and mean $u \le U$, the chord bound gives $\mathbb{E}|Z_1|^2 = \mathbb{E}[x^2] \le (l + m) U - l m = 93928747/10^8 < (96917/100000)^2$.
 
 Substituting these into $D_0$ yields, for all $u \in [l, U]$,
 $$
-D_0 \le D(U) \approx 31.714134 \qquad (\text{vs. } 32.005 \text{ in \#6761}).
+D_0 \le D(U) = \frac{39642695241}{1250000000} \approx 31.714156 \qquad (\text{vs. } 32.005 \text{ in \#6761}).
 $$
 
 ### 4.3 Site and Bond Elimination on $[l, U]$
-Set $R := 1747/5000 = 0.3494$. For any $u \in [l, U]$, we have $q \le Q(u) \le Q(U) \approx 0.387800$ and $4l - 2Q(U) > 3 > 0$.
+Set $R := 7003/20000 = 0.35015$. For any $u \in [l, U]$, we have $q \le Q(u) \le Q(U) \approx 0.387693$ and $4l - 2Q(U) > 3 > 0$.
 - **Site elimination:** If $r \ge R$, then $r \le q \le Q(U)$ implies
   $$
   R^2 \le r^2 \le (4u - 2r)(q - r) \le (4U - 2R)(Q(U) - R),
   $$
-  contradicting the exact rational check $R^2 - (4U - 2R)(Q(U) - R) \approx +0.000061 > 0$. Hence $r < R$.
+  contradicting the exact rational check $R^2 - (4U - 2R)(Q(U) - R) \approx +0.003366 > 0$. Hence $r < R$.
 - **Bond elimination:** Since $r < R < 4l \le 4u$ and $D_0 \le D(U)$, the bond inequality implies $f(u) := (4u - R)^2 - Q(u)(D(U) + R) \le 0$. Its derivative satisfies
   $$
-  f'(u) = 8(4u - R) - S_Q (D(U) + R) \le 8(4U - R) - S_Q (D(U) + R) \approx -520.32 < 0
+  f'(u) = 8(4u - R) - S_Q (D(U) + R) \le 8(4U - R) - S_Q (D(U) + R) \approx -519.77 < 0
   $$
-  on $[l, U]$. Therefore $f(u) \ge f(U) \approx +0.005500 > 0$ for all $u \in [l, U]$, contradiction.
+  on $[l, U]$. Therefore $f(u) \ge f(U) \approx +0.003343 > 0$ for all $u \in [l, U]$, contradiction.
 
 This proves $u \ge 9691/10000 = 0.9691$ for every subsequential limit as $L, N \to \infty$. Finally, choosing $L_k \ge N_k$ approximating any $z_k \in S_{N_k}$ within $1/N_k$ yields the stated assertion for $S_N$. $\square$
 
@@ -252,7 +252,7 @@ This proves $u \ge 9691/10000 = 0.9691$ for every subsequential limit as $L, N \
 Every geometric, algebraic, Bernstein, and rational inequality in §§2–4 is independently verified from scratch in exact integer and `fractions.Fraction` arithmetic by the standalone zero-dependency Python 3 script `verify_certificate.py`:
 
 ```bash
-python3 -I -B verify_certificate.py
+python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-c10/verify_certificate.py
 ```
 
-The script refuses to run under `-O`/`-OO`, checks injective torus embedding for $L \ge 10$ (odd and even), verifies all frame-ordering invariants and plaquette tilings, evaluates all $6$ stencils and $128$ bivariate Bernstein sub-rectangles in exact rational arithmetic, and passes $4$ explicit negative controls in ~1.8 seconds.
+The script refuses to run under `-O`/`-OO` (exiting with status `2`), uses zero floating-point operations, checks injective torus embedding for $L \ge 10$ (odd and even), verifies all frame-ordering invariants and plaquette tilings, evaluates all $6$ stencils and $128$ bivariate Bernstein sub-rectangles on the full #4702 rectangle $[0.949, 0.9757] \times [0.73, 1]$ in exact rational arithmetic, and passes $5$ explicit negative controls in ~4.3 seconds.
