@@ -1,0 +1,13 @@
+# RMPR4 Research Log — PC-141 Block YM-D11
+
+- **Runtime:** `rmpr4-alpha` `4.0.0-alpha.5` (manifest `daafd06fbc9c2e38e8cfe054d60d728158f5157ac1e3eaf255bfaa9e15e1f627`)
+- **Project directory:** `/workspace/yang-mills/rmpr4/pc141/ym-d11/`
+- **Date:** 2026-12-25 (America/Chicago)
+
+## Chronological Milestones
+1. **Initialization & Prior-Art Audit:** Initialized fresh `rmpr4-alpha` project and inspected `yangmills.json` (YM-D11) and all Physics Commons YM-D11 issues: `#4736` (accepted), `#5946` (accepted), and `#6832` (accepted 2026-12-25). Confirmed no newer YM-D11 issues.
+2. **Theorem 1 Discovery & Verification:** Derived exact scalar-energy differentiation $f_p \dot f_p = -S \cdot \mathrm{Im}\, H$ (eliminating the cube cross-product via $(v \times \mathrm{Im}\, V) \cdot v = 0$) and symmetric link-force factorization $-\dot H = A H - H B$ (eliminating both $\mathrm{Ad}_H$ conjugations), cutting leading PDE constants from $64 \to 24$ and $48 \to 18$. Checked boundary cases $f_p = 0, 2$ and $g_e = 0$.
+3. **Theorem 2 Discovery & Verification:** Combined Theorem 1 with the exact-rational 4D heat-kernel $\ell^2$ bound $\|p_u\|_2 < 1/(10u)$ ($40\times$ over `#4736`), 4th-moment CTRW exit bound $(48u^2+8u)/d^4$, and $Q_{R/2}$-window dissipation integral $1154\epsilon_*$, yielding $\epsilon_* = 2^{-15}$ ($2^{29}\times$), $C_f = 2^{10}$ ($16\times$), $C_g = 2^{24}$ ($2^{32}\times$).
+4. **Theorem 3 Discovery & Verification:** Centered the recursive order-$k$ commutator words of `#6832` to cut support radius in half ($\lceil (k+1)m/2 \rceil$) and finite-$N$ trace budgets by $2^{k+1}\times$. Proved the exact-rational finite-$N$ Vandermonde parity obstruction matching $K+1$ local energy moments with opposite circle expectations $\pm 1$.
+5. **Theorem 4 Discovery & Verification:** Initial Riccati rational search revealed a sign trap at $b \to 0$ (caught immediately by exact polynomial computation). Pivoted to exact 3-line integration by parts on $v\sqrt{v(2-v)}$ with partial-fraction identity $(3-2v)/(2-v) = \frac{3}{2} - \frac{v}{4} - \frac{v^2}{4(2-v)}$, yielding $\mathbb{E}_b[v] < \min(1, \frac{6}{4b+1})$ (exact through $O(b^{-2})$) and strictly sharper MGF/energy/tail bounds for all $\beta > 0$.
+6. **Exact-Rational Verifier & Adversarial Audit:** Wrote `verify_certificate.py` (pure `fractions.Fraction`, zero floats, zero `math.*`, refuses `-O` with exit code 2, 8 negative controls). Caught an overly strong assertion `p_exit == p_exit_4` in the curvature branch (where $d = \lfloor \rho/8 \rfloor$ can be $1$), repaired it to `p_exit <= p_exit_2`, and re-verified: `ALL_CHECKS_PASSED (elapsed_ms=341)`, `-O` exit code `2`.
