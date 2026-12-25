@@ -1,0 +1,18 @@
+=== YM-B17 EXACT-RATIONAL CERTIFICATE VERIFIER (PURE Q, ZERO FLOATS) ===
+[OK] Self-audit: zero float literals, zero math/third-party imports, assertions active.
+[OK] Section 2 & Audit: exact SO(3) Haar moments (n=0..6), |phi|^2 = 1/2 + chi_1/4 - chi_2/4, and v1/v2 ratio 3^{2|ell|-6} verified.
+[OK] Theorem 1 (Universal all d >= 3): beta_KP^free(d) = 1/(56*(2d-3)) => u <= 0.537226, LHS <= 0.123715 < a = 0.142857; beta_KP^bc(d) = 1/(120*(2d-3)) => u <= 0.355661, LHS <= 0.467528 < a = 0.500000.
+     d=3: beta_KP^free_sharp = 1/163 (0.006134), u=0.553943, LHS=0.141461 < 0.142857; univ 1/168 > Dobrushin (6(d-1)(1-e^(-8b(d-1))) >= 1.090122 > 1)
+     d=4: beta_KP^free_sharp = 1/268 (0.003731), u=0.558364, LHS=0.140456 < 0.142857; univ 1/280 > Dobrushin (6(d-1)(1-e^(-8b(d-1))) >= 1.478584 > 1)
+     d=5: beta_KP^free_sharp = 1/375 (0.002666), u=0.557271, LHS=0.134724 < 0.142857; univ 1/392 > Dobrushin (6(d-1)(1-e^(-8b(d-1))) >= 1.881349 > 1)
+     d=6: beta_KP^free_sharp = 1/480 (0.002083), u=0.558995, LHS=0.135708 < 0.142857; univ 1/504 > Dobrushin (6(d-1)(1-e^(-8b(d-1))) >= 2.288920 > 1)
+     d=10: beta_KP^free_sharp = 1/905 (0.001104), u=0.558746, LHS=0.131945 < 0.142857; univ 1/952 > Dobrushin (6(d-1)(1-e^(-8b(d-1))) >= 3.933416 > 1)
+[OK] Theorem 2 (Sharpened RP bound): on (0, 1/(4200*d)] (> 9e184 x wider than #4804's (10d)^(-128)), sup_R V_beta(R) <= 16*log(3/beta) + (288d-520)*beta < 16*log(3/beta) + 0.07; improves #4258 by > 2.48 uniformly for all d >= 3 on (0, beta_KP^free(d)].
+[OK] Theorem 3 (d=3): rho=0.511025, theta=0.766538 < 4/5, V_lb(R>=8, beta_KP) >= 0.423289 > 0, C_lb(d, R>=8) <= 49.357320.
+[OK] Theorem 3 (d=4): rho=0.508179, theta=0.762269 < 4/5, V_lb(R>=8, beta_KP) >= 0.622499 > 0, C_lb(d, R>=8) <= 53.244715.
+[OK] Theorem 3 (d=5): rho=0.506967, theta=0.760450 < 4/5, V_lb(R>=8, beta_KP) >= 0.708050 > 0, C_lb(d, R>=8) <= 55.850942.
+[OK] Theorem 3 (d=6): rho=0.506295, theta=0.759442 < 4/5, V_lb(R>=8, beta_KP) >= 0.755663 > 0, C_lb(d, R>=8) <= 57.813845.
+[OK] Theorem 3 (d=10): rho=0.505191, theta=0.757787 < 4/5, V_lb(R>=8, beta_KP) >= 0.834252 > 0, C_lb(d, R>=8) <= 62.823165.
+[OK] Negative controls NC1-NC8: 8/8 hypothesis perturbations cleanly rejected.
+Runtime: 70 ms
+ALL_CHECKS_PASSED
