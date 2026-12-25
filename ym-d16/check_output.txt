@@ -1,0 +1,11 @@
+YM-D16 Exact-Rational Certificate Verifier (fractions.Fraction ONLY)
+====================================================================
+Check 1 (Theorem 1a - Reversion & Strictly-Lowering): {'K_scalar': 8, 'f_coeffs_1_to_4': ['1', '3/5', '23/275', '-1046/1925'], 'K_frame': 5, 'strictly_lowering_orders': 5}
+Check 2 (Theorem 1b - Conversion Group Law):          {'K': 4, 'group_law_verified': True, 'inverse_recovery_verified': True}
+Check 3 (Theorem 1c - Remainder Transfer):            {'N': 3, 'exact_degree_0_to_N_cancellation': True, 'tested_points': 3}
+Check 4 (Theorem 2  - Group Invariants & Ratios):     {'simple_groups_verified': 8, 'ratios': {'SU2/SO3': '8/3', 'Sp4/SO5': '8/5', 'SU4/SO6': '4/3'}, 'U1_colorNorm': '0'}
+Check 5 (Theorem 3  - Triangle Cumulant & Parity):    {'free_offset_zero': True, 'order1_general_verified': True, 'order1_normal_ordered_verified': True}
+Check 6 (Theorem 4  - Inverse-Frame Renewal Bounds):  {'K': 6, 'B_6': '11911/1400', 'sharpness_exact': True}
+Negative Controls (9/9 passed): ['NC1_nonzero_chi0_breaks_inversion', 'NC2_zero_slope_impossible_inversion', 'NC3_weight_raising_breaks_strictlyLowering', 'NC4_reversed_order_fails_group_law', 'NC5_omitting_Zinv_breaks_OPE_recovery', 'NC6_abelian_U1_violates_nonzeroTree', 'NC7_SU2_vs_SO3_embedding_mismatch_8_3', 'NC8_broken_parity_violates_freeOffset', 'NC9_naive_inverse_norm_bound_fails']
+Elapsed: 1.1196s
+ALL_CHECKS_PASSED
