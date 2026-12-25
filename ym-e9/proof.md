@@ -212,18 +212,18 @@ and the same calculation without the $p_i < \eta$ cutoff gives $\sum_\omega \|u_
 
 ---
 
-## 3. Theorem 3 — Full $(0, 1/2]$ Single-Period Obstruction Family & Period-$\ell$ Spectral-Gap Escape
+## 3. Theorem 3 — Full $(0, 1/2]$ Single-Period Obstruction Family & Period-$\ell$ Vacuum-Weight Amplification
 
 ### Statement
 
 **Theorem 3.**
-1. **(Sharpness of the single-period $1/2$ barrier for every rational $p_0 \in (0, 1/2]$)** For every rational $r_0 = u/v \in (0, 1/2]$ ($u, v \in \mathbb{N}$, $1 \le 2u \le v$), there exists a sequence of finite-dimensional positive self-adjoint transfers $T_{N,k}$ with $a = (\log 2)/N$, $M = k N$ ($k \ge 4$), uniformly bounded thermal sums $\sum_i p_i^\beta$ for every $\beta > 0$, identical normalized periodic word traces of **every** order $m \ge 1$ on even and odd meshes, identical clustering bounds (M3) of every order, and limiting vacuum weight
+1. **(Sharpness of the single-period $1/2$ barrier for every rational $p_0 \in (0, 1/2]$)** For every rational $r_0 = u/v \in (0, 1/2]$ ($u, v \in \mathbb{N}$, $1 \le 2u \le v$), there exists a sequence of finite-dimensional positive self-adjoint transfers $T_{N,k}$ with simple unit vacuum, $a = (\log 2)/N$, $M = k N$ ($k \ge 4u + 4$), uniformly bounded thermal sums $\sum_i p_i^\beta$ for every $\beta > 0$, identical normalized periodic word traces **(M2)** of **every** order $m \ge 1$ on even and odd meshes, clustering bounds **(M3)** of every order $\ell \ge 1$ ($\lim_{k \to \infty} \lim_{N \to \infty} H_\ell / H_1^\ell = 1$), and limiting vacuum weight
    $$
    \lim_{k \to \infty} \lim_{N \to \infty} p_0 = \frac{u}{v},
    $$
    for which no orthogonal (or even vacuum-leaking) representatives have actual inner mesh limits with non-constant outer time decay.
 
-2. **(Period-$\ell$ spectral-gap escape for arbitrary $p_0 \in (0, 1/2]$)** Let $T$ be any positive compact self-adjoint normalized transfer with vacuum probability $p_0 \ge c_0 > 0$ at period $M$ and relative spectral gap $\theta := \lambda_1^M / \lambda_0^M = p_1 / p_0 \le \theta_0 < 1$. Then at any integer period multiple $\ell M$ ($\ell \ge 2$), the vacuum probability $p_0^{(\ell)} := \lambda_0^{\ell M} / \operatorname{Tr}(T^{\ell M})$ satisfies the exact lower bound
+2. **(Period-$\ell$ vacuum-weight amplification and conditional majority criterion at period $\ell M$)** Let $T$ be any positive compact self-adjoint normalized transfer with vacuum probability $p_0 \ge c_0 > 0$ at period $M$ and relative spectral gap $\theta := \lambda_1^M / \lambda_0^M = p_1 / p_0 \le \theta_0 < 1$. Then at any integer period multiple $\ell M$ ($\ell \ge 2$), the vacuum probability $p_0^{(\ell)} := \lambda_0^{\ell M} / \operatorname{Tr}(T^{\ell M})$ satisfies the exact lower bound
    $$
    p_0^{(\ell)} = \frac{1}{1 + \sum_{i \ge 1} (p_i/p_0)^\ell} \ge \frac{p_0}{p_0 + (1 - p_0)\theta^{\ell - 1}} \ge \frac{c_0}{c_0 + (1 - c_0)\theta_0^{\ell - 1}}. \tag{3.1}
    $$
@@ -231,28 +231,65 @@ and the same calculation without the $p_i < \eta$ cutoff gives $\sum_\omega \|u_
    $$
    \ell > 1 + \frac{\ln\bigl((1 - c_0)/c_0\bigr)}{\ln(1/\theta_0)}, \tag{3.2}
    $$
-   we have $p_0^{(\ell)} > 1/2$ strictly, so Theorem 2 and the majority criterion apply at period $\ell M$ (with margin $c^{(\ell)} = \frac{c_0}{c_0 + (1-c_0)\theta_0^{\ell-1}} > 1/2$). Moreover, if a two-ratio isolation witness from YM-E8 ($Q_j \ge c > 0$, $D_j \le b < 1$ at period $M$) is available, then $\theta_0 = b^{1/(j+1)} < 1$ and (3.2) applies directly.
+   we have $p_0^{(\ell)} > 1/2$ strictly, with margin $c^{(\ell)} := \frac{c_0}{c_0 + (1 - c_0)\theta_0^{\ell - 1}} > 1/2$. Moreover, if a two-ratio isolation witness from YM-E8 ($Q_j \ge c > 0$, $D_j \le b < 1$ at period $M$) is available, then $\theta_0 = b^{1/(j+1)} < 1$ and (3.1)–(3.2) apply directly.
+
+   **Conditional application of the majority criterion at period $\ell M$:** If, **in addition** to $p_0 \ge c_0$, $\theta \le \theta_0 < 1$, and (3.2), the lattice sequence satisfies the periodic word-limit hypothesis **(M2)**, the clustering bounds **(M3)**, and a uniform thermal-sum bound $S_\beta^{(\ell)} := \sum_{i \ge 0} (p_i^{(\ell)})^\beta \le K_\beta^{(\ell)}$ (for some $\beta \in (0, 1/2)$) **at period $\ell M$**, then Theorem 2 and the majority criterion of #6341 apply at period $\ell M$ with majority margin $c^{(\ell)} > 1/2$.
+
+   *Remark (non-inheritance of (M2) at period $\ell M$; obstruction of #6341 is not broken).* Passing to period $\ell M$ boosts only the vacuum weight $p_0^{(\ell)}$ and does **not** automatically preserve the period-$M$ word limits (M2), nor does it escape or break the obstruction of #6341 (or Part 1 above). In #6341's example at period $2M$, the unshifted and shifted copies have period-$2M$ weights $1$ and $1/2$ (instead of $1$ and $1$), so the two-slab reading alternates between even and odd meshes and (M2) fails at period $2M$; the transfer operator $T_{N,k}$ itself is unchanged and has no representatives at any period.
 
 ### Proof of Theorem 3
 
-**Part 1.** Set $a = (\log 2)/N$, $M = k N$ ($k \ge 4$), so $L_k = M a = k \log 2$ and $e^{-L_k/k} = 1/2$. Let system $A$ be a two-level transfer with energies $\{0, 1\}$ and slab $|1\rangle\langle 0|$ of width $0$, and let system $B$ have energies $\{0, 1 + 2/k\}$ and slab $|1\rangle\langle 0|$.
+**Part 1.** Set $\alpha_1 := \log_2(2u) \ge 1$, $\alpha_2 := \log_2(4u) = \alpha_1 + 1 \ge 2$, and $c := 2u + 2 \in \mathbb{N}$. Since $2^x > x$ for all $x > 0$, applying this to $x = \log_2(2u)$ yields $2u > \alpha_1$, so $c = 2u + 2 > \alpha_1 + 2 > \alpha_2$ and the six shift offsets are strictly ordered:
+$$
+0 < \alpha_1 < \alpha_2 < c < c + \alpha_1 < c + \alpha_2.
+$$
+Choose $a = (\log 2)/N$ and $M = k N$ with integer $k \ge 4u + 4 > c + \alpha_2$, so $L_k = M a = k \log 2$, $e^{-L_k \alpha_1 / k} = (2u)^{-1}$, and $e^{-L_k \alpha_2 / k} = (4u)^{-1}$. Let system $A$ be a two-level transfer with energies $\{0, 1\}$ and active slab $|1\rangle\langle 0|$ of width $r_{\mathrm{s}} = 0$, and let system $B$ have energies $\{0, 1 + c/k\}$ and active slab $|1\rangle\langle 0|$ of width $r_{\mathrm{s}} = 0$.
 - On **even** $N$, form the direct sum of:
-  (i) $1$ copy of $A$ at energy shift $0$ (unnormalized period-$M$ trace $1 + 2^{-k}$);
-  (ii) $2$ copies of $B$ shifted by $1/k$ (each having unnormalized trace $2^{-1}(1 + 2^{-k-2})$, aggregate $1 + 2^{-k-2}$);
-  (iii) when $v > 2u$, $2(v - 2u)$ spectator one-level copies shifted by $\frac{\log_2(2u)}{k}$ with zero slab (each having unnormalized weight $(2u)^{-1}$, aggregate $\frac{v - 2u}{u}$).
-- On **odd** $N$, swap $A$ and $B$: $1$ copy of $B$ at shift $0$, $2$ copies of $A$ shifted by $1/k$, and the same $2(v - 2u)$ zero-slab spectators shifted by $\frac{\log_2(2u)}{k}$.
+  (i) $1$ copy of $A$ at energy shift $0$ (ground weight $1$);
+  (ii) $v - 2u$ copies of $A$ at energy shift $s_1 := \alpha_1 / k$ (each having ground weight $(2u)^{-1}$, aggregate $\frac{v - 2u}{2u}$);
+  (iii) $v$ copies of $B$ at energy shift $s_1 = \alpha_1 / k$ (each having ground weight $(2u)^{-1}$, aggregate $\frac{v}{2u}$).
+- On **odd** $N$, form the direct sum of:
+  (i) $1$ copy of $B$ at energy shift $0$ (ground weight $1$);
+  (ii) $2(v - 2u)$ copies of $B$ at energy shift $s_2 := \alpha_2 / k$ (each having ground weight $(4u)^{-1}$, aggregate $\frac{v - 2u}{2u}$);
+  (iii) $2v$ copies of $A$ at energy shift $s_2 = \alpha_2 / k$ (each having ground weight $(4u)^{-1}$, aggregate $\frac{v}{2u}$).
 
-Because $2 e^{-L_k / k} = 1$, for every word built from the active slab $|1\rangle\langle 0|$ and its adjoint, the unnormalized trace on the $A$-sector is $1 \cdot \operatorname{Tr}_A(\cdots)$ on even $N$ and $2 \cdot \frac{1}{2} \operatorname{Tr}_A(\cdots)$ on odd $N$ — identical up to $O(a)$ integer rounding, and likewise for $B$. The partition function on both parities is
-$$
-Z = (1 + 2^{-k}) + (1 + 2^{-k-2}) + \frac{v - 2u}{u} = \frac{v}{u} + \frac{5}{4} 2^{-k},
-$$
-so $p_0 = 1/Z \to u/v$ as $k \to \infty$. The non-vacuum active spectra at fixed $k$ are $\{1/k, 1, 1 + 3/k\}$ (even) and $\{1/k, 1 + 2/k, 1 + 1/k\}$ (odd), whose only common point is $1/k$ (while spectators carry zero slab and shift $\frac{\log_2(2u)}{k} \to 0$). By Laplace-transform uniqueness, any common inner limit measure on $[0, \infty)$ is supported on $\{0, 1/k, \frac{\log_2(2u)}{k}\}$, so its outer limit as $k \to \infty$ is constant in $t$ and cannot match any non-constant continuum target $e^{-t}$.
+Every copy carries its active slab $|1\rangle\langle 0|$, so the total slab $S = \bigoplus_j |1_j\rangle\langle 0_j|$ is block-diagonal across all copies. Because $s_1, s_2 > 0$, the unit eigenvalue $\lambda_0 = 1$ (energy $0$) is simple on both parities. The Hilbert-space dimension is $2(2v - 2u + 1)$ on even $N$ and $2(4v - 4u + 1)$ on odd $N$, independent of $N$ and $k$, so $\sum_i p_i^\beta \le 2(4v - 4u + 1)$ for every $\beta > 0$.
+
+- *Partition function and vacuum weight.* On even $N$, the total $A$-sector ground weight is $1 + \frac{v - 2u}{2u} = \frac{v}{2u}$ and the total $B$-sector ground weight is $\frac{v}{2u}$. On odd $N$, the total $B$-sector ground weight is $1 + \frac{2(v - 2u)}{4u} = \frac{v}{2u}$ and the total $A$-sector ground weight is $\frac{2v}{4u} = \frac{v}{2u}$. Hence on both parities,
+  $$
+  Z_{\mathrm{even}} = Z_{\mathrm{odd}} = \frac{v}{2u}\bigl((1 + 2^{-k}) + (1 + 2^{-k-c})\bigr) = \frac{v}{2u}\bigl(2 + 2^{-k} + 2^{-k-c}\bigr),
+  $$
+  so $p_0 = 1/Z \to u/v$ as $k \to \infty$.
+- *Identical periodic word traces (M2).* For any periodic word $W = T^{n_1} S^{\sigma_1} \cdots T^{n_{2m}} S^{\sigma_{2m}}$ built from $S, S^*$ with $\sum_{j=1}^{2m} n_j = M$, a copy at shift $s$ contributes $T_{\mathrm{copy}}^{n_j} = e^{-a n_j s} T_{\mathrm{base}}^{n_j}$, so the shift factors multiply around the full period to $\prod_j e^{-a n_j s} = e^{-L_k s}$. Summing over all copies gives
+  $$
+  \operatorname{Tr}_{\mathrm{even}}(W) = \operatorname{Tr}_{\mathrm{odd}}(W) = \frac{v}{2u}\bigl(\operatorname{Tr}_A(W) + \operatorname{Tr}_B(W)\bigr),
+  $$
+  so every normalized periodic word trace $Z^{-1}\operatorname{Tr}(W)$ of every order $m \ge 1$ is identical on even and odd meshes (and converges as $N \to \infty$ at fixed $k$).
+- *Clustering bounds (M3) of every order $\ell \ge 1$.* Let $B_1 = S^* T^{n_*} S$ ($n_* a \to t_* > 0$) and $B_\ell = B_1 T^g \cdots T^g B_1$ ($g a \to s_g > 0$, $D_\ell = \ell n_* + (\ell - 1)g < M$). On a copy of $A$ (resp. $B$) at shift $s$, $B_1 = e^{-a n_*(s + E)} |0\rangle\langle 0|$ with $E = 1$ (resp. $E = 1 + c/k$), so $\operatorname{Tr}_{\mathrm{copy}}(T^{M - D_\ell} B_\ell) = e^{-L_k s} x^\ell$ where $x_A := e^{-a n_*}$ and $x_B := e^{-a n_*(1 + c/k)}$. Summing over all copies on either parity yields
+  $$
+  H_\ell = \frac{1}{Z}\cdot\frac{v}{2u}\bigl(x_A^\ell + x_B^\ell\bigr) = \frac{x_A^\ell + x_B^\ell}{2 + 2^{-k} + 2^{-k-c}}.
+  $$
+  The factor $v/(2u)$ cancels identically, giving for every $\ell \ge 1$:
+  $$
+  \frac{H_\ell}{H_1^\ell} = \frac{\bigl(2 + 2^{-k} + 2^{-k-c}\bigr)^{\ell - 1}\bigl(x_A^\ell + x_B^\ell\bigr)}{\bigl(x_A + x_B\bigr)^\ell}.
+  $$
+  Taking $N \to \infty$ ($x_A \to e^{-t_*}$, $x_B \to e^{-t_*(1 + c/k)}$) and then $k \to \infty$ ($x_B \to e^{-t_*}$, $2^{-k} \to 0$) yields
+  $$
+  \lim_{k \to \infty}\lim_{N \to \infty}\frac{H_\ell}{H_1^\ell} = \frac{2^{\ell - 1} \cdot 2 e^{-\ell t_*}}{(2 e^{-t_*})^\ell} = 1 \le 1,
+  $$
+  establishing (M3) for every order $\ell \ge 1$.
+- *Non-existence of representatives.* At fixed $k \ge 4u + 4$, the Hamiltonian spectra are contained in
+  $$
+  \operatorname{Spec}(H_{\mathrm{even}}) \subseteq \left\{0,\ \frac{\alpha_1}{k},\ 1,\ 1 + \frac{\alpha_1}{k},\ 1 + \frac{c + \alpha_1}{k}\right\}, \qquad
+  \operatorname{Spec}(H_{\mathrm{odd}}) \subseteq \left\{0,\ \frac{\alpha_2}{k},\ 1 + \frac{\alpha_2}{k},\ 1 + \frac{c}{k},\ 1 + \frac{c + \alpha_2}{k}\right\}.
+  $$
+  By the strict ordering $0 < \alpha_1 < \alpha_2 < c < c + \alpha_1 < c + \alpha_2 < k$, we have $\operatorname{Spec}(H_{\mathrm{even}}) \cap \operatorname{Spec}(H_{\mathrm{odd}}) = \{0\}$. If any sequence of representatives $\{v_{N,k}\}$ (orthogonal or vacuum-leaking) has an inner mesh limit $F_k(t) = \lim_{N \to \infty} \langle v_{N,k}, T_{N,k}^{\lfloor t/a \rfloor} v_{N,k}\rangle$ for all $t \ge 0$, then any weak-$*$ subsequential limit $\mu_k^{\mathrm{even}}$ (resp. $\mu_k^{\mathrm{odd}}$) of the spectral measures along even (resp. odd) $N$ is supported on $\operatorname{Spec}(H_{\mathrm{even}})$ (resp. $\operatorname{Spec}(H_{\mathrm{odd}})$) and has Laplace transform $F_k(t)$. By uniqueness of Laplace transforms on $[0, \infty)$, $\mu_k^{\mathrm{even}} = \mu_k^{\mathrm{odd}} =: \mu_k$, whence $\operatorname{supp}(\mu_k) \subseteq \{0\}$. Thus $F_k(t) \equiv \mu_k(\{0\})$ is constant in $t$ (identically $0$ for vacuum-orthogonal representatives), so its outer limit as $k \to \infty$ is constant in $t$ and cannot match any non-constant continuum target $e^{-t}$.
 
 **Part 2.** Since $p_i / p_0 \le p_1 / p_0 = \theta$ for all $i \ge 1$ and $\ell \ge 2$,
 $$
 \sum_{i \ge 1} \left(\frac{p_i}{p_0}\right)^\ell \le \theta^{\ell - 1} \sum_{i \ge 1} \frac{p_i}{p_0} = \theta^{\ell - 1} \frac{1 - p_0}{p_0}.
 $$
-Inverting $1 + \sum_{i \ge 1} (p_i/p_0)^\ell$ gives (3.1) directly. Since $\frac{x}{x + (1-x)\theta^{\ell-1}}$ is strictly increasing in $x \in (0, 1)$ and strictly decreasing in $\theta \in (0, 1)$, substituting $p_0 \ge c_0$ and $\theta \le \theta_0$ gives the second inequality in (3.1). Finally, $\frac{c_0}{c_0 + (1-c_0)\theta_0^{\ell-1}} > \frac{1}{2} \iff (1 - c_0)\theta_0^{\ell-1} < c_0 \iff \theta_0^{\ell-1} < \frac{c_0}{1-c_0}$, which is equivalent to (3.2). For #6341's obstruction ($c_0 = 1/2$, $\theta_0 = 1/2$), (3.2) holds already at $\ell = 2$, yielding $p_0^{(2)} \ge 2/3 > 1/2$. $\square$
+Inverting $1 + \sum_{i \ge 1} (p_i/p_0)^\ell$ gives (3.1) directly. Since $\frac{x}{x + (1-x)\theta^{\ell-1}}$ is strictly increasing in $x \in (0, 1)$ and strictly decreasing in $\theta \in (0, 1)$, substituting $p_0 \ge c_0$ and $\theta \le \theta_0$ gives the second inequality in (3.1). Finally, $\frac{c_0}{c_0 + (1-c_0)\theta_0^{\ell-1}} > \frac{1}{2} \iff (1 - c_0)\theta_0^{\ell-1} < c_0 \iff \theta_0^{\ell-1} < \frac{c_0}{1-c_0}$, which is equivalent to (3.2). When (M2), (M3), and the thermal-sum bound $S_\beta^{(\ell)} \le K_\beta^{(\ell)}$ also hold at period $\ell M$, all hypotheses of Theorem 2 and #6341's majority criterion are satisfied at period $\ell M$ with majority threshold $c^{(\ell)} > 1/2$. For #6341's obstruction ($c_0 = 1/2$, $\theta_0 = 1/2$) at $\ell = 2$, (3.1) gives $p_0^{(2)} \ge 2/3 > 1/2$, but on even (resp. odd) $N$ the $A$- and $B$-sectors carry period-$2M$ weights $(1, 1/2)$ (resp. $(1/2, 1)$), so $H_1^{(2M)}$ alternates between even and odd meshes and (M2) fails at period $2M$. $\square$
 
 ---
 
@@ -315,5 +352,5 @@ $$
 
 1. All four theorems are **conditional** (Theorems 1–3) or **finite-regulator exact** (Theorem 4): none verifies the physical separated-trace, thermal-weight, phase-identification, or clustering hypotheses on the 4D Wilson YM-D15 sequence.
 2. Theorem 1 weakens the thermal summability exponent from $\beta = 1/3$ to any $\beta < 1/2$ (at the cost of higher-order separated traces $H_{r}, H_{2r}$) and tightens the repair constants nearly $2\times$, but does not eliminate the need for small mesh-dependent column corrections.
-3. Theorem 2 makes the majority criterion completely quantitative and finite-order (eliminating compactness and infinite-order dyadic clustering), while Theorem 3 shows that the single-period $1/2$ threshold is sharp on all of $(0, 1/2]$ and is escaped at period $\ell M$ once a spectral gap $\theta < 1$ is available.
+3. Theorem 2 makes the majority criterion completely quantitative and finite-order (eliminating compactness and infinite-order dyadic clustering), while Theorem 3 shows that the single-period $1/2$ threshold is sharp on all of $(0, 1/2]$ (with full (M2) and (M3) clustering) and quantifies the period-$\ell M$ vacuum-weight boost $p_0^{(\ell)} > 1/2$ under a spectral gap $\theta < 1$, which feeds into the majority criterion at period $\ell M$ only when (M2), (M3), and the thermal-sum bound also hold at period $\ell M$ (it does not break #6341's obstruction).
 4. Constructing actual physical lattice representatives on the 4D Wilson trajectory and closing YM-E9 unconditionally remain open.

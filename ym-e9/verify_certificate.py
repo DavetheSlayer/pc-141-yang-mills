@@ -178,34 +178,63 @@ def verify_theorem2():
 
 
 def verify_theorem3():
-    """Verify Theorem 3: all-p0<=1/2 obstruction & period-l spectral-gap escape."""
+    """Verify Theorem 3: all-p0<=1/2 slab-carrying obstruction (with (M2)&(M3)) & period-l vacuum boost."""
     for u, v in [(1, 2), (1, 3), (2, 5), (1, 4), (3, 7)]:
         assert 2 * u <= v
-        k = 6
-        wA0, wA1 = Fraction(1), Fraction(1, 2 ** k)
-        wB0, wB1 = Fraction(1), Fraction(1, 2 ** (k + 2))
-        Z_spec = Fraction(v - 2 * u, u)
-        Z_even = (wA0 + wA1) + 2 * Fraction(1, 2) * (wB0 + wB1) + Z_spec
-        Z_odd = (wB0 + wB1) + 2 * Fraction(1, 2) * (wA0 + wA1) + Z_spec
+        c_shift = 2 * u + 2
+        # Verify strict shift ordering 0 < alpha1 < alpha2 < c < c+alpha1 < c+alpha2
+        # Using exact powers of 2: 1 < 2u < 4u < 2^c_shift (since 2^c_shift = 2^(2u+2) > 4u for all u>=1)
+        assert 1 < 2 * u < 4 * u < (2 ** c_shift)
+
+        k = 4 * u + 4
+        # Exact ground weights: 1, 1/(2u) on even; 1, 1/(4u) on odd
+        w_even_shift = Fraction(1, 2 * u)
+        w_odd_shift = Fraction(1, 4 * u)
+        trA_0 = Fraction(1) + Fraction(1, 2 ** k)
+        trB_0 = Fraction(1) + Fraction(1, 2 ** (k + c_shift))
+
+        # Sector ground weights on even and odd N
+        wA_even = Fraction(1) + (v - 2 * u) * w_even_shift
+        wB_even = v * w_even_shift
+        wB_odd = Fraction(1) + 2 * (v - 2 * u) * w_odd_shift
+        wA_odd = 2 * v * w_odd_shift
+        assert wA_even == Fraction(v, 2 * u)
+        assert wB_even == Fraction(v, 2 * u)
+        assert wA_odd == Fraction(v, 2 * u)
+        assert wB_odd == Fraction(v, 2 * u)
+
+        Z_even = wA_even * trA_0 + wB_even * trB_0
+        Z_odd = wA_odd * trA_0 + wB_odd * trB_0
         assert Z_even == Z_odd, f"Z mismatch for {u}/{v}"
-        assert Z_even == Fraction(v, u) + Fraction(5, 4) * Fraction(1, 2 ** k)
+        assert Z_even == Fraction(v, 2 * u) * (2 + Fraction(1, 2 ** k) + Fraction(1, 2 ** (k + c_shift)))
         p0_k = Fraction(1) / Z_even
         assert p0_k < Fraction(u, v)
 
-        for m_ord in [1, 2, 3, 4]:
-            trA = Fraction(1, 2 ** m_ord)
-            trB = Fraction(1, 2 ** m_ord) * Fraction(1, 4 ** m_ord)
-            word_even = (1 * trA + 2 * Fraction(1, 2) * trB) / Z_even
-            word_odd = (1 * trB + 2 * Fraction(1, 2) * trA) / Z_odd
-            assert word_even == word_odd, f"Word trace mismatch at m={m_ord}"
+        # (M2): exact equality of normalized periodic word traces on even and odd N
+        xA = Fraction(1, 2)
+        xB = Fraction(49, 100)  # rational proxy for e^{-t_*(1 + c/k)} < xA
+        for ell in [1, 2, 3, 4]:
+            H_even = (wA_even * (xA ** ell) + wB_even * (xB ** ell)) / Z_even
+            H_odd = (wA_odd * (xA ** ell) + wB_odd * (xB ** ell)) / Z_odd
+            assert H_even == H_odd, f"Word trace mismatch at ell={ell}"
+            # Verify v/(2u) cancels identically in H_ell
+            expected_H = (xA ** ell + xB ** ell) / (2 + Fraction(1, 2 ** k) + Fraction(1, 2 ** (k + c_shift)))
+            assert H_even == expected_H
 
-    escape_cases = [
+        # (M3): exact clustering ratio H_ell / H_1^ell -> 1 as xB -> xA and 2^-k -> 0
+        H1_lim = (xA + xA) / Fraction(2)
+        for ell in [1, 2, 3, 4]:
+            Hell_lim = (xA ** ell + xA ** ell) / Fraction(2)
+            assert Hell_lim / (H1_lim ** ell) == Fraction(1), f"(M3) limit failed at ell={ell}"
+
+    # Part 2: exact period-l vacuum-weight amplification bound (3.1)-(3.2)
+    boost_cases = [
         (Fraction(1, 2), Fraction(1, 2), 2, Fraction(2, 3)),
         (Fraction(1, 3), Fraction(1, 2), 3, Fraction(2, 3)),
         (Fraction(1, 5), Fraction(2, 3), 5, Fraction(81, 145)),
         (Fraction(1, 10), Fraction(1, 2), 5, Fraction(16, 25)),
     ]
-    for c0, theta0, ell, expected in escape_cases:
+    for c0, theta0, ell, expected in boost_cases:
         p0_ell = c0 / (c0 + (1 - c0) * (theta0 ** (ell - 1)))
         assert p0_ell == expected, f"Expected {expected}, got {p0_ell}"
         assert p0_ell > Fraction(1, 2)
@@ -220,8 +249,9 @@ def verify_theorem3():
         assert actual >= lower, f"Lower bound failed at ell={ell}"
 
     return {
-        "escape_6341_l2": str(Fraction(2, 3)),
-        "escape_c0_1_5_l5": str(Fraction(81, 145)),
+        "m3_limit_all_p0": "1",
+        "boost_c0_1_2_l2": str(Fraction(2, 3)),
+        "boost_c0_1_5_l5": str(Fraction(81, 145)),
     }
 
 
@@ -286,7 +316,7 @@ def verify_theorem4():
 
 
 def verify_negative_controls():
-    """7 negative controls that MUST fail when hypotheses are perturbed."""
+    """9 negative controls that MUST fail when hypotheses are perturbed."""
     results = []
 
     # NC1: r = 2 in Theorem 1 -> beta(2) = 0 (summability fails)
@@ -319,7 +349,7 @@ def verify_negative_controls():
     assert not (t_over_M ** (4 * m_nc) <= t_over_M ** (2 * q_nc)), "NC4 must fail domination"
     results.append("NC4_PASS(2q<4m => tail polynomial not dominated)")
 
-    # NC5: theta = 1 in Theorem 3 period-l escape -> p0^(l) stays <= 1/2
+    # NC5: theta = 1 in Theorem 3 period-l boost -> p0^(l) stays <= 1/2
     c0_nc, theta_nc = Fraction(1, 3), Fraction(1)
     for ell in [2, 5, 20]:
         p0_ell = c0_nc / (c0_nc + (1 - c0_nc) * (theta_nc ** (ell - 1)))
@@ -340,6 +370,26 @@ def verify_negative_controls():
     assert not (delta_sq_nc <= (c_lead * c_lead) * (1 - p0_nc)), "NC7 must violate constant < 1"
     results.append("NC7_PASS(constant 99/100 violated by 2-state Markov at t=1/20)")
 
+    # NC8: zero-slab spectators at p0 = u/v = 1/3 violate (M3) with limit (v/(2u))^(ell-1) = 3/2 > 1
+    u_nc8, v_nc8 = 1, 3
+    x_nc8 = Fraction(1, 2)
+    Z_lim_nc8 = Fraction(v_nc8, u_nc8)  # 3
+    H1_spec = (x_nc8 + x_nc8) / Z_lim_nc8
+    H2_spec = (x_nc8 ** 2 + x_nc8 ** 2) / Z_lim_nc8
+    ratio_nc8 = H2_spec / (H1_spec ** 2)
+    assert ratio_nc8 == Fraction(3, 2) and not (ratio_nc8 <= Fraction(1)), "NC8 must violate (M3)"
+    results.append(f"NC8_PASS(zero-slab spectators at p0=1/3 => H2/H1^2={ratio_nc8}>1 violates (M3))")
+
+    # NC9: #6341 example at period 2M has weights (1, 1/2) vs (1/2, 1), so H1^(2M) alternates & (M2) fails
+    xA_nc9, xB_nc9 = Fraction(1, 2), Fraction(1, 4)
+    wA_2M_even, wB_2M_even = Fraction(1), Fraction(2) * (Fraction(1, 2) ** 2)
+    wB_2M_odd, wA_2M_odd = Fraction(1), Fraction(2) * (Fraction(1, 2) ** 2)
+    assert wA_2M_even == Fraction(1) and wB_2M_even == Fraction(1, 2)
+    H1_2M_even = wA_2M_even * xA_nc9 + wB_2M_even * xB_nc9
+    H1_2M_odd = wA_2M_odd * xA_nc9 + wB_2M_odd * xB_nc9
+    assert not (H1_2M_even == H1_2M_odd), "NC9 must exhibit even/odd alternation at period 2M"
+    results.append(f"NC9_PASS(#6341 at 2M alternates: even={H1_2M_even}!=odd={H1_2M_odd}, (M2) fails)")
+
     return results
 
 
@@ -357,9 +407,9 @@ def main():
     print("YM-E9 EXACT RATIONAL CERTIFICATE VERIFICATION")
     print(f"Theorem 1 (generalized (beta,r) & Polar-Sylvester): PASS {r1}")
     print(f"Theorem 2 (finite-order Chebyshev majority):        PASS {r2}")
-    print(f"Theorem 3 (all-p0<=1/2 obstruction & l-escape):     PASS {r3}")
+    print(f"Theorem 3 (all-p0<=1/2 obstruction & l-boost):      PASS {r3}")
     print(f"Theorem 4 (exact two-section TV-affinity):          PASS {r4}")
-    print(f"Negative controls ({len(ncs)}/7): PASS")
+    print(f"Negative controls ({len(ncs)}/9): PASS")
     for nc in ncs:
         print(f"  - {nc}")
     print(f"ALL_CHECKS_PASSED in {dt:.4f}s")

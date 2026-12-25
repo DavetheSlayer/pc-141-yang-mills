@@ -17,9 +17,9 @@
      $$
      plus an unbounded-support criterion requiring only ONE finite higher moment $2q > 4m$ (no infinite dyadic clustering) and an explicit volumetric $\epsilon$-net bound for (M7) generalized to any $\beta \in (0, 1/2)$.
 
-3. **Theorem 3 — Full $(0, 1/2]$ Single-Period Obstruction Family & Period-$\ell$ Spectral-Gap Escape:**
-   - Extends #6341 majority.md §6's single $p_0 \to 1/2$ obstruction to every rational $p_0 = u/v \in (0, 1/2]$ via an explicit finite-dimensional alternating transfer family with identical normalized periodic word traces of all orders.
-   - Proves that under any spectral gap $\theta = p_1/p_0 \le \theta_0 < 1$ and $p_0 \ge c_0 > 0$ (e.g., from YM-E8's two-ratio isolation test), passing to integer period multiple $\ell M$ with $\ell > 1 + \frac{\ln((1-c_0)/c_0)}{\ln(1/\theta_0)}$ strictly forces $p_0^{(\ell)} \ge \frac{c_0}{c_0 + (1-c_0)\theta_0^{\ell-1}} > 1/2$, breaking #6341's obstruction already at $\ell = 2$ ($p_0^{(2)} \ge 2/3$).
+3. **Theorem 3 — Full $(0, 1/2]$ Single-Period Obstruction Family & Period-$\ell$ Vacuum-Weight Amplification:**
+   - Extends #6341 majority.md §6's single $p_0 \to 1/2$ obstruction to every rational $p_0 = u/v \in (0, 1/2]$ via an explicit finite-dimensional alternating transfer family in which **every** copy carries the active slab $|1\rangle\langle 0|$ at parity-separated shifts ($\alpha_1/k$ on even $N$, $\alpha_2/k = (\alpha_1+1)/k$ on odd $N$, with $c = 2u + 2$): this gives identical normalized periodic word traces (M2) of every order, exact clustering bounds (M3) with $\lim_{k\to\infty}\lim_{N\to\infty} H_\ell / H_1^\ell = 1$ for every $\ell \ge 1$, and $\operatorname{Spec}(H_{\mathrm{even}}) \cap \operatorname{Spec}(H_{\mathrm{odd}}) = \{0\}$, ruling out any non-constant inner-limit representatives.
+   - Proves that under any spectral gap $\theta = p_1/p_0 \le \theta_0 < 1$ and $p_0 \ge c_0 > 0$ (e.g., from YM-E8's two-ratio isolation test), passing to integer period multiple $\ell M$ with $\ell > 1 + \frac{\ln((1-c_0)/c_0)}{\ln(1/\theta_0)}$ strictly forces $p_0^{(\ell)} \ge \frac{c_0}{c_0 + (1-c_0)\theta_0^{\ell-1}} > 1/2$. When **(M2)**, **(M3)**, and a **thermal-sum bound** $S_\beta^{(\ell)} \le K_\beta^{(\ell)}$ also hold at period $\ell M$, Theorem 2 and the majority criterion apply at period $\ell M$. Passing to period $\ell M$ does **not** escape or break #6341's obstruction (where at period $2M$ the copies carry weights $1$ and $1/2$, so $H_1^{(2M)}$ alternates between even and odd meshes and (M2) fails).
 
 4. **Theorem 4 — Asymptotically Exact Two-Section TV–Affinity Bound:**
    - Improves #6341 sections.md Eq. (2)'s $\delta_b \le 3\sqrt{1 - p_{0,b}}$ to
@@ -37,16 +37,16 @@
 | Two-sided repair budget (majority.md §5) | $1/k + 5d\, E_{k,d}$ | $1/k + (3 + \eta)d\, E_{k,d}$ ($\forall \eta > 0$) | Nearly $2\times$ sharper per window; $1.67\times$ total |
 | Majority localization (M6) | Non-quantitative compactness; all $m \ge 1$ & all dyadic $l \to \infty$ | Explicit finite-order $4m$: $\delta_m(c) = O(1/m)$ + single moment $2q > 4m$ | Explicit rate, finite order, zero compactness |
 | Simultaneous discrepancy (M7) | Non-quantitative $\epsilon$-net | Explicit volumetric bound (2.5) for all $\beta \in (0, 1/2)$ | Fully quantitative |
-| Single-period obstruction | Single point $p_0 \to 1/2$ | Every rational $p_0 = u/v \in (0, 1/2]$ | Full interval sharpness |
-| Escaping $p_0 \le 1/2$ | Not addressed | Period $\ell M$: $p_0^{(\ell)} \ge \frac{c_0}{c_0+(1-c_0)\theta_0^{\ell-1}} > 1/2$ | Breaks #6341 obstruction at $\ell = 2$ ($p_0^{(2)} \ge 2/3$) |
+| Single-period obstruction | Single point $p_0 \to 1/2$ | Every rational $p_0 = u/v \in (0, 1/2]$ (all copies carry slabs; (M2) & (M3) verified) | Full interval sharpness |
+| Period-$\ell M$ vacuum-weight boost | Not addressed | $p_0^{(\ell)} \ge \frac{c_0}{c_0+(1-c_0)\theta_0^{\ell-1}} > 1/2$; majority criterion conditional on (M2), (M3) & thermal-sum bound at $\ell M$ | Explicit period-multiple vacuum threshold (does not break #6341 obstruction) |
 | Two-section TV upper bound (sections.md (2)) | $\delta_b \le 3\sqrt{1 - p_{0,b}}$ ($>1$ for $p_{0,b} < 8/9$) | $\min(\sqrt{1-p_{0,b}} + 1 - p_{0,b}^2, \sqrt{1-p_{0,b}^3}) \le 1$ | $3\times$ sharper leading constant (asymptotically optimal) |
 
 ## Exact Rational Verification
 
-- **Command:** python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-e9/verify_certificate.py
-- **Result:** ALL_CHECKS_PASSED in 0.0039s (pure Python 3 stdlib, fractions.Fraction, zero floats).
-- **-O rejection:** python3 -O -I -B /workspace/yang-mills/rmpr4/pc141/ym-e9/verify_certificate.py exits with code 2.
-- **Negative controls:** 7/7 passed (NC1–NC7).
+- **Command:** `python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-e9/verify_certificate.py`
+- **Result:** `ALL_CHECKS_PASSED` (pure Python 3 stdlib, `fractions.Fraction`, zero floats).
+- **`-O` rejection:** `python3 -O -I -B /workspace/yang-mills/rmpr4/pc141/ym-e9/verify_certificate.py` exits with code `2`.
+- **Negative controls:** 9/9 passed (NC1–NC9, including NC8 verifying the zero-slab spectator (M3) violation $H_2/H_1^2 \to 3/2$ at $p_0 = 1/3$ and NC9 verifying #6341's period-$2M$ (M2) alternation).
 
 ## Scope & Open Parts
 

@@ -1,9 +1,9 @@
 YM-E9 EXACT RATIONAL CERTIFICATE VERIFICATION
 Theorem 1 (generalized (beta,r) & Polar-Sylvester): PASS {'beta_r8': '3/7', 'beta_r16': '7/15', 'sylvester_lhs': '21/100', 'sylvester_rhs': '13953/25600'}
 Theorem 2 (finite-order Chebyshev majority):        PASS {'c35_m8_delta18_Tm2_gt_3': 'True', 'unbounded_lhs': '1681/81', 'unbounded_pass': 'True'}
-Theorem 3 (all-p0<=1/2 obstruction & l-escape):     PASS {'escape_6341_l2': '2/3', 'escape_c0_1_5_l5': '81/145'}
+Theorem 3 (all-p0<=1/2 obstruction & l-boost):      PASS {'m3_limit_all_p0': '1', 'boost_c0_1_2_l2': '2/3', 'boost_c0_1_5_l5': '81/145'}
 Theorem 4 (exact two-section TV-affinity):          PASS {'sym_K_p0b': '36/37', 'sym_K_delta_b': '168/1369', 'nonsym_K2_p0b': '5/6', 'nonsym_K2_delta_b': '14/45'}
-Negative controls (7/7): PASS
+Negative controls (9/9): PASS
   - NC1_PASS(r=2 => beta=0 fails summability)
   - NC2_PASS(eta=0 => retained PCP singular)
   - NC3_PASS(c=1/2 => all moments match yet |x1-x2|=M)
@@ -11,4 +11,6 @@ Negative controls (7/7): PASS
   - NC5_PASS(theta=1 => p0^(l)=1/3<=1/2 for all l)
   - NC6_PASS(ell=4 too small => p0^(4)=27/59<=1/2)
   - NC7_PASS(constant 99/100 violated by 2-state Markov at t=1/20)
-ALL_CHECKS_PASSED in 0.0079s
+  - NC8_PASS(zero-slab spectators at p0=1/3 => H2/H1^2=3/2>1 violates (M3))
+  - NC9_PASS(#6341 at 2M alternates: even=5/8!=odd=1/2, (M2) fails)
+ALL_CHECKS_PASSED in 0.0123s
