@@ -1,0 +1,6 @@
+[PASS] THEOREM_1_OK
+[PASS] THEOREM_2_OK
+[PASS] THEOREM_3_OK
+[PASS] THEOREM_4_OK
+[PASS] NEGATIVE_CONTROLS_OK (8/8)
+ALL_CHECKS_PASSED in 4.4051s (exact rational fractions.Fraction, zero floats)
