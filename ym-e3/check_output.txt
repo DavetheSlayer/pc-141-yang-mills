@@ -1,0 +1,24 @@
+PASS [Check 1]: Theorem 1 — All 12 full-3D defect rows certified (D_s up to 0.132878, alpha_max=3/4, u_max=50)
+       D<=66439/500000 (s>=200000, NEW threshold 0.132878): s*m_lat > 1/500 (certified 0.002013, 305 bands, P<=11754.962)
+       D<=1063/8000 (s>=100000, NEW threshold 0.132875): s*m_lat > 7/2500 (certified 0.002851, 294 bands, P<=8302.454)
+       D<=13287/100000 (s>=50000, NEW threshold 0.13287): s*m_lat > 37/10000 (certified 0.003799, 284 bands, P<=6229.533)
+       D<=2657/20000 (s>=20000, vs #6890 0.0058): s*m_lat > 73/10000 (certified 0.007398, 263 bands, P<=3199.245)
+       D<=83/625 (s>=20000, vs #6890 0.013): s*m_lat > 21/1250 (certified 0.016887, 236 bands, P<=1401.431)
+       D<=83/625 (s>=5000, vs #6890 0.006): s*m_lat > 93/10000 (certified 0.009384, 255 bands, P<=2521.867)
+       D<=33/250 (s>=500, vs #6890 0.03): s*m_lat > 89/2000 (certified 0.044624, 204 bands, P<=530.347)
+       D<=1301/10000 (s>=20000, vs #6890 0.14): s*m_lat > 33/200 (certified 0.165907, 162 bands, P<=142.649)
+       D<=1301/10000 (s>=200, vs #6890 0.075): s*m_lat > 11/100 (certified 0.110049, 175 bands, P<=215.047)
+       D<=1301/10000 (s>=100, NEW s0=100): s*m_lat > 61/10000 (certified 0.006169, 268 bands, P<=3835.996)
+       D<=69/1000 (s>=200, vs #6890 1.18): s*m_lat > 71/50 (certified 1.422868, 92 bands, P<=16.632)
+       D<=69/1000 (s>=20, NEW s0=20): s*m_lat > 13/10 (certified 1.309577, 94 bands, P<=18.064)
+PASS [Check 2]: Theorem 2 — All 6 strip (1-side) defect rows certified (D_s up to 0.287)
+       STRIP D<=287/1000 (s>=20000, NEW strip 0.287 (2.16x #6890)): s*m_lat > 23/1000 (certified 0.023255, 165 bands)
+       STRIP D<=57/200 (s>=2000, NEW strip 0.285): s*m_lat > 21/200 (certified 0.105583, 128 bands)
+       STRIP D<=7/25 (s>=500, NEW strip 0.28): s*m_lat > 207/1000 (certified 0.207989, 111 bands)
+       STRIP D<=1/4 (s>=100, NEW strip 0.25): s*m_lat > 111/200 (certified 0.555808, 87 bands)
+       STRIP D<=2657/20000 (s>=200, strip at #6890 ceiling 0.13285): s*m_lat > 81/50 (certified 1.623495, 61 bands)
+       STRIP D<=1301/10000 (s>=50, strip at 0.1301, s>=50): s*m_lat > 163/100 (certified 1.634679, 61 bands)
+PASS [Check 3]: Theorem 3 — Singularity-free two-period bound (no G_N(l1)), exact 2-level sharpness, and noisy gap stability verified
+PASS [Check 4]: Theorem 4 — 3D SU(2) weak-coupling obstruction s > b / (576000 log(2+b)) certified for all b>=1, s>=3, u0>=1/1000
+PASS [Check 5]: All 7/7 negative controls properly rejected
+ALL_CHECKS_PASSED in 35.114s
