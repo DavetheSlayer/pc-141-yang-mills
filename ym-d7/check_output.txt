@@ -1,0 +1,14 @@
+CHECK_1_PASS: 4D conformal inversion orthogonality & curl_squares = 24 -> Wick prefactor = 3
+  SU(2) in U(2): dim=3, m=2, C_g=8, pi^2*b0=11/6, pi^4*A_G=9
+  SU(3) in U(3): dim=8, m=3, C_g=18, pi^2*b0=33/8, pi^4*A_G=24
+  SU(4) in U(4): dim=15, m=4, C_g=32, pi^2*b0=22/3, pi^4*A_G=45
+  SO(3) in U(3): dim=3, m=3, C_g=3, pi^2*b0=11/16, pi^4*A_G=9
+  SO(5) in U(5): dim=10, m=5, C_g=15, pi^2*b0=55/16, pi^4*A_G=30
+  Sp(2) in U(4): dim=10, m=4, C_g=24, pi^2*b0=11/2, pi^4*A_G=30
+CHECK_2_PASS: All 6 simple matrix groups verified; exact b_0-cancellation & SU(2)/SO(3) embedding-invariance confirmed
+CHECK_3_PASS: GFF polar integral = 384*pi; lambda^2 = d_g/(128*pi^5) yields 3*d_g/pi^4
+CHECK_4_PASS: Unselected-phase OS positivity violation (S^- = -S^+ < 0) & convexity rigidity verified
+CHECK_5_PASS: Single-mass on-shell conservation & GFF degree<=2 kernel = 1D purely transverse space verified
+CHECK_6_PASS: Running-coupling scheme-shift invariance & #4204 ratio R(0^+) = 9/(121 N^2) verified
+NEGATIVE_CONTROLS_PASS: 9/9 negative controls (NC1-NC9) confirmed
+ALL_CHECKS_PASSED (elapsed: 2.1487s)
