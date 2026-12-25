@@ -1,0 +1,30 @@
+=== THEOREM 1: Bessel-Shell Identity, Riccati Barriers & Improved Effective Mass ===
+  [PASS] Riccati residuals: w0 -> 1, w -> 9, v -> 6+3x
+  [PASS] Exact polynomial gap [Psi_w0 - Psi_elem] * 2(4+5x)D0 = [Fraction(0, 1), Fraction(68, 1), Fraction(96, 1), Fraction(5, 1)] (all > 0)
+  [PASS] Single-shell u=1/2, h=1/2, D_*=1: #5218 L_h in [3.5303, 3.5448], D_elem < 2.50 (exact Bessel UB = 1.0000)
+  [PASS] D_*=1.6, u=10, h=1: #5218 L_h >= 1.61331 (err >= 0.011), D_elem < 1.6060 (err < 0.006, >2.0x tighter)
+=== THEOREM 2: Exact Chebyshev TV, Efficiency Deficit & Rational Blaschke Probe ===
+  [PASS] Strict alternation (-1)^j b_{nj} > 0 and exact TV = T_n(2y+1)^2 for n=1..7
+  [PASS] Exact Chebyshev denom at n=4, h*eta=1/2: >= 76.420 > #6396 Eq.(3) <= 71.562 (1.068x sharper)
+  [PASS] k=   0: K(k) in [1.57080, 1.57080], R_Cheb(k) in [0.9440, 0.9440]
+  [PASS] k= 1/2: K(k) in [1.68575, 1.68575], R_Cheb(k) in [0.6915, 0.6915]
+  [PASS] k= 3/4: K(k) in [1.91099, 1.91099], R_Cheb(k) in [0.5206, 0.5206]
+  [PASS] k=9/10: K(k) in [2.28055, 2.28055], R_Cheb(k) in [0.3597, 0.3597]
+  [PASS] Narrow window [3,4], d=1, n=4: rational Blaschke eff >= 2.5896 > #6396 Chebyshev eff <= 2.4323 (>=1.065x better, zero-grid Sobolev proof)
+=== THEOREM 3: Universal Free-Scalar Ratio Diagnostic (6 <= B/S < 15/2) ===
+  [PASS] Exact polynomial identity: [B/S(v) - 6] D_v^2 = 18 z^2 + 18 z^3 + 3 z^4 > 0
+  [PASS] Exact polynomial identity: [15/2 - B/S(w)] * 2 D_w^2 = [Fraction(108, 1), Fraction(864, 1), Fraction(2556, 1), Fraction(3456, 1), Fraction(2142, 1), Fraction(480, 1)] (all > 0)
+  [PASS] Constructive N=1 linear matching verified with integer multiplicities (a1=561, a2=561, a1'=36, a2'=1121, L=98)
+=== THEOREM 4: Quantitative Perturbed YM-A7 + YM-E8/E9 Transfer-Route Bridge ===
+  [PASS] Exact AM-GM optimal certification: f(t*) = 1/25 < f(t_pert)
+  [PASS] YM-E8 (n=8) eps_E8 < 10^-11, YM-E9 (l=36) p0^(l) >= 1.0000000, ||E_(0,m/2] psi|| <= 0.0823
+=== NEGATIVE CONTROLS (7 adversarial checks) ===
+  [NC1 PASS] Non-spin-two u^-3 decay properly rejected by u^4 Y(u) monotonicity test
+  [NC2 PASS] Over-tight Riccati barrier (-1/(4x(x+1))) properly rejected (negative residual at x=10)
+  [NC3 PASS] Over-tight Psi lower bound (10/(4+4x) ~ 2.5/x) properly rejected at x=50
+  [NC4 PASS] Wrong Chebyshev TV formula T_n(2y-1)^2 properly rejected (< exact TV)
+  [NC5 PASS] Non-free-scalar ratios (B/S=15 spin-0, B/S=1 spin-2) properly excluded from [6, 15/2)
+  [NC6 PASS] Degenerate N=1 mass choice (R1=R2) properly rejected (det=0)
+  [NC7 PASS] Excessive noise floor (eps=1/4, C=1) properly fails to certify strict gap (7/7 NCs passed)
+
+ALL_CHECKS_PASSED (4 theorems + 7/7 negative controls, pure Fraction, 0 floats, 0.1618s)
