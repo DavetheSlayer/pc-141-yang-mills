@@ -1,0 +1,30 @@
+=== YM-R11 Exact Rational Certificate Verifier ===
+
+[Part I] Checking Theorem 1 (Hard-cutoff 3-layer coplanar singlet split)...
+  All 16 tori in {4,5}^4 + L=6,7 PASSED.
+  L >= 4 uniform: gamma = 5/14 (0.357143), max faces = 195, max int edges = 44
+  L >= 5 uniform: gamma = 5/16 (0.312500), faces = 185, int edges = 40
+  Unwrapped cylinder spans (axes 0..3): [(-1, 2), (-1, 2), (-1, 1), (-1, 1)] -> fits 5-step kinetic [-2,3] & 4-step spatial [-2,2].
+
+[Part II] Checking Theorem 2 (Finite-degree rational two-cube tests at b=10, N=8)...
+  w^(34) (j0=17): min(w_j) = 1.5001e-05 > 0, |w/k - 1| <= 13/10000 (worst 1.299310e-03, 89 intervals), X_16 = 7.9411e-07
+  w^(33) (j0=16): min(w_j) = 4.1356e-05 > 0, |w/k - 1| <= 9/2000 (worst 4.453177e-03, 84 intervals), X_16 = 4.3816e-05
+  w^(32) (j0=16): min(w_j) = 1.7524e-04 > 0, |w/k - 1| <= 7/500 (worst 1.390470e-02, 108 intervals), X_16 = 1.7184e-03
+
+  Certified sufficient two-cube tests for Q_8 = Z_16 / Z_8^16 >= 97/100:
+    (d_T=24, d_S=34) [basis=5525]: Y_16=7.0026e-05, (1-2X)(1-Y)=0.999928 >= 9999/10000 => 9999 I_16 >= 9700 I_8^16
+    (d_T=23, d_S=34) [basis=4900]: Y_16=4.7320e-04, (1-2X)(1-Y)=0.999525 >= 1999/2000 => 1999 I_16 >= 1940 I_8^16
+    (d_T=22, d_S=34) [basis=4324]: Y_16=3.0454e-03, (1-2X)(1-Y)=0.996953 >= 9969/10000 => 9969 I_16 >= 9700 I_8^16
+    (d_T=22, d_S=33) [basis=4324]: Y_16=6.0477e-03, (1-2X)(1-Y)=0.993865 >= 4969/5000 => 4969 I_16 >= 4850 I_8^16
+    (d_T=21, d_S=34) [basis=3795]: Y_16=1.8558e-02, (1-2X)(1-Y)=0.981440 >= 4907/5000 => 4907 I_16 >= 4850 I_8^16
+    (d_T=23, d_S=32) [basis=4900]: Y_16=4.4381e-03, (1-2X)(1-Y)=0.992140 >= 124/125 => 496 I_16 >= 485 I_8^16
+    (d_T=22, d_S=32) [basis=4324]: Y_16=2.2052e-02, (1-2X)(1-Y)=0.974587 >= 1949/2000 => 1949 I_16 >= 1940 I_8^16
+
+[Part III] Running 5 negative controls...
+  NC1 PASSED: gamma = 5/14 - 1/1000 rejected on L=4 (actual max = 5/14).
+  NC2 PASSED: gamma = 5/16 - 1/1000 rejected on L=5 (actual max = 5/16).
+  NC3 PASSED: eps = 1/10000 rejected for w^(34) (encountered 1.0387e-04).
+  NC4 PASSED: perturbed w^(33) has min(w_j) = -9.9586e-03 < 0 (rejected).
+  NC5 PASSED: (d_T=20, d_S=34) has (1-2X)(1-Y) = 0.893454 < 0.97 (rejected).
+
+ALL_CHECKS_PASSED in 2.579s
