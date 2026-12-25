@@ -1,0 +1,10 @@
+=== PC-141 YM-R16 EXACT RATIONAL CERTIFICATE VERIFIER ===
+  Suite1_Thm1_On_Moments_Cumulant: 232 exact checks PASSED
+  Suite2_Thm2_Canonical_KallenLehmann: 728 exact checks PASSED
+  Suite3_Thm3_Pythagorean_TwoScale: 1823 exact checks PASSED
+  Suite4_Thm4_OS_Gap_Rotations: 240 exact checks PASSED
+  Suite5_Negative_Controls: 10 exact checks PASSED
+TOTAL_EXACT_CHECKS: 3033
+NEGATIVE_CONTROLS_PASSED: 10/10
+RUNTIME_MS: 27.072
+ALL_CHECKS_PASSED
