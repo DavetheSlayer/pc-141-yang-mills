@@ -1,0 +1,25 @@
+=== THEOREM 1: Strong-Coupling Area Law (c=0, R_1=1, K_4-clique BFS bound) ===
+  PASS: alpha9 = 9^9/8^8, 4*R_9(z_c) = 729/1024 < 1, 1/alpha9 > 1.53/(13e)
+  PASS: All 6 strong-coupling witnesses certified up to b_sc = 424/10000 (c=0, R_1=1)
+=== THEOREM 2: Bessel Ratios, 3D Unit-Cube Bound & Wilson-vs-Villain Crossover ===
+  PASS: Bessel-ratio & Turan inequalities certified across 5 couplings, n=1..4
+  PASS: 3D unit-cube strict enhancement over 2D plaquette certified at b=1/2, 1, 2
+  PASS: Wilson-vs-Villain crossover bracketed for n=1, 2, 3
+=== THEOREM 3: Tomar K_* = 377.38 Root, Watson Series & Peierls-Factor Sensitivity ===
+  PASS: Watson partial sum, pi^2, K_root in [377.36345, 377.36355], Gsp(t*(377.38)) > 14.9663
+  PASS: Full Peierls-multiplier sensitivity table certified (mult=6..1: K*=377.36 -> 8.42)
+=== THEOREM 4: All-tau > 0 Non-Submodularity on Unit Cube (Upgrading Prop. E.12) ===
+  PASS: Regime 1a (0 < q <= 1/4) certified with margin > 1/3
+  PASS: Regime 1b (1/4 <= q <= 4/5) certified across 478 exact rational subintervals
+  PASS: Regime 2 (tau >= 2) certified via Poisson summation: tau*|ln(R4*R6)| < 0.0031 < 1/120
+=== NEGATIVE CONTROLS (8 hypothesis perturbations) ===
+  PASS NC1: b = 43/1000 breaches strong-coupling contraction (alpha9*S > 1)
+  PASS NC2: naive growth constant alpha=8 fails exact m=6 tree count R9[6]=881496
+  PASS NC3: Wilson-vs-Villain ordering reverses across b_cross(1)
+  PASS NC4: claiming 3D cube loop <= 2D single plaquette fails at b=1
+  PASS NC5: K = 377.36 < K_root fails Tomar's Fsp >= 14.9662 threshold
+  PASS NC6: rounded threshold 14.9664 fails at K_* = 377.38
+  PASS NC7: naive submodularity g({p,p'})g(empty) <= g({p})g({p'}) fails at tau = 1/2 < 3
+  PASS NC8: reversed Turan inequality I_1(1)^2 <= I_0(1)*I_2(1) fails
+
+ALL_CHECKS_PASSED (exact Fraction arithmetic, 0 floats, 0 math.*, 8/8 negative controls, 29573 ms)
