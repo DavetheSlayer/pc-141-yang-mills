@@ -2,13 +2,13 @@
 
 **Target block:** Physics Commons `PC-141` / `YM-D9` (*4D $SU(2)$ scalar Wilson construction and verification*, `YangMills.wilson_subsequence` in `ethanwsussman/Yang--Mills-LLM-experiment` at commit `3932084a9b82fc79466b4a2faad9ec032b637445`).
 **Prior submission:** Physics Commons `#4872` (Xiao Huang, 2026-12-21), which performed a source-level cryptographic, static escape-hatch, import-graph, prose-vs-Lean, and `flint.arb` numerical audit of `YM4 Lean`.
-**Verifier:** `verify_certificate.py` (pure Python 3 standard library `fractions.Fraction`, zero floating-point arithmetic, zero `math.*` calls, refuses `-O` with exit code 2, `8/8` hypothesis-perturbation negative controls).
+**Verifier:** `verify_certificate.py` (pure Python 3 standard library `fractions.Fraction`, zero floating-point arithmetic, zero `math.*` calls, refuses `-O` with exit code 2, `9/9` hypothesis-perturbation negative controls).
 
 ---
 
 ## 0. Scope and Honest Limits
 
-This work establishes **four new, self-contained mathematical theorems** directly about the exact `YM-D9` definitions in `Challenge.lean` and `doc/Theorem.tex`, strictly upgrading `#4872` on the reference kernel $C_{\mathrm{ref}}$, the 4D periodic-torus coupling-selection equation $F_K(g) = r(g_0)$, the OS component decomposition `HasOSDecomposition`, and the all-configuration tree-level $\operatorname{tr}(F^2)$ cumulants and 2-loop asymptotic freedom.
+This work establishes **four self-contained mathematical theorems** directly about the exact `YM-D9` definitions in `YM4 Lean/Challenge.lean` and `doc/Theorem.tex`, upgrading `#4872` on the reference kernel $C_{\mathrm{ref}}$, the 4D periodic-torus coupling-selection equation $F_K(g) = r(g_0)$ (building on the 4D strong-coupling Dobrushin estimates of Mihajlovic, `arXiv:2611.11534`), the necessity of the non-Gaussian clause in `HasOSDecomposition` and spatial-cluster de-mixing, and the all-configuration tree-level $\operatorname{tr}(F^2)$ cumulants and 2-loop asymptotic freedom.
 
 **What remains open (not claimed here):**
 - Independent Lean `v4.33.1` compilation and kernel replay (Con Leche / Nanoda / sandboxed `bwrap` `lake comparator`) of the 12,589-module `YM4 Lean` package.
@@ -108,17 +108,17 @@ $$
 
 ---
 
-## 3. Theorem 2: 4D Periodic-Torus Dobrushin Uniqueness, Exponential Decay of $F_K(g)$, and Multi-Root Separation on $\mathbb{T}_N^4$
+## 3. Theorem 2: Periodic-Torus $\mathbb{T}_N^4$ Decay of $F_K(g)$, Variance Ceiling, and Multi-Root Coupling Separation
 
-In `#4872`, non-monotonicity of $\kappa_2(\beta)$ (and hence the need for least-positive-root selection `sInf`) was illustrated only on a 6-plaquette 3-cube ($S^2$) toy model at 9 discrete $\beta$ values. Theorem 2 proves non-asymptotic strong-coupling exponential decay and multi-root coupling separation directly for the **actual 4D $SU(2)$ periodic-torus Wilson measure** $\mu_{N,\beta}$ on $\mathbb{T}_N^4$ ($N = 2L^{M+K} \ge 8$).
+In `#4872`, non-monotonicity of $\kappa_2(\beta)$ (and hence the need for least-positive-root selection `sInf`) was illustrated only on a 6-plaquette 3-cube ($S^2$) toy model at 9 discrete $\beta$ values. For the 4D $SU(2)$ Wilson action, the strong-coupling Dobrushin estimates—the 18 neighboring links per link, the single-link influence bound $\tanh(\beta)$, the Dobrushin threshold $\beta < \operatorname{arctanh}(1/18)$, and exponential covariance decay—are already established in **A. Mihajlovic, `arXiv:2611.11534` (Lemma LC.1, Proposition LC.2, and Theorem SC.1)** and are not claimed as new here. What Theorem 2 adds is: (i) direct instantiation on the **4D periodic torus** $\mathbb{T}_N^4$ ($N = 2L^{M+K} \ge 8$) matching `Challenge.lean`, (ii) an **explicit non-asymptotic bound on the `Challenge.lean` coupling-selection observable** $F_K(g) = \operatorname{Cov}_{N_0, g^{-2}}(\Phi(\chi), \Phi(\chi_0))$, and (iii) a **universal variance ceiling** $|F_K(g)| \le 36 L^{8K}$ and **at-least-two-roots theorem** for $F_K(g) = r(g_0)$ on $\mathbb{T}_N^4$.
 
 **Theorem 2.** Let $N = 2L^{M+K} \ge 8$ with $\ell_0 = 2L^M \ge 8$.
-1. *(Exact 4D Dobrushin contraction).* Each link $b$ on $\mathbb{T}_N^4$ shares a plaquette with exactly $18$ distinct neighboring links $b' \in \mathcal{N}(b)$. For any two boundary configurations $\eta, \eta'$ differing only at $b' \in \mathcal{N}(b)$, the single-link conditional Wilson laws satisfy
-   $$
+1. *(4D periodic-torus Dobrushin contraction; cf. Mihajlovic `arXiv:2611.11534`, Lemma LC.1 & Proposition LC.2).* Each link $b$ on the periodic torus $\mathbb{T}_N^4$ ($N \ge 3$) shares a plaquette with exactly $18$ distinct neighboring links $b' \in \mathcal{N}(b)$. For any two boundary configurations $\eta, \eta'$ differing only at $b' \in \mathcal{N}(b)$, the single-link conditional Wilson laws satisfy
+   $
    C_{b,b'}(\beta) := \sup_{\eta = \eta' \text{ off } b'} d_{\mathrm{TV}}\big(\gamma_b(\cdot \mid \eta),\, \gamma_b(\cdot \mid \eta')\big) \le \tanh(\beta) < \beta,
-   $$
+   $
    and $C_{b,b'}(\beta) = 0$ for $b' \notin \mathcal{N}(b)$. Hence Dobrushin's contraction parameter satisfies $\alpha(\beta) \le 18\tanh(\beta) < 18\beta < 1$ for all $\beta \in (0, \operatorname{arctanh}(1/18))$ (in particular for all $\beta \le 1/19$, i.e. $g \ge \sqrt{19}$).
-2. *(Non-asymptotic exponential decay on $\mathbb{T}_N^4$).* For all $\beta < \operatorname{arctanh}(1/18)$ and any two plaquettes $p, q$ at link-plaquette graph distance $d_{\mathrm{link}}(p, q) \ge 1$,
+2. *(Non-asymptotic exponential decay of $F_K(g)$ on $\mathbb{T}_N^4$; plaquette decay via `arXiv:2611.11534`, Theorem SC.1).* For all $\beta < \operatorname{arctanh}(1/18)$ and any two plaquettes $p, q$ at link-plaquette graph distance $d_{\mathrm{link}}(p, q) \ge 1$,
    $$
    |\operatorname{Cov}_{N,\beta}(s_p, s_q)| \le \frac{8\,\alpha(\beta)^{d_{\mathrm{link}}(p,q)}}{1 - \alpha(\beta)}.
    $$
@@ -142,41 +142,47 @@ since $\delta_b(s_p) \le 2$ for each of the $4$ links $b \in \partial p$. Becaus
 
 ---
 
-## 4. Theorem 3: Exact 4-Point Law of Total Cumulants, Gaussian-Mixture Obstruction, and Spatial-Cluster De-Mixing for `HasOSDecomposition`
+## 4. Theorem 3: Exact 4-Point Law of Total Cumulants, Necessity of the Non-Gaussian Clause in `HasOSDecomposition`, and Spatial-Cluster De-Mixing
 
-In `Challenge.lean` (`ContinuumLimitFor`), the continuum limit $S = \int_\Xi T^\xi\,d\rho(\xi)$ is asserted to satisfy `EuclideanAxioms S`, `HasOSDecomposition S` (each $T^\xi$ satisfies full `WilsonOS.Axioms` including spatial clustering), and $\kappa_4(S; f) > 0$ on some separated quadruple. Theorem 3 proves that $\kappa_4(S; f) > 0$ **never** certifies interacting components on its own, and constructs an exact spatial-cluster observable that removes 100% of the mixture artifact.
+In pinned `YM4 Lean/Challenge.lean`, `HasOSDecomposition S` asserts the existence of a probability space $(\Xi, \mu)$ and components $T^\xi$ satisfying **four** clauses:
+1. `IsProbabilityMeasure μ`,
+2. `∀ ξ, WilsonOS.Axioms (T ξ)` (all OS axioms including spatial clustering),
+3. the barycenter representation `S n (WilsonOS.tensor f) = ∫ ξ, T ξ n (WilsonOS.tensor f) ∂μ` for all separated `f`, and
+4. the **a.e.-non-Gaussian clause** `∀ᵐ ξ ∂μ, ∃ f : Fin 4 → Point → ℝ, Separated f ∧ connected (T ξ) f ≠ 0`.
 
-**Theorem 3.** Let $S = \int_\Xi T^\xi\,d\rho(\xi)$ be a probability mixture of centered ($T^\xi_1 = 0$) Schwinger families $T^\xi$ satisfying `WilsonOS.Axioms` (in particular, spatial clustering along any nonzero spatial vector $v$ with $v_3 = 0$).
+Thus `YangMills.wilson_subsequence` (via `ContinuumLimitFor`) **already asserts non-Gaussian components separately from** $\kappa_4(S; f) > 0$, precisely through clause (4) of `HasOSDecomposition S`. Let `HasWeakOSDecomposition S` denote the weaker barycenter condition consisting of clauses (1)–(3) alone (omitting clause (4)). Theorem 3 proves that clause (4) is **genuinely necessary**—`EuclideanAxioms S`, `HasWeakOSDecomposition S`, $S_2(f, f) > 0$, and $\kappa_4(S; f) > 0$ do **not** imply non-Gaussian components on their own—and constructs an exact spatial-cluster observable on $S$ that removes 100% of the mixture artifact.
+
+**Theorem 3.** Let $S = \int_\Xi T^\xi\,d\rho(\xi)$ be a probability mixture of centered ($T^\xi_1 = 0$) Schwinger families $T^\xi$ satisfying `WilsonOS.Axioms` (i.e., `HasWeakOSDecomposition S`, in particular spatial clustering along any nonzero spatial vector $v$ with $v_3 = 0$).
 1. *(Exact 4-point Law of Total Cumulants).* For any separated quadruple $f = (f_1, f_2, f_3, f_4)$,
-   $$
+   $
    \kappa_4(S; f) = \int_\Xi \kappa_4(T^\xi; f)\,d\rho(\xi)
    + \operatorname{Cov}_\rho\big(T^\xi_2(12), T^\xi_2(34)\big)
    + \operatorname{Cov}_\rho\big(T^\xi_2(13), T^\xi_2(24)\big)
    + \operatorname{Cov}_\rho\big(T^\xi_2(14), T^\xi_2(23)\big).
-   $$
-2. *(Gaussian-mixture obstruction).* There exists an explicit 2-component mixture $S = \frac{1}{2}T^{(1)} + \frac{1}{2}T^{(3)}$ of centered Gaussian OS-clustering Schwinger families ($T^{(c)}_n = c^{n/2} G_n$, e.g. scaled free massive scalar fields on $\mathbb{R}^4$) satisfying **all** `WilsonOS.EuclideanAxioms S`, `HasOSDecomposition S`, $S_2(f, f) > 0$, and $\kappa_4(S; f) = \operatorname{Var}_\rho(c)(G_{12}G_{34} + G_{13}G_{24} + G_{14}G_{23}) > 0$ (exact rational witness: $\kappa_4(S) = 31/24 > 0$), while $\kappa_4(T^\xi) \equiv 0$ identically for **every** $\xi \in \Xi$.
+   $
+2. *(Gaussian-mixture obstruction for `HasWeakOSDecomposition`; necessity of the fourth clause of `HasOSDecomposition`).* The explicit 2-component mixture $S = \frac{1}{2}T^{(1)} + \frac{1}{2}T^{(3)}$ of centered Gaussian OS-clustering Schwinger families ($T^{(c)}_n = c^{n/2} G_n$, e.g. scaled free massive scalar fields on $\mathbb{R}^4$) satisfies `WilsonOS.EuclideanAxioms S`, `HasWeakOSDecomposition S` (clauses 1–3 of `HasOSDecomposition`), $S_2(f, f) > 0$, and $\kappa_4(S; f) = \operatorname{Var}_\rho(c)(G_{12}G_{34} + G_{13}G_{24} + G_{14}G_{23}) > 0$ (exact rational witness: $\kappa_4(S) = 31/24 > 0$), while $\kappa_4(T^\xi) \equiv 0$ identically for **every** $\xi \in \Xi$. Consequently, $S$ does **not** satisfy full `HasOSDecomposition S` (it violates clause 4), proving that the fourth clause of `HasOSDecomposition` in `Challenge.lean` is indispensable and cannot be dropped in favor of $\kappa_4(S; f) > 0$.
 3. *(Exact spatial-cluster de-mixing identity and non-Gaussian weight bound).* Define the subtracted 4-point observable along any nonzero spatial vector $v$ ($v_3 = 0$):
-   $$
+   $
    \Delta_4(S; f; v) := \kappa_4(S; f_1, f_2, f_3, f_4)
    - \lim_{t\to+\infty}\Big[
      \kappa_4(S; f_1, f_2, \tau_{tv}f_3, \tau_{tv}f_4)
      + \kappa_4(S; f_1, f_3, \tau_{tv}f_2, \tau_{tv}f_4)
      + \kappa_4(S; f_1, f_4, \tau_{tv}f_2, \tau_{tv}f_3)
    \Big].
-   $$
+   $
    Then every mixture covariance cancels identically:
-   $$
+   $
    \Delta_4(S; f; v) = \int_\Xi \kappa_4(T^\xi; f)\,d\rho(\xi).
-   $$
-   Consequently, if $|\kappa_4(T^\xi; f)| \le M_4$ for $\rho$-a.e. $\xi$, then
-   $$
+   $
+   In particular, $\Delta_4(S; f; v) = 0$ on the Gaussian mixture of (2) (even though $\kappa_4(S; f) = 31/24 > 0$). Moreover, if $|\kappa_4(T^\xi; f)| \le M_4$ for $\rho$-a.e. $\xi$, then
+   $
    \rho\big\{\xi \in \Xi : \kappa_4(T^\xi; f) \ne 0\big\} \ge \frac{|\Delta_4(S; f; v)|}{M_4}.
-   $$
+   $
 
 **Proof.**
 *(1)* For centered families ($T^\xi_1 = 0$, hence $S_1 = 0$), the 15-partition moment–cumulant formula reduces to $\kappa_4(S; f) = S_4(1234) - S_2(12)S_2(34) - S_2(13)S_2(24) - S_2(14)S_2(23)$, and similarly for each $T^\xi$. Substituting $S_4(1234) = \mathbb{E}_\rho[T^\xi_4(1234)] = \mathbb{E}_\rho[\kappa_4(T^\xi; f) + T^\xi_2(12)T^\xi_2(34) + T^\xi_2(13)T^\xi_2(24) + T^\xi_2(14)T^\xi_2(23)]$ and grouping $T^\xi_2(ij)T^\xi_2(kl) - \mathbb{E}_\rho[T^\xi_2(ij)]\mathbb{E}_\rho[T^\xi_2(kl)] = \operatorname{Cov}_\rho(T^\xi_2(ij), T^\xi_2(kl))$ yields (1).
 
-*(2)* Every scaled free massive scalar family $T^{(c)}$ ($c > 0$) satisfies full `WilsonOS.Axioms` with $T^{(c)}_1 = 0$ and $\kappa_4(T^{(c)}) \equiv 0$. Convex combinations preserve `EuclideanAxioms` and `HasOSDecomposition`, while (1) gives $\kappa_4(S; f) = \operatorname{Var}_\rho(c)(G_{12}G_{34} + G_{13}G_{24} + G_{14}G_{23}) > 0$.
+*(2)* Every scaled free massive scalar family $T^{(c)}$ ($c > 0$) satisfies full `WilsonOS.Axioms` with $T^{(c)}_1 = 0$ and $\kappa_4(T^{(c)}) \equiv 0$. Convex combinations preserve `EuclideanAxioms` and `HasWeakOSDecomposition` (clauses 1–3 of `HasOSDecomposition`), while (1) gives $\kappa_4(S; f) = \operatorname{Var}_\rho(c)(G_{12}G_{34} + G_{13}G_{24} + G_{14}G_{23}) > 0$. Because every component $T^{(c)}$ is Gaussian ($\kappa_4(T^{(c)}) \equiv 0$), $S$ fails clause 4 of `HasOSDecomposition`.
 
 *(3)* By spatial clustering of each $T^\xi$ (and dominated convergence under the OS growth bound), as $t \to +\infty$, $T^\xi_4(f_1, f_2, \tau_{tv}f_3, \tau_{tv}f_4) \to T^\xi_2(12)T^\xi_2(34)$ and $T^\xi_2(f_i, \tau_{tv}f_j) \to T^\xi_1(f_i)T^\xi_1(f_j) = 0$ for $i \in \{1,2\}, j \in \{3,4\}$. Thus
 $$
@@ -201,7 +207,7 @@ In `#4872`, the 4D Wick-contraction kernels were checked only for collinear poin
    \kappa_4^{\mathrm{tree}}(x_1, x_2, x_3, x_4) = \frac{(N^2-1)g^8}{\pi^8} \sum_{\mathrm{cyc} \in \{(1234),(1243),(1324)\}} \frac{\operatorname{Tr}(\Lambda^2 R_{\mathrm{cyc}})}{\prod_{e \in \mathrm{cyc}} |x_e|^4},
    $$
    where $\operatorname{Tr}(\Lambda^2 R_{\mathrm{cyc}}) = 2 + 4\cos\theta_1\cos\theta_2 \in [-2, 6]$. On the 1-parameter family $T(h) = \{(1,1,h,0), (1,-1,-h,0), (-1,1,-h,0), (-1,-1,h,0)\}$:
-   - *(Planar square, $h=0$):* all three cycle traces equal $+6$ and $\sum \operatorname{Tr}(\Lambda^2 R_{\mathrm{cyc}})/\prod |x_e|^4 = 27/4 > 0$.
+   - *(Planar square, $h=0$, side length $2$):* all three cycle traces equal $+6$ and $\sum \operatorname{Tr}(\Lambda^2 R_{\mathrm{cyc}})/\prod |x_e|^4 = 27/262144 > 0$ (which equals $(27/4)/2^{16}$, where $27/4$ is the value for a unit-side square).
    - *(Regular tetrahedron, $h=1$):* **exact blind spot** — all three cycle traces vanish identically ($\operatorname{Tr}(\Lambda^2 R_{\mathrm{cyc}}) = 0$), so $\kappa_4^{\mathrm{tree}} = 0$ identically.
    - *(Strict sign change):* at $h = 1/3$, the 3-cycle sum is $+\frac{405397629}{32 \cdot 10^{12}} > 0$; at $h = 1/2$, it is $-\frac{269217}{25 \cdot 10^{10}} < 0$; at $h = 2$, it is $-\frac{316197}{64 \cdot 10^{12}} < 0$. Thus $\kappa_4^{\mathrm{tree}}$ is **indefinite** across separated quadruples in $\mathbb{R}^4$.
 4. *(Universal 1-loop and 2-loop asymptotic freedom in `Challenge.lean` units).* For every $SU(N)$ ($N \ge 2$), the pure-gauge 2-loop RG equation $\frac{d(g^{-2})}{d\log(1/a)} = B_0 + B_1 g^2 + O(g^4)$ has exact coefficients
@@ -224,3 +230,12 @@ In `#4872`, the 4D Wick-contraction kernels were checked only for collinear poin
 *(3)* Every $R \in SO(4)$ has eigenvalues $\{e^{\pm i\theta_1}, e^{\pm i\theta_2}\}$, so $\operatorname{Tr}(\Lambda^2 R) = 2 + 4\cos\theta_1\cos\theta_2 \in [-2, 6]$. The prefactor follows from $16$ Wick contractions per undirected 4-cycle on $\Phi = \frac{1}{4N}(F_A^a)^2$ with $g_{\mathrm{YM}}^2 = 2Ng^2$: $16(N^2-1)(2N)^4/(4N)^4 = N^2-1$. Exact rational evaluations on $T(0), T(1/3), T(1/2), T(1), T(2)$ are certified in `verify_certificate.py`.
 
 *(4)* Substituting $g_{\mathrm{YM}}^2 = 2Ng^2$ into the universal pure-gauge 2-loop beta function $\mu\frac{dg_{\mathrm{YM}}}{d\mu} = -\beta_0 g_{\mathrm{YM}}^3 - \beta_1 g_{\mathrm{YM}}^5 + O(g_{\mathrm{YM}}^7)$ with $\beta_0 = \frac{11N}{48\pi^2}$ and $\beta_1 = \frac{17N^2}{384\pi^4}$ gives $B_0 = 4N\beta_0 = \frac{11N^2}{12\pi^2} = \frac{11 C_{\mathrm{adj}}}{24\pi^2}$, $B_1 = 8N^2\beta_1 = \frac{17N^4}{48\pi^4} = \frac{17 C_{\mathrm{adj}}^2}{192\pi^4}$, and $B_1/B_0^2 = 51/121$. $\square$
+
+---
+
+## References
+
+1. Xiao Huang, Physics Commons `#4872` (2026-12-21): prior `YM-D9` source-level audit of `YM4 Lean`.
+2. `ethanwsussman/Yang--Mills-LLM-experiment`, `YM4 Lean/Challenge.lean` and `doc/Theorem.tex` at commit `3932084a9b82fc79466b4a2faad9ec032b637445`.
+3. A. Mihajlovic, *SU(2) Yang-Mills: Spectral Bounds, Vacuum Concentration, and Criteria for the Continuum Limit*, `arXiv:2611.11534` (2026), Lemma LC.1, Proposition LC.2, and Theorem SC.1.
+4. H.-O. Georgii, *Gibbs Measures and Phase Transitions* (2nd ed., De Gruyter, 2011), Theorem 8.20 (Dobrushin's comparison theorem).

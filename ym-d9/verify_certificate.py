@@ -582,18 +582,7 @@ def verify_theorem_4():
         assert det4(R) == -1
         assert tr_lambda2_4(R) == 0
 
-    # 4b. Planar square (h=0): all 3 cycle traces = +6, total > 0
-    sq = [
-        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
-        [Fraction(1), Fraction(0), Fraction(0), Fraction(0)],
-        [Fraction(1), Fraction(1), Fraction(0), Fraction(0)],
-        [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
-    ]
-    tot_sq, tr_sq = kappa4_tree_sum(sq)
-    assert tr_sq == [Fraction(6), Fraction(6), Fraction(6)]
-    assert tot_sq == Fraction(27, 4)
-
-    # 4c. Regular tetrahedron (h=1): exact blind spot, all 3 cycle traces = 0, total = 0
+    # 1-parameter tetrahedron/square family T(h) from Theorem 4.3
     def tet_h(h: Fraction):
         return [
             [Fraction(1), Fraction(1), h, Fraction(0)],
@@ -601,6 +590,13 @@ def verify_theorem_4():
             [Fraction(-1), Fraction(1), -h, Fraction(0)],
             [Fraction(-1), Fraction(-1), h, Fraction(0)],
         ]
+
+    # 4b. Planar square T(0) (side length 2): all 3 cycle traces = +6, total = 27/262144 > 0
+    tot_sq, tr_sq = kappa4_tree_sum(tet_h(Fraction(0)))
+    assert tr_sq == [Fraction(6), Fraction(6), Fraction(6)]
+    assert tot_sq == Fraction(27, 262144)
+
+    # 4c. Regular tetrahedron T(1): exact blind spot, all 3 cycle traces = 0, total = 0
 
     tot_tet1, tr_tet1 = kappa4_tree_sum(tet_h(Fraction(1)))
     assert tr_tet1 == [Fraction(0), Fraction(0), Fraction(0)]
@@ -637,7 +633,7 @@ def verify_theorem_4():
 
 
 # ============================================================================
-# NEGATIVE CONTROLS (8 genuine hypothesis perturbations)
+# NEGATIVE CONTROLS (9 genuine hypothesis perturbations)
 # ============================================================================
 
 def run_negative_controls():
@@ -671,13 +667,14 @@ def run_negative_controls():
     assert count_4d_link_neighbors(8) != 12
     results.append("NC5_dobrushin_wrong_degree")
 
-    # NC6: Gaussian mixture falsifies "k4(S) > 0 => exists xi with k4(T^xi) != 0"
+    # NC6: Gaussian mixture satisfies weak OS barycenter (clauses 1-3 of HasOSDecomposition) + k4(S) > 0
+    # while violating the 4th (a.e. non-Gaussian) clause of HasOSDecomposition, proving that clause is necessary
     G = {(0, 1): Fraction(1), (0, 2): Fraction(1, 2), (0, 3): Fraction(1, 3),
          (1, 2): Fraction(1, 2), (1, 3): Fraction(1, 4), (2, 3): Fraction(1)}
     M0, M1 = gaussian_moments(Fraction(1), G), gaussian_moments(Fraction(3), G)
     k4_S, _, delta4_S = demixing_delta4([M0, M1], [Fraction(1, 2), Fraction(1, 2)])
     assert k4_S > 0 and cumulant_4(M0) == 0 and cumulant_4(M1) == 0 and delta4_S == 0
-    results.append("NC6_gaussian_mixture_obstruction")
+    results.append("NC6_weak_OS_gaussian_mixture_obstruction")
 
     # NC7: Dropping one pairing from spatial-cluster subtraction breaks exact de-mixing
     M_mix = {k: (M0[k] + M1[k]) / 2 for k in M0}
@@ -697,6 +694,17 @@ def run_negative_controls():
     tot_neg, _ = kappa4_tree_sum(pts_neg)
     assert tot_neg < 0
     results.append("NC8_false_universal_positivity_k4_tree")
+
+    # NC9: Side-2 square T(0) does NOT equal unit-square value 27/4 (differs by 2^16 = 65536)
+    pts_T0 = [
+        [Fraction(1), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(1), Fraction(-1), Fraction(0), Fraction(0)],
+        [Fraction(-1), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(-1), Fraction(-1), Fraction(0), Fraction(0)],
+    ]
+    tot_T0, _ = kappa4_tree_sum(pts_T0)
+    assert tot_T0 == Fraction(27, 262144) and tot_T0 != Fraction(27, 4)
+    results.append("NC9_T0_side2_vs_unit_square")
 
     return results
 
@@ -721,16 +729,16 @@ def main():
     print(f"  E_chi[|x|^2] in [{fmt_sci_outward(r1['E_x2_lo'], 8, up=False)}, {fmt_sci_outward(r1['E_x2_hi'], 8, up=True)}]")
     print(f"  C_ref in [{fmt_sci_outward(r1['Cref_lo'], 8, up=False)}, {fmt_sci_outward(r1['Cref_hi'], 8, up=True)}] (rel width {fmt_sci_outward(r1['rel_width'], 4, up=True)})")
     print(f"  Tightening vs #4872 [6.9377701e-15, 9.2811166e-15]: {fmt_dec(r1['tightening'], 1)}x")
-    print("[T2] 4D periodic-torus Dobrushin uniqueness & multi-root separation on T_N^4")
+    print("[T2] 4D periodic-torus F_K(g) decay & multi-root separation on T_N^4 (via arXiv:2611.11534)")
     print(f"  4D link-incidence degree (N=4,6,8,10): {r2['deg_4d']} (exact)")
     print(f"  Subcritical beta=1/19: alpha < {r2['alpha_sub']} < 1")
     print(f"  At L=5, K=4, beta=1/20: d_link >= {r2['d_link_5_4']}, |F_K| <= {fmt_sci_outward(r2['F_bound_5_4'], 4, up=True)} < C_ref*(1/100)^4")
-    print("[T3] Exact 4-point Law of Total Cumulants, Gaussian-mixture obstruction & de-mixing identity")
-    print(f"  Gaussian mixture (c in {{1,3}}): k4(S) = {r3['k4_gmix']} > 0, k4(T^0)=k4(T^1)=0, Delta_4(S) = {r3['delta4_gmix']}")
+    print("[T3] Exact 4-point Law of Total Cumulants, weak-OS mixture obstruction & de-mixing identity")
+    print(f"  Weak-OS Gaussian mixture (c in {{1,3}}): k4(S) = {r3['k4_gmix']} > 0, k4(T^0)=k4(T^1)=0 (fails 4th HasOSDecomposition clause), Delta_4(S) = {r3['delta4_gmix']}")
     print(f"  3-component mixed test: Delta_4(S) = {r3['delta4_mix']} == E_rho[k4(T^xi)], prob_lb = {r3['prob_lb']} <= {r3['true_prob']}")
     print("[T4] Exact O(4) exterior-square classification & 2-loop asymptotic freedom")
     print(f"  Universal odd-order vanishing (n=3,5 non-collinear): det(R)=-1 => tr(Lambda^2 R)=0")
-    print(f"  Planar square (h=0): kappa_4^tree = {r4['tot_sq']} > 0")
+    print(f"  Planar square T(0) (side 2, h=0): kappa_4^tree = {r4['tot_sq']} > 0")
     print(f"  Regular tetrahedron (h=1): exact blind spot, all 3 cycle traces = 0, kappa_4^tree = {r4['tot_tet1']}")
     print(f"  Deformed tetrahedron: h=1/3 -> {fmt_sci(r4['tot_h13'], 6)} > 0; h=1/2 -> {fmt_sci(r4['tot_h12'], 6)} < 0; h=2 -> {fmt_sci(r4['tot_h2'], 6)} < 0")
     print(f"  Universal 2-loop AF ratio B_1/B_0^2 = 51/121 verified for SU(2)..SU(5)")
