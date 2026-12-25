@@ -1,0 +1,11 @@
+[OK] Check 1: SU(3) plaquette defect E||I - U_p||^2 <= 55/b for all b >= 1
+[OK] Check 2: Noisy contraction bounds (1-alpha_b <= 21/b, C_vdiff=126, C_fmean=36, C_gp=72)
+[OK] Check 3: Sharp all-coupling lower bound -log w_b(m,n) >= (m+n)/(800b) (and (2(m+n)-4)/(400b) for m,n>=2)
+[OK] Check 4: Rectangular upper bound D(m,n) <= 350000(m+n)/b (b>=21) & -log w_b <= 82000(m+n)/b + 6.2e10*mn/b^2 (b>=500000)
+[OK] Check 5: C_D=26640, C_J=613171817478, delta=1/46983180, exp(loss) < 2 certified
+[OK] Check 6: Explicit CP^2 (7/16)-net verified: M = 3 * 230433 = 691299
+[OK] Check 7: General R: A=2^116, b_*=2^232; Dyadic R: A=2^113, b_*=2^226; eta > 2^-78; response < 3/128
+[OK] Check 8: Finite geometry, edge-disjointness, sum n_e^2, and sharper coarse grids (7R/6R/3R dyadic, 9R/6R/3R general) verified for R in {1,2,3,4,5,6,8}
+[OK] Check 9: Strict quantitative improvements over #4684 and #6476 certified
+[OK] Check 10: All 6 negative controls triggered as expected
+ALL_CHECKS_PASSED in 0.047s
