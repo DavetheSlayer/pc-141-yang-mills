@@ -1,0 +1,58 @@
+=== PC-141 YM-B13 Pure Exact-Rational Verification Suite ===
+Certified constants: e in [2.71828182, 2.71828182], e^(-1/2) in [0.60653065, 0.60653065]
+
+[Section 1] Exact Raney/BFS Lattice-Animal & Generating-Function Lemma (Lemma 1)
+  Delta=4: T(Delta, 1..5) = [1, 4, 18, 88, 455], all <= a(Delta)^(n-1) (a=6.7500)
+  Delta=5: T(Delta, 1..5) = [1, 5, 30, 200, 1425], all <= a(Delta)^(n-1) (a=9.4814)
+  Delta=6: T(Delta, 1..5) = [1, 6, 45, 380, 3450], all <= a(Delta)^(n-1) (a=12.2070)
+  d=2: GF mult <= 3.7111 vs #4783 4*exp(u_d) >= 7.2346 (ratio >= 1.949x)
+  d=3: GF mult <= 2.5531 vs #4783 4*exp(u_d) >= 5.2946 (ratio >= 2.073x)
+  d=4: GF mult <= 2.3815 vs #4783 4*exp(u_d) >= 5.0781 (ratio >= 2.132x)
+  d=5: GF mult <= 2.3168 vs #4783 4*exp(u_d) >= 4.9949 (ratio >= 2.155x)
+  d=10: GF mult <= 2.2298 vs #4783 4*exp(u_d) >= 4.8814 (ratio >= 2.189x)
+  PASS: Section 1 verified.
+
+[Section 2] Theorem 1: Universal All-N Window beta0(d) = 1/(5000 d^3) & Sharp Table
+  Direct d=2..100 PASS: max q_S <= 0.59393, max base_L <= 0.57105 <= e^(-1/2)=0.60653, max C1 <= 11.2299 <= 12
+  Uniform analytic tail (ALL d >= 101) PASS: q_S <= 0.60478, base_L <= 0.58047, C1_L <= 10.5042 <= 12
+  Sharp d=3: N0=98 (vs 132), beta0=36/1000000, q_S<=0.5975, base_L<=0.5609, C1<=11.83<=12
+  Sharp d=4: N0=224 (vs 300), beta0=97/10000000, q_S<=0.6015, base_L<=0.5611, C1<=11.22<=12
+  Sharp d=5: N0=425 (vs 540), beta0=37/10000000, q_S<=0.6051, base_L<=0.5520, C1<=11.00<=12
+  Sharp d=6: N0=680 (vs 846), beta0=18/10000000, q_S<=0.6026, base_L<=0.5509, C1<=10.87<=12
+  Sharp d=8: N0=1360 (vs 1664), beta0=62/100000000, q_S<=0.5960, base_L<=0.5497, C1<=10.75<=12
+  Sharp d=10: N0=2240 (vs 2700), beta0=29/100000000, q_S<=0.5993, base_L<=0.5491, C1<=10.68<=12
+  PASS: Theorem 1 verified.
+
+[Section 3] Theorem 2: Universal Large-N Window beta1(d) = 1/(420 d^2) (all d >= 2)
+  Direct d=2..100 PASS: max base_L <= 0.57637 <= e^(-1/2)=0.60653, max C1 <= 15.4328 <= 16
+  Uniform analytic tail (ALL d >= 101) PASS: base_L <= 0.59507 <= e^(-1/2), C1_L <= 14.0039 <= 16
+  PASS: Theorem 2 verified.
+
+[Section 4] Theorem 3: Exact 2D Free-Cube U(N) Area Law (Gessel-LIS & Rational Toeplitz)
+  Brute-force Gessel-LIS c_{m+1}(N) <= c_m(N) verified for m=0..7, N=1..5 (exact drop 1/(N+1)! at m=N).
+  2D Toeplitz N=1, beta=1/2: W in [0.44638996, 0.44638996] inside (0.41743710, 0.50000000)
+  2D Toeplitz N=2, beta=1/2: W in [0.24885105, 0.24885105] inside (0.24786196, 0.25000000)
+  2D Toeplitz N=3, beta=1/2: W in [0.16665030, 0.16665030] inside (0.16661375, 0.16666666)
+  2D Toeplitz N=4, beta=1/2: W in [0.12499984, 0.12499984] inside (0.12499852, 0.12500000)
+  2D unconditional threshold beta0(2) = 3/5 < e^(-1/2) (1935.4x #4783), C1=1, C_N=1.
+  PASS: Theorem 3 verified.
+
+[Section 5] Theorem 4: MLE Weight Optimality & Pure-Rational Errata / Regressions
+  MLE weight optimality max(lambda, lambda^-1 N^-2) >= 1/N (unique at lambda = 1/N) verified.
+  arXiv:2505.16585v3 errata verified: |ell| <= area(ell) <=> R,T>=3 & (R-2)(T-2)>=4; exp_1(-2) = -1 < 0.
+  Exact u(N) Casimir completeness sum_a (T^a)_{ij}(T^a)_{kl} = -delta_{il}delta_{jk} verified for N=1..5.
+  Signed edge-current deformation balance (delta_{p0} balanced, delta_{p0^{-1}} unbalanced) verified.
+  PASS: Theorem 4 verified.
+
+[Section 6] Eight Hypothesis-Perturbation Negative Controls (NC1-NC8)
+  NC1 PASS: Even B=4 gives tau_4(-1/2) < 0 (breaks Lemma 4(1) positivity).
+  NC2 PASS: Violating cB*K0 > 8 (K0=20, cB=0.35 => cB*K0=7) fails Large-N certificate at d=15.
+  NC3 PASS: Setting z = 1/a_d hits exact generating-function pole (1 - a_d*z = 0).
+  NC4 PASS: Perturbing lambda = 2/N doubles splitting/merger contraction bound.
+  NC5 PASS: False inequality |ell| <= area(ell) fails on 3x5 rectangle (16 > 15).
+  NC6 PASS: Wrong orientation sign delta_{p0^{-1}} gives nonzero edge current (2,2,2,2).
+  NC7 PASS: Pushing beta = 61/100 > e^(-1/2) exceeds 2D C2=1/2 bound at N=1.
+  NC8 PASS: Pushing beta1 to 1/(200 d^2) at d=10 gives base=0.9588 > e^(-1/2).
+  PASS: All 8/8 negative controls caught.
+
+ALL_CHECKS_PASSED (pure fractions.Fraction, zero floats, zero math.*, 8/8 negative controls, elapsed=1.714s)
