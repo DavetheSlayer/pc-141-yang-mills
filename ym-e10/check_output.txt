@@ -1,0 +1,6 @@
+[OK] Check 1: Theorem 1 first-difference transfer, 2x noise reduction, and sharp O(Delta_1^(2/3)) gap-free inversion certified
+[OK] Check 2: Theorem 2 Tikhonov identity, sharp 1/(4*lambda) norm bound, O(lambda log(1/lambda)) gap-free bias, and 2x polarization sharpening certified
+[OK] Check 3: Theorem 3 Chebyshev majorant Q_d (18.06x/153.14x/1300.5x gains) and #6429 free-field delta-effective gap stability certified
+[OK] Check 4: Theorem 4 support-only localized transfer and O(T^(-2)) finite-separation train error certified
+[OK] Check 5: All 6 negative controls triggered as expected
+ALL_CHECKS_PASSED in 0.015s
