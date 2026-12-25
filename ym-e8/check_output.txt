@@ -1,0 +1,6 @@
+CHECK 1 PASSED: Theorem 1 (exponential p0-independent rate, linear-in-eps Vn & 1/q-1/V, Christoffel-Schur residual variance)
+CHECK 2 PASSED: Theorem 2 (exact norm identity, sharpness witness, c^{-1/2} two-ratio bound, all-l & 3-ratio bounds)
+CHECK 3 PASSED: Theorem 3 (C-free two-sided Chebyshev enclosure for reflected products F^* S^u F)
+CHECK 4 PASSED: Theorem 4 (d-cluster two-ratio equivalence, sharp d-cluster rate, near-degenerate certificate)
+CHECK 5 PASSED: 6/6 negative controls failed as required when hypotheses are perturbed
+ALL_CHECKS_PASSED in 0.007s
