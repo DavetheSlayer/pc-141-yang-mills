@@ -1,0 +1,7 @@
+[PASS] Suite 1 (Theorem 1): City.L0 vs. Schwinger Landau-gauge equivalence & D-dim free <S S> verified.
+[PASS] Suite 2 (Theorem 2): All-orders stress-F^2 OPE master identity & 2/3-loop G(s)/G(1) verified.
+[PASS] Suite 3 (Theorem 3): All-orders scheme-conversion group laws, Lambda ratio & 4 invariants verified.
+[PASS] Suite 4 (Theorem 4): D-dim R_xi 1-loop renormalization, Taylor theorem, xi-cancellation & simple-group color verified.
+[PASS] Suite 5 (Negative Controls): All 8 hypothesis-perturbation negative controls (NC1-NC8) passed.
+
+ALL_CHECKS_PASSED (5 suites, 8/8 negative controls, exact Fraction arithmetic, 6.682s)
