@@ -1,0 +1,25 @@
+[1/5] Verifying Theorem 1 (Sharpened Mixed-Boundary Sufficient Test)...
+  PASS: rho_max = 83/2000 (0.04150) > 1/25 (0.04000); q(1/25) = 0.945404 < 24/25 (0.960000); lim q(rho)/rho = 16 (vs 24).
+[2/5] Verifying Theorem 2 (Explicit-Constant Generalized 3D Rectangle Estimate)...
+  PASS SU(2): J=1024, K_2=14, B_ind=70379.37, B_base=3770.79 <= C_2=72000.
+  PASS SU(3): J=1024, K_3=63/2, B_ind=158353.59, B_base=8484.28 <= C_3=162000.
+[3/5] Verifying Theorem 3 (Winding Spectral Bounds, Linear Scale, Wide Cylinder, & All-b Necessary Scale)...
+  PASS SU(2), rho=1/25: delta=9/104, c(N,rho)=1/1664000 (~6.010e-07), all b>=1 certified.
+  PASS SU(2), rho=10/241: delta=171/2008, c(N,rho)=19/32128000 (~5.914e-07), all b>=1 certified.
+  PASS SU(2), rho=83/2000: delta=1419/16664, c(N,rho)=473/799872000 (~5.913e-07), all b>=1 certified.
+  PASS SU(2): linear-scale c_0=1/316800 (~3.157e-06), wide-cylinder O(b^-2) const=32256000.
+  PASS SU(3), rho=1/25: delta=25/702, c(N,rho)=1/8087040 (~1.237e-07), all b>=1 certified.
+  PASS SU(3), rho=10/241: delta=232/6777, c(N,rho)=29/243972000 (~1.189e-07), all b>=1 certified.
+  PASS SU(3), rho=83/2000: delta=1925/56241, c(N,rho)=77/647896320 (~1.188e-07), all b>=1 certified.
+  PASS SU(3): linear-scale c_0=1/1069200 (~9.353e-07), wide-cylinder O(b^-2) const=367416000.
+[4/5] Verifying Theorem 4 (Explicit Periodic-Limit Wilson Loop Upper Bound)...
+  PASS SU(2): periodic-limit loop constant = 25200 (25200.0), a_b = floor(2*b/(72000*log(2+b))).
+  PASS SU(3): periodic-limit loop constant = 37800 (37800.0), a_b = floor(3*b/(162000*log(2+b))).
+[5/5] Running 6 Negative Controls (must all fail their respective assertions)...
+  NC1 PASS: rho = 21/500 (0.042) rejected (q > 1).
+  NC2 PASS: Naive inverse-weight bound rejected at h=2, r=2 (2/3 > -1).
+  NC3 PASS: C_2 = 60000 rejected (< B_ind = 70379.37).
+  NC4 PASS: Critical tolerances rho = 1/7 (SU(2)) and rho = 2/25 (SU(3)) give delta = 0.
+  NC5 PASS: Deterministic anchor a = 0 rejected (breaks coefficient-1 identity).
+  NC6 PASS: Doubled path-length cap rejected (2*(e^2-1) > 7/2).
+ALL_CHECKS_PASSED in 0.025s
