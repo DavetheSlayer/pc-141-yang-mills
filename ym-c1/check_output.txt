@@ -1,0 +1,30 @@
+[OK] Bessel/Laguerre p_max < 109/200 certified (Q_inf(200/109) > 8.427442e-05)
+[OK] Single-spin & tilted-ball exact intervals on [0, 19] (1900 subintervals) passed:
+     margin[p_denom ] = 4.424079e-03
+     margin[q6_q4   ] = 1.320672e-03
+     margin[k_iso   ] = 5.784695e-02
+     margin[psi_tan ] = 4.204731e-05
+     margin[m4p_lin ] = 7.731188e-04
+     margin[q2u_max ] = 9.247515e-04
+     margin[t5_bern ] = 1.180990e-04
+     margin[t6_end  ] = 5.838733e-03
+     margin[ball_var] = 3.244833e-03
+     ball_tr_lb = 0.376577, sph_tr_lb = 0.533949
+[OK] Exact Z^4-cover non-backtracking walks to m=18 computed (7.70s):
+     L>=4: d18=(par=2525306664, cross=2527229592), M18=2554690993
+     L>=6: d18=(par=820121553, cross=848550656), M18=931311304
+
+=== Certified Full-Link 4D SU(2) Poincare Bounds (unnormalized HS metric) ===
+[OK] a=1/2          (L>=4): C=  22/5 (raw=    4.32) | y=0.7140 G=2.8910 H=0.0911 K=0.6662 | slacks(m,p,c2)=(1.39e-03,3.00e-03,5.17e-05)
+[OK] a=3/5          (L>=4): C=     9 (raw=    8.89) | y=0.8470 G=2.6673 H=0.2863 K=0.6676 | slacks(m,p,c2)=(1.54e-03,3.61e-03,6.43e-05)
+[OK] a=7/10         (L>=4): C=   130 (raw=  129.48) | y=0.9800 G=1.2729 H=1.5920 K=0.6692 | slacks(m,p,c2)=(1.12e-03,1.14e-03,7.64e-05)
+[OK] a=0.705        (L>=4): C=   245 (raw=  240.89) | y=0.9865 G=0.9949 H=1.8602 K=0.6693 | slacks(m,p,c2)=(8.44e-04,6.40e-04,6.15e-05)
+[OK] a=1/sqrt(2)    (L>=4): C=   350 (raw=  347.11) | y=0.9893 G=0.8622 H=1.9888 K=0.6693 | slacks(m,p,c2)=(9.39e-04,4.76e-04,4.19e-05)
+[OK] a=0.710        (L>=4): C=   770 (raw=  764.04) | y=0.9932 G=0.6052 H=2.2384 K=0.6694 | slacks(m,p,c2)=(6.25e-04,5.45e-04,5.59e-05)
+[OK] a=0.712        (L>=4): C=  1800 (raw= 1774.69) | y=0.9959 G=0.4247 H=2.4142 K=0.6694 | slacks(m,p,c2)=(7.94e-04,4.46e-04,3.72e-05)
+[OK] a=0.714        (L>=4): C= 11000 (raw=10991.07) | y=0.9985 G=0.1827 H=2.6505 K=0.6694 | slacks(m,p,c2)=(6.31e-04,2.53e-04,3.98e-05)
+[OK] a=0.715        (L>=4): C=150000 (raw=147086.76) | y=0.9997 G=0.0667 H=2.7639 K=0.6695 | slacks(m,p,c2)=(6.06e-05,1.26e-04,2.68e-05)
+[OK] a=0.715        (L>=6): C=  5600 (raw= 5579.56) | y=0.9997 G=1.7659 H=1.1238 K=0.6695 | slacks(m,p,c2)=(6.06e-05,1.26e-04,4.14e-05)
+
+[OK] All 4 negative controls rejected as expected.
+ALL_CHECKS_PASSED in 7.92s
