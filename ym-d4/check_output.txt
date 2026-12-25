@@ -1,0 +1,18 @@
+[Theorem 1] First-passage recursion, sharp finite-K windows, and 2-coupling cover...
+  -> Theorem 1 PASSED (exact recursion, finite-K sharp windows, 2-coupling cover).
+[Theorem 2] Exact Mobius-Schwarz analytic cumulant bound & tent-partition sharpening...
+  -> Theorem 2 PASSED (Mobius-Schwarz >3900x at Q=2,n=10; tent c_R cut by 7506/3625x per n).
+[Theorem 3] Parseval-product-Laplacian Schwartz extension (eliminating (n!)^9) & C_* <= 10^24...
+  -> Theorem 3 PASSED (S_3 < 4, C^4 spline verified, C_* = 10^24 vs 10^53, (n!)^9 eliminated).
+[Theorem 4] All-order free connected law, exact O(|u|^-5) dipole anisotropy, and diagonal obstruction...
+  -> Theorem 4 PASSED (Wick counts, 3-pt sign flip +6 vs -33/8, exact trace-free O(|u|^-5) tensor).
+[Negative Controls] Running 8 hypothesis-perturbation controls...
+  [NC1 PASSED] L=2 violates I(g) != empty for g^{-2} <= 2 B_sharp.
+  [NC2 PASSED] Label below in_left triggers premature first passage at K-1.
+  [NC3 PASSED] Single coupling g leaves explicit dilation gap of width 2*B_bar.
+  [NC4 PASSED] Radius s = 1/Q hits exact zero of extremal h_*, breaking log h.
+  [NC5 PASSED] Q < 1 violates maximum modulus (negative Mobius bound).
+  [NC6 PASSED] Order-2n Parseval sum diverges linearly (>30 by R=20; >= 3/2 per shell).
+  [NC7 PASSED] At kappa=0, B_{>=2}(10) = 17722 violates 2*2^n*(n!)^0 = 2048.
+  [NC8 PASSED] Order-2 diagonal vanishing still diverges as 1/delta - 1 = 999999 at delta=10^-6.
+ALL_CHECKS_PASSED (4 theorems, 8/8 negative controls, exact rationals, 61ms)

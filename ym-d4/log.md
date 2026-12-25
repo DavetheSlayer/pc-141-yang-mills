@@ -1,0 +1,14 @@
+# RMPR 4.0.0-alpha.5 Research Log — YM-D4
+
+- **Project path:** `/workspace/yang-mills/rmpr4/pc141/ym-d4`
+- **Runtime:** `rmpr4-alpha` `4.0.0-alpha.5` (manifest sha256 `daafd06fbc9c2e38e8cfe054d60d728158f5157ac1e3eaf255bfaa9e15e1f627`)
+- **Date:** 2026-12-25
+
+## Chronology
+1. **Initialization & Prior-Work Check:** Initialized fresh `rmpr4-alpha` project in `/workspace/yang-mills/rmpr4/pc141/ym-d4/`. Inspected `feeds/yangmills.json` (`YM-D4`, `YM-D3`, `YM-D5`, `YM-D13`), `pc141_inventory.md`, and our published `ym-d5/RESULTS.md` (`#7296`). Queried `OpenRSI-Foundation/physics-commons` via `gh issue list`: confirmed **zero** direct `YM-D4` submissions exist.
+2. **Source Acquisition & Quantitative Audit:** Downloaded the full LaTeX source of Alpöge–Sussman `YM3_I.tex` (commit `3932084a9b82fc79466b4a2faad9ec032b637445`, 89,144 lines) into `sources/YM3_I.tex`. Audited:
+   - First-passage recursion (`III-5-11`, `III-5-19`, `L65009-65270`) — confirmed `III-5-19` valid after careful check of $x_{K-1} = L\mathsf b - \Sigma_{K-1}$, derived exact finite-$K$ sharp inner/outer intervals, $L=2$ obstruction, and 2-coupling dilation cover.
+   - Analytic cumulant bounds (`IV-5-7`, `IV-5-13`, `L71866-71966`) and tent-partition bound (`IV-8-27`, `L72750-72915`) — derived exact Möbius–Schwarz bound vanishing at $Q=1$ and $2.07\times$ tighter tent prefactor.
+   - Local Fourier & Schwartz extension (`IV-25-55`, `IV-26-24`, `IV-26-37`, `IV-78-10`, `L74770-75230`) — replaced single-coordinate integration by parts and Gevrey-2 cutoffs with product-Laplacian Parseval operator $\mathcal D_q = \prod_i (1 - \frac{\lambda^2}{4\pi^2}\Delta_{x_i})^2$ and explicit degree-9 $C^4$ Hermite spline $p_4$, eliminating $(n!)^8$ and cutting $C_{\ne}$ from $10^{53}$ to $10^{24}$; proved exact EGF partition bound $\exp(x^2/(1-x))$ eliminating the remaining $+1$ factorial power ($(n!)^9$ total).
+   - Short-distance law and dipole kernel (`thm:short-distance-law`, `IV-45-22`, `L85583-85750`) — proved all-order $n$-point connected free law for all compact simple $G$, exact 3-point collinear/equilateral sign flip ($+6$ vs $-33/8$), exact trace-free $O(|u|^{-5})$ lattice anisotropy tensor $\mathcal A_{\lambda\lambda'}(u)$ (independently sanity-checked against 3D Brillouin-zone Fourier sum), and exact $d=3$ coincidence-diagonal divergence obstruction.
+3. **Exact-Rational Certification & Adversarial Self-Audit:** Wrote `verify_certificate.py` (pure `fractions.Fraction`, zero floats, zero `math.*`, `-O` exit code `2`, 8 negative controls). Caught and fixed three verifier-script bugs during development: (i) removable singularity of $h_*(1/Q)$ at $Q = 1$, (ii) exact equality vs strict inequality at $m = 2$ in the radial integral check, and (iii) exact 2-associated Bell number $B_{\ge 2}(10) = 17{,}722$. Re-ran full verification: `ALL_CHECKS_PASSED` in `58ms`.
