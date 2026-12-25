@@ -1,0 +1,32 @@
+=== YM-C7 EXACT-RATIONAL CERTIFICATE VERIFICATION ===
+SO(3) defining: monomials=162, C_Phi=81/2, a=1/2, lb_prefactor=8/81 (exact beta^4 Taylor match; 32x Nissim's 1/324), Delta_sigma=4
+SU(3) adjoint:  monomials=243, C_Phi=72, a=8/9, lb_prefactor=8/729 (exact beta^4 Taylor match), Delta_sigma=9/2
+
+SO(3) Exponential Decay Rate K (lower is strictly sharper):
+  d= 3: K_sharp=72  |  K_Nissim=312 (13/3x)  |  K_Lean=720 (10x)
+  d= 4: K_sharp=104  |  K_Nissim=504 (63/13x)  |  K_Lean=960 (120/13x)
+  d= 5: K_sharp=136  |  K_Nissim=696 (87/17x)  |  K_Lean=1200 (150/17x)
+  d= 6: K_sharp=168  |  K_Nissim=888 (37/7x)  |  K_Lean=1440 (60/7x)
+  d=10: K_sharp=296  |  K_Nissim=1656 (207/37x)  |  K_Lean=2400 (300/37x)
+
+SU(3) Adjoint Exponential Decay Rate K:
+  d= 3: K_sharp=78  |  K_Nissim=312 (4x)  |  K_Lean=720
+  d= 4: K_sharp=114  |  K_Nissim=504 (84/19x)  |  K_Lean=960
+  d= 5: K_sharp=150  |  K_Nissim=696 (116/25x)  |  K_Lean=1200
+  d= 6: K_sharp=186  |  K_Nissim=888 (148/31x)  |  K_Lean=1440
+  d=10: K_sharp=330  |  K_Nissim=1656 (276/55x)  |  K_Lean=2400
+
+Explicit Kotecky-Preiss Strong-Coupling Thresholds (discharging Assumption 1.6):
+  SO(3) d=3: beta_0 = 1/2196 (KP LHS = 42848/142827 < 1)
+  SO(3) d=4: beta_0 = 1/3636 (KP LHS = 114576/389195 < 1)
+  SO(3) d=5: beta_0 = 1/5076 (KP LHS = 7616/26087 < 1)
+  SO(3) d=6: beta_0 = 1/6516 (KP LHS = 361712/1244811 < 1)
+  SU(3) d=3: beta_0 = 2/4941 (KP LHS = 42848/142827 < 1)
+  SU(3) d=4: beta_0 = 2/8181 (KP LHS = 114576/389195 < 1)
+  SU(3) d=5: beta_0 = 2/11421 (KP LHS = 7616/26087 < 1)
+  SU(3) d=6: beta_0 = 2/14661 (KP LHS = 361712/1244811 < 1)
+
+Finite-volume torus RP dichotomy (cubic T_2L^2 coord RP + diagonal T_L^diag diag/anti-diag RP): PASS
+Negative controls passed (10/10): NC1_SO3_oscillation_underclaim_rejected, NC2_SU3_center_minimum_violation_rejected, NC3_SO3_norm_over_normalization_rejected, NC4_complex_rep_real_factor_overclaim_rejected, NC5_outer_rung_double_counting_rejected, NC6_torus_L1_non_forest_rejected, NC7_KP_threshold_overclaim_rejected, NC8_center_charged_intertwiner_obstruction_rejected, NC9_cubic_torus_diagonal_RP_obstruction_rejected, NC10_diag_torus_coord_bond_non_separating_rejected
+Elapsed: 0.0226s
+ALL_CHECKS_PASSED
