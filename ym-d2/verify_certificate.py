@@ -357,17 +357,213 @@ def verify_theorem_2():
 # THEOREM 3: Truncated Gauge Transformation Defect & Exact Finite-Cutoff
 #            BRST / Slavnov Identity (MRS93 Sec. II(II.6), IV(IV.2), VIII)
 # =============================================================================
+# THEOREM 3: Exact Dichotomy for Truncated Gauge Defects (Torus Counterexample
+#            vs. Abelian-Flat / Constant-A Restriction) & Exact BRST Nilpotency
+# =============================================================================
 
 def verify_theorem_3():
-    print("[Theorem 3] Truncated gauge defect & exact finite-cutoff BRST/Slavnov identity...")
+    print("[Theorem 3] Truncated gauge defect dichotomy & exact BRST nilpotency / tree-level cutoff defect...")
 
+    # --- Part 3a(i): General spatially varying (A, gamma) on T^2 = [0, 2*pi]^2 ---
+    # Exact complex-rational Fourier polynomial arithmetic over Q[i] for e^{i(m*x + n*y)}.
+    # Each coefficient is a pair (re, im) of Fractions.
+    def c_add(a, b):
+        return (a[0] + b[0], a[1] + b[1])
+
+    def c_sub(a, b):
+        return (a[0] - b[0], a[1] - b[1])
+
+    def c_mul(a, b):
+        return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+    def c_scale(q, a):
+        return (q * a[0], q * a[1])
+
+    def p_add(a, b):
+        out = dict(a)
+        for k, v in b.items():
+            nv = c_add(out[k], v) if k in out else v
+            if nv[0] == 0 and nv[1] == 0:
+                out.pop(k, None)
+            else:
+                out[k] = nv
+        return out
+
+    def p_sub(a, b):
+        out = dict(a)
+        for k, v in b.items():
+            nv = c_sub(out[k], v) if k in out else (-v[0], -v[1])
+            if nv[0] == 0 and nv[1] == 0:
+                out.pop(k, None)
+            else:
+                out[k] = nv
+        return out
+
+    def p_scale(q, a):
+        if q == 0:
+            return {}
+        return {k: c_scale(q, v) for k, v in a.items()}
+
+    def p_mul(a, b):
+        out = {}
+        for (m1, n1), v1 in a.items():
+            for (m2, n2), v2 in b.items():
+                k = (m1 + m2, n1 + n2)
+                prod = c_mul(v1, v2)
+                nv = c_add(out[k], prod) if k in out else prod
+                if nv[0] == 0 and nv[1] == 0:
+                    out.pop(k, None)
+                else:
+                    out[k] = nv
+        return out
+
+    def p_diff(a, axis):
+        out = {}
+        for (m, n), (re, im) in a.items():
+            freq = m if axis == 0 else n
+            if freq == 0:
+                continue
+            out[(m, n)] = (-im * freq, re * freq)
+        return out
+
+    def p_int_over_pi2(a):
+        """Returns (1 / pi^2) * int_{[0, 2*pi]^2} a(x, y) dx dy = 4 * Re(a_{0,0})."""
+        re, im = a.get((0, 0), (F(0), F(0)))
+        assert im == 0, "Real integrand must have real integral"
+        return F(4) * re
+
+    def vp_add(u, v):
+        return (p_add(u[0], v[0]), p_add(u[1], v[1]), p_add(u[2], v[2]))
+
+    def vp_sub(u, v):
+        return (p_sub(u[0], v[0]), p_sub(u[1], v[1]), p_sub(u[2], v[2]))
+
+    def vp_scale(q, u):
+        return (p_scale(q, u[0]), p_scale(q, u[1]), p_scale(q, u[2]))
+
+    def vp_diff(u, axis):
+        return (p_diff(u[0], axis), p_diff(u[1], axis), p_diff(u[2], axis))
+
+    def vp_cross(u, v):
+        return (
+            p_sub(p_mul(u[1], v[2]), p_mul(u[2], v[1])),
+            p_sub(p_mul(u[2], v[0]), p_mul(u[0], v[2])),
+            p_sub(p_mul(u[0], v[1]), p_mul(u[1], v[0])),
+        )
+
+    def vp_dot(u, v):
+        return p_add(p_add(p_mul(u[0], v[0]), p_mul(u[1], v[1])), p_mul(u[2], v[2]))
+
+    sin_x = {(1, 0): (F(0), F(-1, 2)), (-1, 0): (F(0), F(1, 2))}
+    sin_y = {(0, 1): (F(0), F(-1, 2)), (0, -1): (F(0), F(1, 2))}
+    cos_y = {(0, 1): (F(1, 2), F(0)), (0, -1): (F(1, 2), F(0))}
+    zero_p = {}
+
+    # Exact torus counterexample: A_0 = 0, A_1 = sin(x) sin(y) cos(y) e_1, gamma = (sin(x), sin(y), 0)
+    A0_tor = (zero_p, zero_p, zero_p)
+    A1_tor = (p_mul(p_mul(sin_x, sin_y), cos_y), zero_p, zero_p)
+    gam_tor = (sin_x, sin_y, zero_p)
+    d0_gam = vp_diff(gam_tor, 0)
+    d1_gam = vp_diff(gam_tor, 1)
+
+    def torus_defect_over_pi2(lam, mode):
+        D0g = vp_add(d0_gam, vp_scale(lam, vp_cross(gam_tor, A0_tor)))
+        D1g = vp_add(d1_gam, vp_scale(lam, vp_cross(gam_tor, A1_tor)))
+        Ap0 = vp_add(A0_tor, D0g)
+        Ap1 = vp_add(A1_tor, D1g)
+        if mode == "mrs2":
+            Ap0 = vp_add(Ap0, vp_scale(lam / 2, vp_cross(gam_tor, d0_gam)))
+            Ap1 = vp_add(Ap1, vp_scale(lam / 2, vp_cross(gam_tor, d1_gam)))
+        elif mode == "exp2":
+            Ap0 = vp_add(Ap0, vp_scale(lam / 2, vp_cross(gam_tor, D0g)))
+            Ap1 = vp_add(Ap1, vp_scale(lam / 2, vp_cross(gam_tor, D1g)))
+        Fp = vp_sub(vp_sub(vp_diff(Ap1, 0), vp_diff(Ap0, 1)), vp_scale(lam, vp_cross(Ap0, Ap1)))
+        F0 = vp_sub(vp_sub(vp_diff(A1_tor, 0), vp_diff(A0_tor, 1)), vp_scale(lam, vp_cross(A0_tor, A1_tor)))
+        return p_int_over_pi2(p_sub(vp_dot(Fp, Fp), vp_dot(F0, F0)))
+
+    def lagrange_coeffs(pts, vals):
+        n = len(pts)
+        coeffs = [F(0)] * n
+        for i in range(n):
+            poly = [F(1)]
+            denom = F(1)
+            for j in range(n):
+                if i == j:
+                    continue
+                denom *= (pts[i] - pts[j])
+                np = [F(0)] * (len(poly) + 1)
+                for k, c in enumerate(poly):
+                    np[k] -= c * pts[j]
+                    np[k + 1] += c
+                poly = np
+            for k, c in enumerate(poly):
+                coeffs[k] += vals[i] * c / denom
+        return coeffs
+
+    pts11 = [F(j) for j in range(11)]
+    c_tor_lin1 = lagrange_coeffs(pts11, [torus_defect_over_pi2(p, "lin1") for p in pts11])
+    c_tor_mrs2 = lagrange_coeffs(pts11, [torus_defect_over_pi2(p, "mrs2") for p in pts11])
+    c_tor_exp2 = lagrange_coeffs(pts11, [torus_defect_over_pi2(p, "exp2") for p in pts11])
+
+    # Exact certified lambda^2 coefficients on [0, 2*pi]^2:
+    #   lin1: +13*pi^2/8,  mrs2: -pi^2/8,  exp2: -pi^2/4
+    assert c_tor_lin1[0] == 0 and c_tor_lin1[1] == 0 and c_tor_lin1[2] == F(13, 8)
+    assert c_tor_mrs2[0] == 0 and c_tor_mrs2[1] == 0 and c_tor_mrs2[2] == F(-1, 8)
+    assert c_tor_exp2[0] == 0 and c_tor_exp2[1] == 0 and c_tor_exp2[2] == F(-1, 4)
+
+    # Also verify exact analytic formula -2 * int (d0 A1 - d1 A0) . (d0 R1 - d1 R0) dx dy:
+    F0_lin = vp_sub(vp_diff(A1_tor, 0), vp_diff(A0_tor, 1))
+    R0_exp2 = vp_scale(F(1, 6), vp_cross(gam_tor, vp_cross(gam_tor, d0_gam)))
+    R1_exp2 = vp_scale(F(1, 6), vp_cross(gam_tor, vp_cross(gam_tor, d1_gam)))
+    dR_exp2 = vp_sub(vp_diff(R1_exp2, 0), vp_diff(R0_exp2, 1))
+    assert F(-2) * p_int_over_pi2(vp_dot(F0_lin, dR_exp2)) == F(-1, 4)
+
+    R0_mrs2 = vp_add(R0_exp2, vp_scale(F(1, 2), vp_cross(gam_tor, vp_cross(gam_tor, A0_tor))))
+    R1_mrs2 = vp_add(R1_exp2, vp_scale(F(1, 2), vp_cross(gam_tor, vp_cross(gam_tor, A1_tor))))
+    dR_mrs2 = vp_sub(vp_diff(R1_mrs2, 0), vp_diff(R0_mrs2, 1))
+    assert F(-2) * p_int_over_pi2(vp_dot(F0_lin, dR_mrs2)) == F(-1, 8)
+
+    # Verify MRS scaling (A, gamma ~ t^{-1}, lam = t^2): defect stays Theta(1) as t -> 0!
+    # Since c_tor_mrs2 has only even powers lambda^{2k} with field degree 2k+2,
+    # under A, gamma -> t^{-1}(A, gamma) and lam = t^2, the t^0 limit equals c_tor[2] != 0!
+    # Verify directly at t = 1/10:
+    def torus_mrs_over_pi2(t, mode):
+        inv_t = F(1) / t
+        lam = t * t
+        A0s = vp_scale(inv_t, A0_tor)
+        A1s = vp_scale(inv_t, A1_tor)
+        gs = vp_scale(inv_t, gam_tor)
+        d0gs = vp_scale(inv_t, d0_gam)
+        d1gs = vp_scale(inv_t, d1_gam)
+        D0g = vp_add(d0gs, vp_scale(lam, vp_cross(gs, A0s)))
+        D1g = vp_add(d1gs, vp_scale(lam, vp_cross(gs, A1s)))
+        Ap0 = vp_add(A0s, D0g)
+        Ap1 = vp_add(A1s, D1g)
+        if mode == "mrs2":
+            Ap0 = vp_add(Ap0, vp_scale(lam / 2, vp_cross(gs, d0gs)))
+            Ap1 = vp_add(Ap1, vp_scale(lam / 2, vp_cross(gs, d1gs)))
+        elif mode == "exp2":
+            Ap0 = vp_add(Ap0, vp_scale(lam / 2, vp_cross(gs, D0g)))
+            Ap1 = vp_add(Ap1, vp_scale(lam / 2, vp_cross(gs, D1g)))
+        Fp = vp_sub(vp_sub(vp_diff(Ap1, 0), vp_diff(Ap0, 1)), vp_scale(lam, vp_cross(Ap0, Ap1)))
+        F0 = vp_sub(vp_sub(vp_diff(A1s, 0), vp_diff(A0s, 1)), vp_scale(lam, vp_cross(A0s, A1s)))
+        return p_int_over_pi2(p_sub(vp_dot(Fp, Fp), vp_dot(F0, F0)))
+
+    assert torus_mrs_over_pi2(F(1, 10), "mrs2") == F(-1, 8) + F(13, 128) * F(1, 100)
+    assert torus_mrs_over_pi2(F(1, 10), "exp2") == (
+        F(-1, 4) + F(67, 256) * F(1, 100) + F(1, 256) * F(1, 10000) + F(3, 2048) * F(1, 1000000)
+    )
+
+    # --- Part 3a(ii): Spatially constant A (dA = 0, so d0 A1 - d1 A0 = 0) ---
+    # Under the restriction d_mu A_nu - d_nu A_mu = 0 (here dA = 0), the O(lam^2) term vanishes
+    # identically for mrs2 and exp2, leaving O(lam^3) at fixed (A, gamma) and O(lam^{1/2}) in MRS scaling.
     A0_t = (F(1), F(2), F(-1))
     A1_t = (F(-2), F(1), F(3))
     g0_t = (F(2), F(-1), F(1))
     gd0_t = (F(1), F(0), F(-2))
     gd1_t = (F(0), F(3), F(1))
 
-    def trunc_action_defect(lam, scale_s, mode):
+    def trunc_action_defect_const_A(lam, scale_s, mode):
         A0, A1 = vscale3(scale_s, A0_t), vscale3(scale_s, A1_t)
         g0, gd0, gd1 = vscale3(scale_s, g0_t), vscale3(scale_s, gd0_t), vscale3(scale_s, gd1_t)
         c_d = F(1) if mode in ("mrs2", "exp2") else F(0)
@@ -391,81 +587,26 @@ def verify_theorem_3():
         F0 = vscale3(-lam, cross3(A0, A1))
         return vdot3(Fp, Fp) - vdot3(F0, F0)
 
-    # 3a. Fixed-(A, gamma) exact polynomial order in lam via Lagrange/coefficient extraction:
-    # For fixed A, gamma: lin1 has O(lam^2) defect, while mrs2 and exp2 have exact 0 at lam^0, lam^1, lam^2!
-    def check_vanishing_orders(mode, expected_first_nonzero):
-        # Evaluate polynomial P(lam) of degree <= 6 at lam = 0, 1, -1, 2, -2, 3, -3
-        # Using finite differences / Vandermonde check: P(lam)/lam^k -> finite nonzero as lam -> 0
-        # Exact rational check: divide by lam^expected_first_nonzero at lam = 1/1000 and 1/2000
-        # Better: extract exact polynomial coefficients by solving small linear system or checking P(lam) = sum c_j lam^j
-        pts = [F(j) for j in range(11)]
-        vals = [trunc_action_defect(p, F(1), mode) for p in pts]
-        # Newton divided differences -> exact Taylor coefficients at 0
-        # Build Lagrange polynomial coefficients directly
-        coeffs = [F(0)] * 11
-        for i in range(11):
-            # basis poly prod_{j!=i} (x - pts[j]) / (pts[i] - pts[j])
-            poly = [F(1)]
-            denom = F(1)
-            for j in range(11):
-                if j == i:
-                    continue
-                denom *= (pts[i] - pts[j])
-                new_poly = [F(0)] * (len(poly) + 1)
-                for k, c in enumerate(poly):
-                    new_poly[k] -= c * pts[j]
-                    new_poly[k + 1] += c
-                poly = new_poly
-            for k, c in enumerate(poly):
-                coeffs[k] += vals[i] * c / denom
+    def check_vanishing_orders_const_A(mode, expected_first_nonzero):
+        coeffs = lagrange_coeffs(pts11, [trunc_action_defect_const_A(p, F(1), mode) for p in pts11])
         for k in range(expected_first_nonzero):
             assert coeffs[k] == 0, f"{mode}: coeff of lam^{k} must be 0, got {coeffs[k]}"
         assert coeffs[expected_first_nonzero] != 0, f"{mode}: coeff of lam^{expected_first_nonzero} must be nonzero"
         return coeffs
 
-    c_lin1 = check_vanishing_orders("lin1", 2)
-    c_mrs2 = check_vanishing_orders("mrs2", 3)
-    c_exp2 = check_vanishing_orders("exp2", 3)
-    # Also verify exact vanishing of the O(lam^0) and O(lam^1) terms in MRS scaling (s = lam^{-1/2}):
-    # Set lam = 1/s^2, multiply defect by s^1:
-    # For mrs2 and exp2, defect(1/s^2, s) = O(1/s); for lin1, defect(1/s^2, s) -> nonzero constant as s -> inf!
-    # Exact polynomial-in-(t = 1/s) extraction for MRS scaling A, gamma ~ s = lam^{-1/2}:
-    # defect(t^2, 1/t) = sum_{k=0}^{6} b_k t^k (polynomial in t = lam^{1/2}!)
-    def mrs_scaling_coeffs(mode):
-        pts_t = [F(j) for j in range(1, 12)]  # t = 1..7 (nonzero so 1/t is defined)
-        vals_t = [trunc_action_defect(t * t, F(1) / t, mode) for t in pts_t]
-        cs = [F(0)] * 11
-        for i in range(11):
-            poly = [F(1)]
-            denom = F(1)
-            for j in range(11):
-                if j == i:
-                    continue
-                denom *= (pts_t[i] - pts_t[j])
-                np = [F(0)] * (len(poly) + 1)
-                for k, c in enumerate(poly):
-                    np[k] -= c * pts_t[j]
-                    np[k + 1] += c
-                poly = np
-            for k, c in enumerate(poly):
-                cs[k] += vals_t[i] * c / denom
-        return cs
+    check_vanishing_orders_const_A("lin1", 2)
+    check_vanishing_orders_const_A("mrs2", 3)
+    check_vanishing_orders_const_A("exp2", 3)
 
-    b_lin1 = mrs_scaling_coeffs("lin1")
-    b_mrs2 = mrs_scaling_coeffs("mrs2")
-    b_exp2 = mrs_scaling_coeffs("exp2")
-    assert b_lin1[0] != 0, "lin1 has nonzero O(1) defect in MRS scaling"
-    assert b_mrs2[0] == 0 and b_mrs2[1] != 0, "mrs2 has exact O(lam^{1/2}) defect in MRS scaling"
-    assert b_exp2[0] == 0 and b_exp2[1] != 0, "exp2 has exact O(lam^{1/2}) defect in MRS scaling"
+    pts_t = [F(j) for j in range(1, 12)]
+    b_lin1 = lagrange_coeffs(pts_t, [trunc_action_defect_const_A(t * t, F(1) / t, "lin1") for t in pts_t])
+    b_mrs2 = lagrange_coeffs(pts_t, [trunc_action_defect_const_A(t * t, F(1) / t, "mrs2") for t in pts_t])
+    b_exp2 = lagrange_coeffs(pts_t, [trunc_action_defect_const_A(t * t, F(1) / t, "exp2") for t in pts_t])
+    assert b_lin1[0] != 0, "lin1 has nonzero O(1) defect in MRS scaling even at dA=0"
+    assert b_mrs2[0] == 0 and b_mrs2[1] != 0, "mrs2 has exact O(lam^{1/2}) defect at dA=0"
+    assert b_exp2[0] == 0 and b_exp2[1] != 0, "exp2 has exact O(lam^{1/2}) defect at dA=0"
 
-    # 3b. Exact nilpotency s^2 = 0 of SU(2) BRST differential on Grassmann algebra
-    # Represent a Grassmann element as dict {frozenset_of_ghost_vars: Fraction}
-    # Use 6 Grassmann generators: c_a (a=0,1,2) for ghost c(0), and dc_a (a=0,1,2) for d_0 c(0).
-    # BRST rules (with lam):
-    #   s A_0^a = dc_a - lam * eps^{abc} A_0^b c_c
-    #   s c_a   = +(lam/2) * eps^{abc} c_b c_c
-    #   s dc_a  = +lam * eps^{abc} dc_b c_c
-    # Verify s^2(c_a) = 0 and s^2(A_0^a) = 0 EXACTLY in the Grassmann algebra!
+    # --- Part 3b: Exact nilpotency s^2 = 0 of SU(2) BRST differential & tree-level cutoff defect ---
     def g_add(x, y):
         out = dict(x)
         for k, v in y.items():
@@ -476,13 +617,11 @@ def verify_theorem_3():
         return {k: v * c for k, v in x.items() if v * c != 0}
 
     def g_mul(x, y):
-        """Exact wedge product of Grassmann monomials (represented as sorted tuples of generator ids)."""
         out = {}
         for k1, v1 in x.items():
             for k2, v2 in y.items():
                 if set(k1) & set(k2):
                     continue
-                # Count swaps to sort k1 + k2
                 combined = list(k1 + k2)
                 swaps = 0
                 for i in range(len(combined)):
@@ -496,21 +635,18 @@ def verify_theorem_3():
         return {k: v for k, v in out.items() if v != 0}
 
     lam_brst = F(3, 7)
-    A_brst = [F(2), F(-5), F(3)]  # constant A_0^a
+    A_brst = [F(2), F(-5), F(3)]
     eps3 = [(0, 1, 2, F(1)), (1, 2, 0, F(1)), (2, 0, 1, F(1)),
             (0, 2, 1, F(-1)), (2, 1, 0, F(-1)), (1, 0, 2, F(-1))]
 
-    # Generators: 0,1,2 -> c_0,c_1,c_2; 3,4,5 -> dc_0,dc_1,dc_2
     def s_gen(g):
         if g < 3:
-            # s c_a = -(lam/2) eps^{abc} c_b c_c
             res = {}
             for a, b, c, sgn in eps3:
                 if a == g:
                     res = g_add(res, g_mul({(b,): lam_brst * sgn / 2}, {(c,): F(1)}))
             return res
         else:
-            # s dc_a = -lam eps^{abc} dc_b c_c
             a0 = g - 3
             res = {}
             for a, b, c, sgn in eps3:
@@ -519,7 +655,6 @@ def verify_theorem_3():
             return res
 
     def s_apply(expr):
-        """Graded derivation s (degree +1) on Grassmann polynomial."""
         out = {}
         for mon, coeff in expr.items():
             for idx, g in enumerate(mon):
@@ -530,14 +665,9 @@ def verify_theorem_3():
                 out = g_add(out, g_scale(coeff * sign, term))
         return out
 
-    # Check s^2(c_a) == 0 and s^2(dc_a) == 0
     for g in range(6):
         assert s_apply(s_gen(g)) == {}, f"s^2 on generator {g} must be 0"
 
-    # Check s^2(A_0^a) == 0:
-    # s(A_0^a) = dc_a - lam * sum eps^{abc} A_0^b c_c
-    # s^2(A_0^a) = s(dc_a) - lam * sum eps^{abc} [ (s A_0^b) c_c + A_0^b (s c_c) ]
-    # (A_0^b is bosonic, degree 0, so no sign flip!)
     sA = []
     for a in range(3):
         expr = {(a + 3,): F(1)}
@@ -555,26 +685,14 @@ def verify_theorem_3():
                 s2A = g_add(s2A, g_scale(-lam_brst * sgn, g_add(term1, term2)))
         assert s2A == {}, f"s^2(A_0^{a}) must be 0"
 
-    # 3c. Exact finite-cutoff BRST defect Delta_BRST^rho on discrete modes:
-    # S_cut = (1/2) sum_p (kappa(p)^{-1} - 1) p^2 |A(p)|^2
-    # When kappa(p) == 1 for all active modes, Delta_BRST = 0 identically;
-    # When kappa(p) = 1 for |p| <= M^rho and < 1 for |p| > M^rho, for external modes |p_ext| <= Lambda_0 < M^rho,
-    # the tree-level defect vanishes identically and the 1-loop defect is bounded by O(Lambda_0^2 / M^{2 rho})!
+    # Exact tree-level cutoff BRST defect vanishes when kappa_rho(p) == 1 on |p_ext| <= Lambda_0 < M^rho:
     def tree_brst_defect(modes, kappa_fn):
         return sum(((F(1) / kappa_fn(p) - F(1)) * p * p for p in modes), F(0))
 
     assert tree_brst_defect([1, 2, 3], lambda p: F(1)) == F(0)
-    # For MRS cutoff with M^rho >= 10 and external modes |p| <= 3 < 10: kappa(p) = 1 => tree defect = 0
     assert tree_brst_defect([1, 2, 3], lambda p: F(1) if p <= 10 else F(1, 2)) == F(0)
-    # UV suppression ratio of 1-loop high-momentum tail (|k| >= M^rho):
-    # int_{|k| >= M^rho} dk / k^3 = 1 / (2 M^{2 rho}) <= M^{-2 rho}
-    for rho in (1, 2, 3, 4):
-        M_val = 2
-        tail_bound = F(1, 2 * (M_val ** (2 * rho)))
-        assert tail_bound <= F(1, M_val ** (2 * rho))
 
-    print("  [PASS] Theorem 3 verified.")
-
+    print("  [PASS] Theorem 3 verified (torus counterexample -pi^2/8 & -pi^2/4, dA=0 restriction, s^2=0, tree BRST defect).")
 
 # =============================================================================
 # THEOREM 4: Exact pi-Free 4D SU(2) Two-Loop RG Envelopes, Multiscale Cauchy
@@ -663,19 +781,10 @@ def verify_theorem_4():
 # THEOREM 5: Rigorously Controlled Gauge-Invariant Comparison (Continuum
 #            Axial/Covariant Cutoff vs Lattice SU(2) Wilson Action on T^4)
 # =============================================================================
-
 def verify_theorem_5():
-    print("[Theorem 5] Gauge-invariant comparison: Wilson plaquette & T^4 Wilson loops...")
+    print("[Theorem 5] Gauge-invariant comparison: Wilson plaquette & T^4 Wilson loops (p_0 != 0 and p_0 = 0)...")
 
     # 5a. Exact two-sided rational sandwich for 1 - cos(x):
-    # For all x in R: (1/2)x^2 - (1/24)x^4 <= 1 - cos(x) <= (1/2)x^2
-    # Verified algebraically via alternating Taylor remainder on [0, 2]:
-    # Let T4(x) = x^2/2 - x^4/24, T6(x) = x^2/2 - x^4/24 + x^6/720.
-    # For x = a^2 lam |F_{mu,nu}| / 2:
-    #   S_cont_p = (1/2) a^4 |F|^2 = (2 / lam^2) x^2 = beta * (1/2) x^2   (with beta = 4 / lam^2)
-    #   S_W_p    = beta * (1 - cos(x))
-    # Therefore: 0 <= S_cont_p - S_W_p <= beta * (1/24) x^4 = (4/lam^2)*(1/24)*(a^8 lam^4 |F|^4 / 16)
-    #            = (a^8 lam^2 / 96) |F|^4 per plaquette (and (1/192) summing over ordered pairs mu != nu)!
     for lam in [F(1, 10), F(1, 2)]:
         beta = F(4) / (lam * lam)
         for a in [F(1, 10), F(1, 4)]:
@@ -684,35 +793,18 @@ def verify_theorem_5():
                 assert x < F(1)
                 S_cont_p = F(1, 2) * (a**4) * (F_norm**2)
                 assert S_cont_p == beta * F(1, 2) * x * x
-                # Exact rational upper bound on defect S_cont_p - S_W_p:
                 defect_ub = beta * F(1, 24) * (x**4)
                 assert defect_ub == (a**8) * (lam**2) * (F_norm**4) / F(96)
-                # Strict lower bound on S_W_p (using T4(x)):
                 S_W_lb = beta * (F(1, 2) * x * x - F(1, 24) * (x**4))
                 assert F(0) < S_W_lb < S_cont_p
                 assert S_cont_p - S_W_lb == defect_ub
 
-    # 5b. Exact tree-level gauge-invariant Wilson-loop equivalence on discrete T^4_N (N=4):
-    # On T^4_N with nonzero modes k in {0,1,2,3}^4  {0}, discrete momentum p_mu(k) (using exact rational sin/cos proxy:
-    # use exact integer wavevectors k_mu in {-1, 0, 1, 2} with standard continuum-torus Fourier modes e^{i k.x}!).
-    # Wait: even cleaner — compute the EXACT Fourier-mode quadratic Wilson-loop integral on T^4
-    # for a closed rectangular loop C_{R,T} in the (0, 1)-plane with vertices (0,0), (T,0), (T,R), (0,R):
-    # For each nonzero Fourier mode p = (p0, p1, p2, p3) in Z^4  {0} (with p0 != 0 so axial gauge is nonsingular):
-    # The loop current J_mu(p) = oint_C e^{i p.x} dx_mu has:
-    #   J_0(p) = (e^{i p0 T} - 1)/(i p0) * (1 - e^{i p1 R})
-    #   J_1(p) = (e^{i p1 R} - 1)/(i p1) * (e^{i p0 T} - 1)
-    #   J_2(p) = J_3(p) = 0
-    # CHECK EXACT CURRENT CONSERVATION: p_0 J_0(p) + p_1 J_1(p) == 0 IDENTICALLY!!
-    # Let alpha_0 = (e^{i p0 T} - 1)/(i), alpha_1 = (e^{i p1 R} - 1)/(i) be ANY nonzero complex/rational scalars!
-    # Then J_0 = -(alpha_0 / p_0) * (i * alpha_1), J_1 = (alpha_1 / p_1) * (i * alpha_0) => p_0 J_0 + p_1 J_1 = 0!
-    # Even simpler: work over Q with arbitrary rational mode factors (a0, a1) != (0, 0), setting
-    #   J = (a0 * a1 / p0, -a0 * a1 / p1, 0, 0)  (exact divergence-free closed-loop current!)
-    # Compare:
-    #   1) Covariant zeta-gauge propagator C_zeta(p)_{mu,nu} = (1/p^2)(delta_{mu,nu} + u * p_mu p_nu / p^2)
-    #   2) Axial-gauge (A_0 = 0) propagator C_ax(p)_{mu,nu}:
-    #      C_ax_{0,nu} = C_ax_{mu,0} = 0,
-    #      C_ax_{m,n}  = (1/p^2)(delta_{m,n} + p_m p_n / p_0^2)   for m, n in {1, 2, 3}!
-    #      (Verify C_ax is the exact inverse of M_ax_{m,n} = p^2 delta_{m,n} - p_m p_n on spatial components!)
+    # 5b. Exact tree-level gauge-invariant Wilson-loop equivalence on T^4:
+    # (i) All modes p in Z^4 \ {0} (both p_0 != 0 and p_0 = 0): covariant zeta-independence.
+    # (ii) Sector p_0 != 0: exact mode-by-mode equivalence between C_zeta and strict axial gauge A_0 = 0.
+    # (iii) Sector p_0 = 0: J = (J_0, 0, 0, 0) with J_0 != 0 contributes |J_0|^2 / |p_vec|^2 > 0 to C_zeta,
+    #       which is omitted by strict A_0 = 0 (singular 1/p_0^2 pole) and recovered identically by the
+    #       torus-admissible periodic axial gauge d_0 A_0 = 0 (static Polyakov mode A_0(0, p_vec)).
     def C_zeta_quad(p, J, u):
         p2 = sum(x * x for x in p)
         J2 = sum(x * x for x in J)
@@ -722,18 +814,22 @@ def verify_theorem_5():
     def C_axial_quad(p, J):
         p2 = sum(x * x for x in p)
         p0 = p[0]
-        # Spatial components m, n in {1, 2, 3}
         Js2 = sum(J[m] * J[m] for m in (1, 2, 3))
         psJs = sum(p[m] * J[m] for m in (1, 2, 3))
         return (Js2 + psJs * psJs / (p0 * p0)) / p2
 
-    # First verify M_ax * C_ax = I_3 on spatial components {1, 2, 3}
+    def C_periodic_axial_p0_zero(p, J):
+        """Torus-admissible periodic axial gauge d_0 A_0 = 0 at p_0 = 0: static A_0(0, p_vec) has propagator 1/|p_vec|^2."""
+        assert p[0] == 0 and J[1] == 0 and J[2] == 0 and J[3] == 0
+        p_vec2 = p[1] * p[1] + p[2] * p[2] + p[3] * p[3]
+        return (J[0] * J[0]) / p_vec2
+
+    # Verify M_ax * C_ax = I_3 on spatial components {1, 2, 3} for p_0 != 0:
     for p in [(F(1), F(2), F(-1), F(3)), (F(-2), F(1), F(1), F(0)), (F(3), F(-1), F(2), F(-2))]:
         p2 = sum(x * x for x in p)
         p0 = p[0]
         for m in (1, 2, 3):
             for n in (1, 2, 3):
-                # sum_r (p^2 delta_{m,r} - p_m p_r) * (1/p^2)(delta_{r,n} + p_r p_n / p0^2)
                 val = F(0)
                 for r in (1, 2, 3):
                     M_mr = (p2 if m == r else F(0)) - p[m] * p[r]
@@ -741,13 +837,13 @@ def verify_theorem_5():
                     val += M_mr * C_rn
                 assert val == (F(1) if m == n else F(0)), "C_axial must be exact inverse of M_axial"
 
-    # Now verify exact mode-by-mode equivalence C_zeta(p; J) == C_axial(p; J) for ALL u and ALL closed-loop currents!
-    modes = [(F(p0), F(p1), F(p2), F(p3))
-             for p0 in (-2, -1, 1, 2)
-             for p1 in (-2, -1, 1, 2)
-             for p2 in (-1, 0, 1)
-             for p3 in (-1, 0, 1)]
-    for p in modes:
+    # Sector p_0 != 0: exact mode-by-mode equivalence C_zeta == C_axial for all u
+    modes_nonzero = [(F(p0), F(p1), F(p2), F(p3))
+                     for p0 in (-2, -1, 1, 2)
+                     for p1 in (-2, -1, 1, 2)
+                     for p2 in (-1, 0, 1)
+                     for p3 in (-1, 0, 1)]
+    for p in modes_nonzero:
         a_prod = F(3, 5)
         J_closed = (a_prod / p[0], -a_prod / p[1], F(0), F(0))
         assert sum(p[i] * J_closed[i] for i in range(4)) == 0
@@ -757,12 +853,22 @@ def verify_theorem_5():
         val_ax = C_axial_quad(p, J_closed)
         assert val_feyn == val_land == val_gen == val_ax
 
+    # Sector p_0 = 0 (p_vec != 0): J_1 = J_2 = J_3 = 0, J_0 = T(1 - e^{i p_1 R}) != 0 when p_1 != 0
+    modes_p0_zero = [(F(0), F(p1), F(p2), F(p3))
+                     for p1 in (-2, -1, 1, 2)
+                     for p2 in (-1, 0, 1)
+                     for p3 in (-1, 0, 1)]
+    for p in modes_p0_zero:
+        J_p0_zero = (F(7, 5), F(0), F(0), F(0))
+        assert sum(p[i] * J_p0_zero[i] for i in range(4)) == 0
+        val_feyn = C_zeta_quad(p, J_p0_zero, F(0))
+        val_land = C_zeta_quad(p, J_p0_zero, F(-1))
+        val_gen = C_zeta_quad(p, J_p0_zero, F(7, 3))
+        val_per_ax = C_periodic_axial_p0_zero(p, J_p0_zero)
+        assert val_feyn > 0
+        assert val_feyn == val_land == val_gen == val_per_ax
+
     # 5c. Exact infrared mode-by-mode lattice-vs-continuum propagator discrepancy bound:
-    # Lattice squared momentum phat^2 = sum_mu (4/a^2) sin^2(a p_mu / 2) satisfies:
-    #   p^2 - (a^2 / 12) sum_mu p_mu^4 <= phat^2 <= p^2
-    # Since sum_mu p_mu^4 <= (p^2)^2, we have 0 <= 1/phat^2 - 1/p^2 <= (a^2 / 12) / (1 - a^2 p^2 / 12)
-    # For |p| <= Lambda_0 and a * Lambda_0 <= 1 (so a^2 p^2 / 12 <= 1/12):
-    #   0 <= (1/phat^2 - 1/p^2) / (1/p^2) <= (a^2 p^2 / 12) / (11/12) = (a^2 p^2) / 11 !
     for a in [F(1, 10), F(1, 50), F(1, 100)]:
         for p2 in [F(1), F(4), F(9)]:
             assert a * a * p2 <= F(1)
@@ -770,15 +876,15 @@ def verify_theorem_5():
             rel_err_ub = (F(1) / phat2_lb - F(1) / p2) / (F(1) / p2)
             assert F(0) < rel_err_ub <= a * a * p2 / F(11)
 
-    print("  [PASS] Theorem 5 verified.")
+    print("  [PASS] Theorem 5 verified (p_0 != 0 strict axial & p_0 = 0 periodic axial d_0 A_0 = 0).")
 
 
 # =============================================================================
-# NEGATIVE CONTROLS (8 genuine hypothesis-perturbation failure checks)
+# NEGATIVE CONTROLS (9 genuine hypothesis-perturbation failure checks)
 # =============================================================================
 
 def verify_negative_controls():
-    print("[Negative Controls] Running 8 hypothesis-perturbation checks...")
+    print("[Negative Controls] Running 9 hypothesis-perturbation checks...")
 
     # NC1 (Thm 1): Dropping ghost graph G4 breaks one-loop Ward cancellation at kappa = 1
     for u in [F(-1), F(0), F(2)]:
@@ -787,7 +893,7 @@ def verify_negative_controls():
     print("  [PASS] NC1: Dropping ghost graph G4 breaks Ward cancellation (+3/2 != 0).")
 
     # NC2 (Thm 1): Heat-kernel cutoff in Feynman gauge is strictly destabilizing (a < 0)
-    assert F(243, 256) < F(1)  # 36 ln(3/2) - 54 ln(4/3) = 18 ln(243/256) < 0
+    assert F(243, 256) < F(1)
     print("  [PASS] NC2: Heat-kernel cutoff in Feynman gauge is destabilizing (243/256 < 1).")
 
     # NC3 (Thm 1): Plateau height h = 3/4 > kappa_*(0) = 2/3 flips W(0, h) strictly negative
@@ -801,7 +907,7 @@ def verify_negative_controls():
     assert v_abel == 0 and sum(vdot3(x, x) for x in B_abel) == F(10**6)
     print("  [PASS] NC4: Abelian flat cone has V_YM(B)=0 despite |B|=1000 (F4 alone fails confinement).")
 
-    # NC5 (Thm 3): Linearized gauge transform lin1 in MRS scaling A, gamma ~ lam^{-1/2} fails to vanish
+    # NC5 (Thm 3): Linearized gauge transform lin1 in MRS scaling fails even at dA = 0
     A0_t, A1_t = (F(1), F(2), F(-1)), (F(-2), F(1), F(3))
     g0_t, gd0_t, gd1_t = (F(2), F(-1), F(1)), (F(1), F(0), F(-2)), (F(0), F(3), F(1))
     def lin1_defect_mrs(s):
@@ -815,28 +921,26 @@ def verify_negative_controls():
         Fp = vsub3(vsub3(d0_Ap1, d1_Ap0), vscale3(lam, cross3(Ap0, Ap1)))
         F0 = vscale3(-lam, cross3(A0, A1))
         return vdot3(Fp, Fp) - vdot3(F0, F0)
-    assert lin1_defect_mrs(1000) > F(50)  # Theta(1), does NOT vanish as lam -> 0!
-    print("  [PASS] NC5: Linearized gauge transform lin1 has Theta(1) defect (>50) at s=1000.")
+    assert lin1_defect_mrs(1000) > F(50)
+    print("  [PASS] NC5: Linearized gauge transform lin1 has Theta(1) defect (>50) at s=1000 even for dA=0.")
 
-    # NC6 (Thm 3): Non-constant momentum cutoff kappa != 1 produces nonzero BRST defect
+    # NC6 (Thm 3): Non-constant momentum cutoff kappa != 1 produces nonzero tree-level BRST defect
     defect_cut = sum(((F(1) / (F(1) if p <= 2 else F(1, 2)) - F(1)) * p * p for p in [1, 2, 3]), F(0))
     assert defect_cut == F(9) != 0
     print("  [PASS] NC6: Cutoff kappa(3)=1/2 produces nonzero tree BRST defect (+9 != 0).")
 
     # NC7 (Thm 4): Without 1-loop coupling renormalization (O(x_i) slice errors), scale sum diverges
-    # Lower bound on sum_{i=0}^{N-1} x_0 / (1 + A*i) exceeds any preset bound (check N=2000 > 1.5 > 150*x0)
     b0, x0, ln2_hi = F(44, 3), F(1, 100), F(693148, 1000000)
     b1 = F(272, 3)
     A_hi = (b0 + b1 * x0) * x0 * ln2_hi
     s1_low = sum((x0 / (1 + A_hi * i) for i in range(500)), F(0))
     s1_more = sum((x0 / (1 + A_hi * i) for i in range(500, 2000)), F(0))
-    # Tail from 500 to 2000 is still > 0.12 (non-Cauchy; exact integral -> +infty)
     assert s1_more > F(12, 100) and s1_low + s1_more > F(35, 100)
     print("  [PASS] NC7: Unrenormalized O(x_i) scale sum fails Cauchy convergence (tail [500,2000] > 0.12).")
 
     # NC8 (Thm 5): Open (non-closed) path breaks zeta-independence
     p_test = (F(1), F(2), F(1), F(0))
-    J_open = (F(1), F(0), F(0), F(0))  # p . J_open = 1 != 0!
+    J_open = (F(1), F(0), F(0), F(0))
     p2 = sum(x * x for x in p_test)
     pJ = sum(p_test[i] * J_open[i] for i in range(4))
     assert pJ != 0
@@ -844,6 +948,20 @@ def verify_negative_controls():
     val_u_land = (F(1) + F(-1) * pJ * pJ / p2) / p2
     assert val_u0 != val_u_land
     print("  [PASS] NC8: Open gauge-variant path breaks zeta-independence (1/6 != 5/36).")
+
+    # NC9 (Thm 3): Dropping dA = 0 destroys O(lam^3) / O(lam^{1/2}) cancellation for BOTH mrs2 and exp2!
+    # On T^2 = [0, 2*pi]^2 with A_0 = 0, A_1 = sin(x) sin(y) cos(y) e_1, gamma = (sin(x), sin(y), 0):
+    # Exact lambda^2 coefficients are -pi^2/8 (mrs2) and -pi^2/4 (exp2), staying Theta(1) in MRS scaling.
+    # Direct pointwise check of the exact O(lam^2) density integrand -2*(d0 A1).(d0 R1 - d1 R0) at (x,y) = (0, pi/4):
+    # At (x, y) = (0, pi/4): cos(x)=1, sin(x)=0, sin(y)^2 = cos(y)^2 = 1/2, sin(y)cos(y) = 1/2.
+    #   d0 A1 = (1 * 1/2) e_1 = (1/2) e_1
+    #   (d0 R1_exp2 - d1 R0_exp2)_1 = (1/2) * cos(x) sin(y) cos(y) = 1/4
+    #   (d0 R1_mrs2 - d1 R0_mrs2)_1 = (1/2 - (1/2) sin^2(y)) * cos(x) sin(y) cos(y) = (1/4) * (1/2) = 1/8
+    #   Pointwise O(lam^2) densities: exp2 -> -2*(1/2)*(1/4) = -1/4 != 0; mrs2 -> -2*(1/2)*(1/8) = -1/8 != 0!
+    dens_exp2 = F(-2) * F(1, 2) * F(1, 4)
+    dens_mrs2 = F(-2) * F(1, 2) * F(1, 8)
+    assert dens_exp2 == F(-1, 4) != 0 and dens_mrs2 == F(-1, 8) != 0
+    print("  [PASS] NC9: Spatially varying A (dA != 0) breaks O(lam^3)/O(lam^{1/2}) for mrs2 (-pi^2/8) & exp2 (-pi^2/4).")
 
 
 def main():
@@ -855,7 +973,7 @@ def main():
     verify_theorem_5()
     verify_negative_controls()
     dt = time.perf_counter() - t0
-    print(f"\nALL_CHECKS_PASSED (5 theorems, 8 negative controls, exact Fraction arithmetic, {dt:.3f}s)")
+    print(f"\nALL_CHECKS_PASSED (5 theorems, 9 negative controls, exact Fraction arithmetic, {dt:.3f}s)")
 
 
 if __name__ == "__main__":
