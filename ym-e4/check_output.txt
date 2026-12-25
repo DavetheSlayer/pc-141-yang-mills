@@ -1,0 +1,13 @@
+[PASS] Theorem 1A: sharp |kappa_4(X)| <= 2 E[X^4], v^4/(cosh v - 1) < 49/5, |g^(4)| <= (98/5)(e^(B_d/2)-1) d^-4, witness > 39/4
+[PASS] Theorem 1B: Lebesgue < 33/20, schedule <= 17/4 N^2, forward <= 4505/216 M h^2, centered <= 24327/10240 M h^2 (>4940x combined speedup)
+[PASS] Theorem 2: affine invariance of centered 16-rectangle Creutz operator verified identically
+[PASS] Theorem 3A/3B/3C: C_sub = 335945/768 < 440, Phi(K_X) remainder = 44149/3072, e^(1/4)+1 < 3 < e^(11/10), witness verified
+[PASS-NC] NC1_cumulant_const_below_2: rejected as expected
+[PASS-NC] NC2_hyperbolic_K4_below_9.75: rejected as expected
+[PASS-NC] NC3_lebesgue_below_1.63: rejected as expected
+[PASS-NC] NC4_centered_weight_below_9/4: rejected as expected
+[PASS-NC] NC5_schedule_below_4.22_at_N5: rejected as expected
+[PASS-NC] NC6_non_affine_xy_not_annihilated: rejected as expected
+[PASS-NC] NC7_exp_4_5_below_2.20: rejected as expected
+[PASS-NC] NC8_three_time_rate_faster_than_sqrt_delta: rejected as expected
+ALL_CHECKS_PASSED (8/8 negative controls rejected, exact Fraction arithmetic, zero floats, 0.0055s)
