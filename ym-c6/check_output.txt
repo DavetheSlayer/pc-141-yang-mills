@@ -2,10 +2,12 @@
 [PASS] 2. Reverse-order local-tree identity M_z == 1 and (Dtilde^c Ad(R_x^-1) I_a)^c == 0 (36 edges checked)
 [PASS] 3. Exact 4D cubical Hodge complex, Pi norm = 1/2, one-plaquette 3/4, and cross-kernel invariance
 [PASS] 4. Exact 4D anisotropic strip bound 1 + |e'|_1 >= |x_1| on [-3,3]^4 (2401 sites, 63798 strip edges)
-[PASS] 5. Exact rational exponent certificate for theta = 2/9 (15/15 error terms certified; margins >= 0)
+[PASS] 4b. Exact odd site reflection identity theta_1(Q_p) == W^-1 Q_p'^-1 W and Psi rewrite (54 sites x 3 colors)
+[PASS] 5. Exact rational exponent certificate for theta = 2/9 (20/20 error terms certified; margins >= 0)
 [PASS] NC1: theta=11/49 (just 1/441 above 2/9) rejected as expected (B1 Piece 1b-ii (anisotropic strip: r L^(1/4)), margin=-1/98)
 [PASS] NC2: Non-reversed local tree order breaks M_z == 1 as expected
 [PASS] NC3: Misaligned Bianchi color sum is nonzero (8/9) as expected
 [PASS] NC4: Broken quaternion action identity rejected as expected
 [PASS] NC5: Insufficient shell separation (sep=2) breaks disjoint support as expected
-ALL_CHECKS_PASSED in 0.064s
+[PASS] NC6: Naive l^1 reflection error r*sqrt(L) fails at theta=2/9 (margin=-1/9; closes only at theta<=1/5)
+ALL_CHECKS_PASSED in 0.253s

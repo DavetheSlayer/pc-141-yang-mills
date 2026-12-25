@@ -16,6 +16,10 @@ For any direct subsequential local limit of 4D isotropic pure defining-action $S
    $$0 \le m_P(b) = -\lim_{t\to\infty} t^{-1} \log C_b(t) \le C \beta_W^{-2/9}.$$
 4. **One-plaquette expectation:** $\beta_W \mathbb{E}(1 - P_p) = \frac{3}{4} + O(\beta_W^{-8/9})$.
 
+## Revision Note (#7218)
+
+In Section 4, Proposition 2, step 1, the naive $\ell^1$ odd-reflection frame error $r\sqrt{L}$ (which only closes up to $L \le \beta_W^{1/5}$) has been replaced by an exact proof up to $N = \lfloor \beta_W^{2/9} \rfloor$: using the exact site-reflection identity $\theta_1(Q_{(x,12)}^{(0)}) = W_{(y,e_1)}^{-1} (Q_{(y,12)}^{(0)})^{-1} W_{(y,e_1)}$ and Second-Stage Local IBP in the reverse-order local tree at scale $M_0 = \lfloor \beta_W^{1/7} \rfloor$, the reflection frame error satisfies $\|\mathcal{E}_{\mathrm{refl}}(c)\|_p \le C_p(r L^{-3/4} + r^{11/7} L^{1/2} + r^{3/2} L^{-1/2} + r^2) \le C_p L^{-2}(L/N)^{9/4}$ for all $8 \le L \le N = \lfloor \beta_W^{2/9} \rfloor$ (all four pieces have strictly positive rational margins $\ge 4/9$).
+
 ## Quantitative Comparison vs. Accepted Baselines (#4594 and #6489)
 
 | Metric | #4594 (accepted) | #6489 (accepted) | **This work** | Improvement vs. #6489 |
@@ -34,11 +38,13 @@ Command: `python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-c6/verify_certifica
 [PASS] 2. Reverse-order local-tree identity M_z == 1 and (Dtilde^c Ad(R_x^-1) I_a)^c == 0 (36 edges checked)
 [PASS] 3. Exact 4D cubical Hodge complex, Pi norm = 1/2, one-plaquette 3/4, and cross-kernel invariance
 [PASS] 4. Exact 4D anisotropic strip bound 1 + |e'|_1 >= |x_1| on [-3,3]^4 (2401 sites, 63798 strip edges)
-[PASS] 5. Exact rational exponent certificate for theta = 2/9 (15/15 error terms certified; margins >= 0)
+[PASS] 4b. Exact odd site reflection identity theta_1(Q_p) == W^-1 Q_p'^-1 W and Psi rewrite (54 sites x 3 colors)
+[PASS] 5. Exact rational exponent certificate for theta = 2/9 (20/20 error terms certified; margins >= 0)
 [PASS] NC1: theta=11/49 (just 1/441 above 2/9) rejected as expected (B1 Piece 1b-ii (anisotropic strip: r L^(1/4)), margin=-1/98)
 [PASS] NC2: Non-reversed local tree order breaks M_z == 1 as expected
 [PASS] NC3: Misaligned Bianchi color sum is nonzero (8/9) as expected
 [PASS] NC4: Broken quaternion action identity rejected as expected
 [PASS] NC5: Insufficient shell separation (sep=2) breaks disjoint support as expected
-ALL_CHECKS_PASSED in 0.064s
+[PASS] NC6: Naive l^1 reflection error r*sqrt(L) fails at theta=2/9 (margin=-1/9; closes only at theta<=1/5)
+ALL_CHECKS_PASSED in 0.253s
 ```

@@ -432,6 +432,97 @@ def check_anisotropic_strip_bounds():
     print(f"[PASS] 4. Exact 4D anisotropic strip bound 1 + |e'|_1 >= |x_1| on [-{R},{R}]^4 ({total_sites} sites, {total_strip_edges} strip edges)")
 
 
+
+# =============================================================================
+# 4b. Exact odd site reflection identity theta_1(Q_p) = W^-1 Q_p'^-1 W
+# =============================================================================
+
+def check_odd_reflection_identity():
+    """
+    Verify over Q (exact rational unit quaternions) on 54 sites in x_1 > 0:
+      - theta_1(Q_{(x,12)}) == W_{(y,e_1)}^{-1} Q_{(y,12)}^{-1} W_{(y,e_1)}, y = theta_1(x) - e_1,
+      - ((I - Ad(W_{(y,e_1)}^{-1})) F_{(y,12)}^A) . I_a
+          == sum_d Ftilde_{(y,12)}^d * (Ad(R_y^{-1}) I_a - Ad(U_{(y,e_1)} R_{y+e_1}^{-1}) I_a)^d
+        for all 3 colors a in {0, 1, 2},
+      - Exact vanishing of the self-derivative on the prefix link U_{(y,e_1)}:
+          (2 (I_d x Ad(U_{(y,e_1)} R_{y+e_1}^{-1}) I_a)) . I_d == 0.
+    """
+    G_order = (1, 2, 3, 0)
+
+    def u_dir(u, v):
+        diffs = [(ax, v[ax] - u[ax]) for ax in range(4) if v[ax] != u[ax]]
+        assert len(diffs) == 1 and abs(diffs[0][1]) == 1
+        ax, sgn = diffs[0]
+        return link_quat(u, ax) if sgn == 1 else q_conj(link_quat(v, ax))
+
+    def theta1_pt(x):
+        return (x[0], -x[1], x[2], x[3])
+
+    def eval_R(x, use_theta=False):
+        steps = tree_path_steps((0, 0, 0, 0), x, G_order)
+        acc = q_one()
+        for base, ax, sgn in steps:
+            nxt = list(base)
+            nxt[ax] += 1
+            u, v = (base, tuple(nxt)) if sgn == 1 else (tuple(nxt), base)
+            if use_theta:
+                u, v = theta1_pt(u), theta1_pt(v)
+            acc = q_mul(acc, u_dir(u, v))
+        return acc
+
+    def eval_plaq_12(x, use_theta=False):
+        pts = [
+            x,
+            (x[0], x[1] + 1, x[2], x[3]),
+            (x[0], x[1] + 1, x[2] + 1, x[3]),
+            (x[0], x[1], x[2] + 1, x[3]),
+            x,
+        ]
+        if use_theta:
+            pts = [theta1_pt(p) for p in pts]
+        acc = q_one()
+        for i in range(4):
+            acc = q_mul(acc, u_dir(pts[i], pts[i + 1]))
+        return acc
+
+    checked = 0
+    for x0 in (-1, 0, 1):
+        for x1 in (1, 2):
+            for x2 in (-1, 0, 1):
+                for x3 in (-1, 0, 1):
+                    x = (x0, x1, x2, x3)
+                    R_th = eval_R(x, use_theta=True)
+                    U_p_th = eval_plaq_12(x, use_theta=True)
+                    lhs = q_mul(q_mul(R_th, U_p_th), q_conj(R_th))
+
+                    y = (x[0], -x[1] - 1, x[2], x[3])
+                    y1 = (y[0], y[1] + 1, y[2], y[3])
+                    Ry = eval_R(y, use_theta=False)
+                    Ry1 = eval_R(y1, use_theta=False)
+                    U_e1 = u_dir(y, y1)
+                    W = q_mul(q_mul(Ry, U_e1), q_conj(Ry1))
+                    U_pp = eval_plaq_12(y, use_theta=False)
+                    Q_pp = q_mul(q_mul(Ry, U_pp), q_conj(Ry))
+                    rhs = q_mul(q_mul(q_conj(W), q_conj(Q_pp)), W)
+                    assert lhs == rhs, f"Odd reflection identity failed at {x}"
+
+                    Ftilde = q_im(U_pp)
+                    F_pp = q_ad(Ry, Ftilde)
+                    W_inv_F = q_ad(q_conj(W), F_pp)
+                    diff_F = tuple(F_pp[i] - W_inv_F[i] for i in range(3))
+                    for a in range(3):
+                        Ia = BASIS_I[a]
+                        v1 = q_ad(q_conj(Ry), Ia)
+                        v2 = q_ad(q_mul(U_e1, q_conj(Ry1)), Ia)
+                        rhs_a = sum(Ftilde[d] * (v1[d] - v2[d]) for d in range(3))
+                        assert diff_F[a] == rhs_a, f"Reflection Psi rewrite failed at {x}, a={a}"
+                        for d in range(3):
+                            assert v_dot(v_cross(BASIS_I[d], v2), BASIS_I[d]) == Fraction(0)
+                    checked += 1
+
+    print(f"[PASS] 4b. Exact odd site reflection identity theta_1(Q_p) == W^-1 Q_p'^-1 W and Psi rewrite ({checked} sites x 3 colors)")
+
+
 # =============================================================================
 # 5. Exact rational exponent & power-counting certificate for theta = 2/9
 # =============================================================================
@@ -460,6 +551,11 @@ def verify_exponent_budget(theta: Fraction, theta0: Fraction = Fraction(1, 7), s
         ("Frame change Terms 2&3 (r^(11/7) L^(3/2))", Fraction(1) + eps_loc_r, Fraction(3, 2), Fraction(2)),
         ("Frame change Piece 1a (r)", Fraction(1), Fraction(0), Fraction(2)),
         ("Frame change Piece 1b-ii (r L^(-1/4))", Fraction(1), Fraction(-1, 4), Fraction(2)),
+        ("Prop 2 third-diff deriv error (r L^(-2) vs L^(-4))", Fraction(1), Fraction(0), Fraction(2)),
+        ("Prop 2 refl error Terms 2&3 (r^(11/7) L^(1/2))", Fraction(1) + eps_loc_r, Fraction(1, 2), Fraction(2)),
+        ("Prop 2 refl error Piece 1a (reverse-order local tree: r^2)", Fraction(2), Fraction(0), Fraction(2)),
+        ("Prop 2 refl error Piece 1b-i (frame: r^(3/2) L^(-1/2))", Fraction(3, 2), Fraction(-1, 2), Fraction(2)),
+        ("Prop 2 refl error Piece 1b-ii (strip: r L^(-3/4))", Fraction(1), Fraction(-3, 4), Fraction(2)),
         ("Sec 5 eq.(19) derivative error (r vs N^(-2))", Fraction(1), Fraction(0), Fraction(2)),
     ]
 
@@ -487,6 +583,11 @@ def check_exponent_certificate():
     assert margins["B1 Terms 2&3 (r L^(3/2) * r^(4/7))"] == Fraction(1, 63)
     assert margins["Sec 5 eq.(19) derivative error (r vs N^(-2))"] == Fraction(1, 9)
     assert margins["B1 Piece 1a (reverse-order local tree: r^2 L)"] == Fraction(2, 3)
+    assert margins["Prop 2 refl error Terms 2&3 (r^(11/7) L^(1/2))"] == Fraction(29, 63)
+    assert margins["Prop 2 refl error Piece 1a (reverse-order local tree: r^2)"] == Fraction(10, 9)
+    assert margins["Prop 2 refl error Piece 1b-i (frame: r^(3/2) L^(-1/2))"] == Fraction(5, 6)
+    assert margins["Prop 2 refl error Piece 1b-ii (strip: r L^(-3/4))"] == Fraction(4, 9)
+    assert margins["Prop 2 third-diff deriv error (r L^(-2) vs L^(-4))"] == Fraction(1, 9)
 
     assert theta_new - theta_6489 == Fraction(5, 63) > 0
     assert theta_new / theta_6489 == Fraction(14, 9) > 1
@@ -504,11 +605,11 @@ def check_exponent_certificate():
     assert theta_1 == Fraction(11, 49)
     assert theta_1 - theta_new == Fraction(1, 441) > 0
 
-    print("[PASS] 5. Exact rational exponent certificate for theta = 2/9 (15/15 error terms certified; margins >= 0)")
+    print("[PASS] 5. Exact rational exponent certificate for theta = 2/9 (20/20 error terms certified; margins >= 0)")
 
 
 # =============================================================================
-# 6. Five failing negative controls
+# 6. Six failing negative controls
 # =============================================================================
 
 def check_negative_controls(check_disjoint_cross):
@@ -544,6 +645,13 @@ def check_negative_controls(check_disjoint_cross):
     assert check_disjoint_cross(2) is False, "NC5 failed: sep=2 unexpectedly passed disjoint support"
     print("[PASS] NC5: Insufficient shell separation (sep=2) breaks disjoint support as expected")
 
+    # NC6: Naive l^1 odd-reflection error r * L^(1/2) vs L^(-2) fails at theta = 2/9 (closes only at theta <= 1/5)
+    naive_refl_margin_2_9 = Fraction(1) - 2 * Fraction(2, 9) * (Fraction(1, 2) + Fraction(2))
+    naive_refl_margin_1_5 = Fraction(1) - 2 * Fraction(1, 5) * (Fraction(1, 2) + Fraction(2))
+    assert naive_refl_margin_2_9 == Fraction(-1, 9) < Fraction(0)
+    assert naive_refl_margin_1_5 == Fraction(0)
+    print(f"[PASS] NC6: Naive l^1 reflection error r*sqrt(L) fails at theta=2/9 (margin={naive_refl_margin_2_9}; closes only at theta<=1/5)")
+
 
 def main():
     t0 = time.perf_counter()
@@ -551,6 +659,7 @@ def main():
     check_reverse_order_local_tree()
     check_disjoint_cross = check_4d_hodge_and_cross_kernel()
     check_anisotropic_strip_bounds()
+    check_odd_reflection_identity()
     check_exponent_certificate()
     check_negative_controls(check_disjoint_cross)
     dt = time.perf_counter() - t0

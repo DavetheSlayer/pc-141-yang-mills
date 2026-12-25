@@ -228,7 +228,29 @@ $$
 $$
 
 **Proof.**
-1. *Bound in tree $A$:* Apply odd site reflection $\theta_1$ at $x_1 = 0$ to the third difference $Y = F^a(f)$ of four translated shells along $e_1$ at separation $d_0 = 10L+1$ (#6489, §3.2–3.3). By Proposition 1(ii), $\|B\|_p \le C_p L^{-2}$, so solving the Hölder quadratic for $\|Y\|_p$ gives $\|Y\|_p \le C_p L^{-2}$, and odd reflection gives $\|H_0^A(L)\|_p \le C_p (L^{-2} + r \sqrt{L}) \le C_p L^{-2}$.
+1. *Bound in tree $A$ (with Second-Stage Local IBP on the reflection frame error):* Apply odd site reflection $\theta_1(x_0, x_1, x_2, x_3) = (x_0, -x_1, x_2, x_3)$ at $x_1 = 0$ to the third difference $Y = F^a(f)$ of four translated shells along $e_1$ at separation $d_0 = 10L+1$ (#6489, §3.2–3.3). By Proposition 1(ii), $\|B\|_p \le C_p L^{-2}$; moreover, in $\mathbb{E}[Y^p] = (p-1)\mathbb{E}[(D_g^a Y) Y^{p-2}] + \mathbb{E}[B Y^{p-1}]$, we have $\langle dg, f \rangle \le C L^{-4}$ and $\|D_g^a Y - \langle dg, f \rangle\|_{p/2} \le C_p r L^{-2} \le C_p L^{-4}$ (since $r L^2 \le 1$ up to $L \le \beta^{1/4}$, exact margin $1 - 4\theta = 1/9 > 0$). Solving the Hölder quadratic gives $\|Y\|_p \le C_p L^{-2}$.
+
+   To pass from $\|Y\|_p \le C_p L^{-2}$ to $\|H_0^A(L)\|_p \le C_p L^{-2}$ up to $L \le N = \lfloor \beta^{2/9} \rfloor$ without incurring the naive $\ell^1$ reflection error $r\sqrt{L}$ (which only closes up to $\beta^{1/5}$), we evaluate the exact reflection frame error and bound it by Second-Stage Local IBP. Since axis $1$ is the first axis of tree $A$, shifting the root along $e_1$ from $0$ to $h e_1$ conjugates the 3-vector $H^{(0)}(L)$ by the orthogonal rotation $\operatorname{Ad}(U_{[0 \to h e_1]}) \in SO(3)$ identically (zero error), so each of the three odd reflections reduces to reflecting a shell $H_c^{A, a}(L)$ centered at $c = c_1 e_1$ ($3L \le c_1 \le C_0 L$, supported in $x_1 > 0$) across $x_1 = 0$. Under $\theta_1$, $\theta_1(R_x^{(0)}) = R_{\theta_1 x}^{(0)}$ and $\theta_1(U_{(x, 12)}) = U_{(\theta_1 x, -e_1)} U_{(y, 12)}^{-1} U_{(\theta_1 x, -e_1)}^{-1}$ where $y := \theta_1 x - e_1$; hence
+   $
+   \theta_1\big(Q_{(x, 12)}^{(0)}\big) = W_{(y, e_1)}^{-1} \big(Q_{(y, 12)}^{(0)}\big)^{-1} W_{(y, e_1)}, \qquad \theta_1\big(F_{(x, 12)}^A\big) = -\operatorname{Ad}\big(W_{(y, e_1)}^{-1}\big) F_{(y, 12)}^A,
+   $
+   with $W_{(y, e_1)} = R_y^{(0)} U_{(y, e_1)} (R_{y+e_1}^{(0)})^{-1}$. Summing against $\phi_L(x - c) = \phi_L(y - c')$ (where $c' = (-c_1 - 1) e_1$, by evenness of $\phi_L$ in each coordinate) gives the exact reflection identity
+   $
+   \theta_1\big(H_c^{A, a}(L)\big) + H_{c'}^{A, a}(L) = \mathcal{E}_{\mathrm{refl}}(c) := \sum_y \phi_L(y - c') \Big(I - \operatorname{Ad}\big(W_{(y, e_1)}^{-1}\big)\Big)_{ab} F_{(y, 12)}^{A, b} = \sum_{y, d} \tilde{\Psi}_y^d \tilde{F}_{(y, 12)}^d,
+   $
+   where $\tilde{\Psi}_y^d := \phi_L(y - c') \big(\operatorname{Ad}((R_y^{(0)})^{-1}) I_a - \operatorname{Ad}(U_{(y, e_1)} (R_{y+e_1}^{(0)})^{-1}) I_a\big)^d$ satisfies $\|\tilde{\Psi}_y^d\|_{2p} \le C_p L^{-4} \cdot r w_y \le C_p r L^{-7/2}$ (since $|y|_1 \le C L$ on the shell around $c'$). Expanding each $\tilde{F}_{(y, 12)}^d = V_{g^{(y)}}^d + B^{(y), d} + H_y^d(M_0)$ in the reverse-order local tree $\tilde{R}$ rooted at $y$ at scale $M_0 = \lfloor \beta^{1/7} \rfloor$ and applying local IBP (4) in $\mathbb{E}[\mathcal{E}_{\mathrm{refl}}^p]$ yields:
+   - *Remainder terms $B^{(y), d} + H_y^d(M_0)$:* $L^4 \cdot (r L^{-7/2}) \cdot r^{4/7} = r^{11/7} L^{1/2}$ (margin $\frac{11}{7} - \frac{4}{9}(\frac{1}{2} + 2) = \frac{29}{63} > 0$).
+   - *Self-derivative Piece 1a:* by Lemma 1, $(\tilde{D}_{e'}^d \operatorname{Ad}((R_y^{(0)})^{-1}) I_a)^d = 0$ identically on $R_y^{(0)}$; on the prefix link $U_{(y, e_1)}$ (where $\tilde{R}_y = 1$), $\tilde{D}_{(y, e_1)}^d (\operatorname{Ad}(U_{(y, e_1)} (R_{y+e_1}^{(0)})^{-1}) I_a)^d = 2 r (I_d \times v) \cdot I_d = 0$ identically; and on every edge $e'$ of $R_{y+e_1}^{(0)}$ at distance $s$ from $y$, Lemma 1(2) gives $O_{L^{2p}}(r^2 (1+s)^{1/2})$. Summing against $|g^{(y)}(z)| \le C(1+s)^{-3}$ along the 1D path gives $\|\tilde{D}_{g^{(y)}}^d \tilde{\Psi}_y^d\|_p \le C_p r^2 L^{-4}$, and summing over $O(L^4)$ shell sites gives $O(r^2)$ (margin $2 - \frac{8}{9} = \frac{10}{9} > 0$).
+   - *Cross-derivative Piece 1b:* writing $\mathcal{E}_{\mathrm{refl}} = \sum_{z, b} \Psi_z^b F_{(z, 12)}^{A, b}$ with $\|\Psi_z^b\|_{2p} \le C_p r L^{-7/2}$:
+     - *Sub-piece 1b-i ($\tilde{D}_{g^{(y)}}^d$ hits $F_{(z, 12)}^{A, b}$):* the direct 4D Wick sum is $L^4 (r L^{-7/2})^2 \log L = r^2 L^{-3} \log L$, the local-prefix sum is $r^3 L^{-3/2}$, and the frame derivative on $R_z^{(0)}$ (length $O(L)$, using $\sum_y r L^{-7/2}(1+|e-y|)^{-3} \le C r L^{-5/2}$ on the shell) gives $L^4 (r L^{-7/2}) \cdot r \cdot L (r L^{-5/2}) = r^3 L^{-1}$.
+     - *Sub-piece 1b-ii ($\tilde{D}_{g^{(y)}}^d$ hits $\Psi_z^b$):* differentiating the strip $W_{(z, e_1)}$ (length $O(L)$) and summing over $y$ first gives $L^4 (r L^{-4}) \cdot L (r L^{-5/2}) = r^2 L^{-3/2}$.
+     Taking square roots yields $O(r L^{-3/4} + r^{3/2} L^{-1/2})$ (margins $1 - \frac{4}{9}(-\frac{3}{4} + 2) = \frac{4}{9} > 0$ and $\frac{3}{2} - \frac{4}{9}(-\frac{1}{2} + 2) = \frac{5}{6} > 0$).
+
+   Solving the Hölder inequality gives
+   $
+   \|\mathcal{E}_{\mathrm{refl}}(c)\|_p \le C_p \big(r L^{-3/4} + r^{11/7} L^{1/2} + r^{3/2} L^{-1/2} + r^2\big) \le C_p L^{-2} \left(\frac{L}{N}\right)^{9/4}
+   $
+   for all $8 \le L \le N = \lfloor \beta^{2/9} \rfloor$. Therefore odd reflection (#6489, §3.2–3.3) yields $\|H_0^A(L)\|_p \le C_p (\|Y\|_p + \|\mathcal{E}_{\mathrm{refl}}\|_p) \le C_p L^{-2}$.
 2. *Frame change $\Delta := H_0^{B,a}(L) - H_0^{A,a}(L)$:* At each $x$ in the shell $L-1 \le |x|_\infty \le 2L+1$, $Q_x^B = \Omega_x Q_x^A \Omega_x^{-1}$ with $\Omega_x = R_x^B (R_x^A)^{-1}$, so
    $$
    \Delta = \sum_x \sum_{b=1}^3 \Psi_x^b F_x^{A, b}, \qquad \Psi_x^b := \phi_L(x) (\Omega_x - I)_{ab}.
@@ -281,7 +303,7 @@ Work exclusively in the **time-first tree $B$** (coordinate order $(0, 1, 2, 3)$
 
 ## 6. Exact Rational Verification & Reproducibility
 
-Every exact algebraic, combinatorial, quaternion, 4D cubical Hodge, anisotropic strip, and rational power-counting certificate in this proof—together with 5 failing negative controls and `-O` assertion rejection—is verified deterministically in pure Python 3 standard library (`fractions.Fraction`, zero external dependencies):
+Every exact algebraic, combinatorial, quaternion, odd-reflection, 4D cubical Hodge, anisotropic strip, and rational power-counting certificate in this proof—together with 6 failing negative controls (including explicit rejection of the naive $\ell^1$ reflection error $r\sqrt{L}$ at $\theta = 2/9$) and `-O` assertion rejection—is verified deterministically in pure Python 3 standard library (`fractions.Fraction`, zero external dependencies):
 
 ```bash
 python3 -I -B /workspace/yang-mills/rmpr4/pc141/ym-c6/verify_certificate.py

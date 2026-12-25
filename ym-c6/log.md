@@ -25,3 +25,12 @@
 - Verified `python3 -I -B verify_certificate.py`: exit `0`, `ALL_CHECKS_PASSED in 0.064s`, 5/5 negative controls passed (including NC1 rejecting $\theta = 11/49$, just $1/441$ above $2/9$, with exact margin $-1/98$).
 - Verified `python3 -O -I -B verify_certificate.py`: rejected with exit code `2`.
 - Captured exact stdout to `check_output.txt`.
+
+## 4. Revision for Collaborator Review #7218 (2026-12-25)
+- **Objection resolved:** In Section 4, Proposition 2, step 1, the naive $\ell^1$ odd-reflection frame error $r\sqrt{L}$ only closed for $L \le \beta_W^{1/5}$ (at $L = \beta_W^{2/9}$, $r\sqrt{L} = \beta_W^{-7/18} \gg L^{-2} = \beta_W^{-8/18}$, margin $-1/9$).
+- **Resolution (Route (a), keeping $\theta = 2/9$):**
+  1. Derived and verified over $\mathbb{Q}$ the exact site-reflection identity $\theta_1(Q_{(x,12)}^{(0)}) = W_{(y,e_1)}^{-1}(Q_{(y,12)}^{(0)})^{-1} W_{(y,e_1)}$ ($y = \theta_1 x - e_1$) and linear-in-$\tilde{F}_{p'}$ rewrite $\mathcal{E}_{\mathrm{refl}}(c) = \sum_{y,d} \tilde{\Psi}_y^d \tilde{F}_{(y,12)}^d$ with $\|\tilde{\Psi}_y^d\|_{2p} \le C_p r L^{-7/2}$.
+  2. Applied Second-Stage Local IBP in the reverse-order local tree at scale $M_0 = \lfloor \beta_W^{1/7} \rfloor$, obtaining $\|\mathcal{E}_{\mathrm{refl}}(c)\|_p \le C_p(r L^{-3/4} + r^{11/7} L^{1/2} + r^{3/2} L^{-1/2} + r^2) \le C_p L^{-2}(L/N)^{9/4}$ for all $8 \le L \le N = \lfloor \beta_W^{2/9} \rfloor$ (exact rational margins $4/9$, $29/63$, $5/6$, $10/9$, all $> 0$).
+  3. Explicitly checked the third-difference derivative error $\|D_g^a Y - \langle dg, f \rangle\|_{p/2} \le C_p r L^{-2} \le C_p L^{-4}$ (margin $1/9 > 0$) and exact orthogonal re-rooting $\operatorname{Ad}(U_{[0\to h e_1]}) \in SO(3)$ along the first axis $e_1$.
+- **Updated verification:** Added check 4b (exact odd-reflection identity on 54 sites $\times$ 3 colors), expanded the exponent certificate from 15/15 to 20/20 terms (all margins $\ge 0$), and added NC6 (confirming naive $r\sqrt{L}$ fails at $\theta = 2/9$ with margin $-1/9$ and closes only at $\theta \le 1/5$).
+- **Re-verified:** `python3 -I -B verify_certificate.py` exited `0` (`ALL_CHECKS_PASSED in 0.253s`); `python3 -O -I -B verify_certificate.py` exited `2`.
