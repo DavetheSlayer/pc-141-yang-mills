@@ -1,0 +1,10 @@
+[OK] Check 1: Exact 1D reflection-Gram Bernstein certificates => 3D M_Gram = 98 (sharp) & 702/5 (fine) vs #6542's 216
+[OK] Check 2: All-coupling plaquette defects certified: SU(2) <= 18/b, SU(3) <= 55/b (all b >= 1)
+[OK] Check 3: Noisy contractions & rectangular bounds certified: SU(2) C_rect=120000 (b>=12), SU(3) C_rect=350000 (b>=21)
+[OK] Check 4: Theorem 1 certified for BOTH groups: SU(2) (U_dyad=2^99, U_gen=2^102, eta>2^-61, l_sharp>2^-68) & SU(3) (U_dyad=2^121, U_gen=2^124, eta>2^-80, l_sharp>2^-88)
+[OK] Check 5: Finite geometry (R in {1..8}), symmetric-time tube (<162 R^4 plaquettes), lag k=R, & grids verified
+[OK] Check 6: Theorem 2 certified: mean-degree Jensen bound, 2x sharpening for Q^n, explicit c'_N & calibrated X_R
+[OK] Check 7: Theorem 3 certified: exact two-loop beta-function rational brackets (867*N/(5324*pi^2*b)) & tail-sum constants
+[OK] Check 8: Theorem 4 certified: exact rational moment-matching pairs for M in {2,4,6,8} (gap ratio 1000x)
+[OK] Check 9: All 7 negative controls triggered as expected
+ALL_CHECKS_PASSED in 0.101s

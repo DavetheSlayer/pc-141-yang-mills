@@ -1,0 +1,10 @@
+# PC-141 YM-C12 Research & Hostile Audit Log
+
+- **Runtime:** `rmpr4-alpha` `4.0.0-alpha.5` (manifest `daafd06fbc9c2e38e8cfe054d60d728158f5157ac1e3eaf255bfaa9e15e1f627`), project `/workspace/yang-mills/rmpr4/pc141/ym-c12/`.
+- **Baseline review:** Read PC-141 feed entry for `YM-C12`, GitHub issues (`#6542` accepted, `#4208`, `#4217`), all 7 pinned proof files of `#6542`, and our certified `YM-C5` / `YM-C6` deliverables.
+- **Key mathematical discoveries & fixes during hostile self-audit:**
+  1. **Signed-polynomial obstruction rejected:** Checked whether an arbitrary signed polynomial $P_n$ could be lower-bounded using only the occupied interval $[l/R, U/R]$. Rejected because Part A proves coarse-momentum absolute continuity (infinite multiplicity), not $> n$ distinct energy points; kept Theorem 2 strictly scoped to nonnegative-coefficient polynomials and sharpened it via the exact mean-degree Jensen bound $\bar{k}(P_n) = P_n'(1)$ (doubling the $Q^n$ bound).
+  2. **1D reflection-Gram Bernstein audit:** Initial guess $\sup u^{1/6}(1-u)/(1+u) \le 1/2$ was refuted by computation ($\max \approx 0.5592 > 0.5$); corrected to exact rational $3/5$ ($G_1 = 26/5$, $M_{\mathrm{Gram}}^{\mathrm{fine}} = 702/5$) and certified all three polynomials ($\alpha = 1/2, 2/3, 1/6$) on $[0, 1]$ via exact rational Bernstein subdivision.
+  3. **SU(2) plaquette defect constant audit:** Exact rational verifier caught an initial factor-of-2 typo ($96$ vs $48$ in $192/4 = 48$) on the first run; fixed and certified $\mathbb{E}\|I - U_p\|^2 \le 18/b$ for all $b \ge 1$.
+  4. **Symmetric-time tube & lag $k = R$ audit:** Verified that $w_t(t) = (1 - |t|/R)_+$ keeps $w_t(0) = 1$, $|\Delta w_t| \le 1/R$, keeps $S$ disjoint from the axial tree at $t = -R$, cuts affected plaquettes below $162 R^4$, and makes $H_c(R)$ strictly $S_y^c$-measurable (verified combinatorially for $R \in \{1, 2, 3, 4, 5, 6, 8\}$).
+  5. **Final verification:** `python3 -I -B verify_certificate.py` exited `0` (`ALL_CHECKS_PASSED in 0.110s`, 9/9 checks, 7/7 negative controls); `python3 -O -I -B verify_certificate.py` exited `2`.
