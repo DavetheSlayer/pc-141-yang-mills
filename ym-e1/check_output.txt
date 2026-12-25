@@ -1,0 +1,6 @@
+[OK] Check 1: Theorem 1 certified: alpha(b) in [3/4, 6/5]*(1+b)^(-3/2), J(u) in [2^-29, 652], Tr(T) in [e^(-26V), e^(18V)], P_n <= e^(55 nV)
+[OK] Check 2: Theorem 2 certified: M_0(b) <= 790 + 4*log^+(1/b) (small-b < 595, large-b < 790, cross < 7/10; 16.46x sharper than #6454's 13000)
+[OK] Check 3: Theorem 3 certified: sharp E_n >= 2e^(-nm)/(1+e^(-nm))^2, H(P_n) readout, schedule 18V + 791 (vs #6454's 64V + 13001)
+[OK] Check 4: Theorem 4 certified: dyadic rho=2 (ALL L>=4) M=(10,27,87); 3/2-step (L>=50) M=(14,42,121); P=19/20 gap >= 1/(30n) (4.27x #4770)
+[OK] Check 5: All 7/7 negative controls triggered as expected
+ALL_CHECKS_PASSED in 8ms
