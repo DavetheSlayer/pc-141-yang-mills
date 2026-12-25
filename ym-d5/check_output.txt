@@ -1,0 +1,14 @@
+PASS [Check 1 / Theorem 1]: 4095 subsets, max cut=8, 66 two-tree splits (36/24/6), S_k >= 11/4 (vs #4794: 58/27), L^{r<11/8} (vs 21/20).
+  [Detail] var_A: opt=300, (0,3,5)=121962241/405000, (0,2,3)=622262/2025, #6872=3350/9
+  [Detail] var_tot: opt=1249/4, (0,3,5)=126923491/405000, (0,2,3)=2588273/8100, #6872=13841/36
+PASS [Check 2 / Theorem 2]: Optimal readout (var 1249/4 vs 13841/36), 2/5-adic obstruction on C_{3/5}, sharp lattice dirs, exact 13-dir deg-7 cubature (20/20 monomials).
+PASS [Check 3 / Theorem 3]: Exact symbolic probe norm = 28 (attained; diag=28, off-diag=24; L(D)H=14 vs #6872: 486 and 54).
+  [Detail] Window [1/4,3/4] (d=4): signal/A=1903241728/3101364196875, eps_max=3717269/101326481
+  [Detail] Window [1/3,2/3] (d=6): signal/A=11723071/52870250496, eps_max=11723071/1973150015
+  [Detail] Window [1/10,1/2] (d=2): signal/A=46793/3888000, eps_max=46793/864457
+PASS [Check 4 / Theorem 4]: Exact Pell-Lucas ||T_k(2t-1)||_1 = T_k(3) < 6^k (k<=14) & 3 exact Bernstein-certified 3-scale window bounds.
+PASS [Check 5 / Negative Controls]: 8/8 genuine hypothesis-perturbation negative controls triggered as expected.
+ALL_CHECKS_PASSED (elapsed_ms=1290)
+
+# -O rejection check: exit_code=2
+ERROR: verify_certificate.py must not be run with -O / -OO.
