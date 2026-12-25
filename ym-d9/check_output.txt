@@ -1,0 +1,26 @@
+PC-141 / YM-D9 Exact-Rational Certificate Verifier
+==================================================
+[T1] Exact pi-free 4D spherical-average reduction & C_ref enclosure (N=5000, pure Fraction)
+  A_4(r) = (1+r^2)/(1-r^2)^5 verified by exact residue series at 6 rational points
+  K_4(rho,sigma) symmetric numerator & polynomial envelope [1+6p+20p^2, 1+6p+26p^2] verified
+  Exact radial identity J_2 = 3*J_1 - 9/4 verified
+  J_1 in [1.13843435, 1.13848435]
+  J_2 in [1.16530306, 1.16545306]
+  E_chi[|x|^2] in [1.4393763e-03, 1.4396249e-03]
+  C_ref in [6.9658051e-15, 6.9664888e-15] (rel width 9.815e-05)
+  Tightening vs #4872 [6.9377701e-15, 9.2811166e-15]: 3427.8x
+[T2] 4D periodic-torus Dobrushin uniqueness & multi-root separation on T_N^4
+  4D link-incidence degree (N=4,6,8,10): 18 (exact)
+  Subcritical beta=1/19: alpha < 18/19 < 1
+  At L=5, K=4, beta=1/20: d_link >= 1717, |F_K| <= 1.824e-53 < C_ref*(1/100)^4
+[T3] Exact 4-point Law of Total Cumulants, Gaussian-mixture obstruction & de-mixing identity
+  Gaussian mixture (c in {1,3}): k4(S) = 31/24 > 0, k4(T^0)=k4(T^1)=0, Delta_4(S) = 0
+  3-component mixed test: Delta_4(S) = 61/330 == E_rho[k4(T^xi)], prob_lb = 61/210 <= 5/6
+[T4] Exact O(4) exterior-square classification & 2-loop asymptotic freedom
+  Universal odd-order vanishing (n=3,5 non-collinear): det(R)=-1 => tr(Lambda^2 R)=0
+  Planar square (h=0): kappa_4^tree = 27/4 > 0
+  Regular tetrahedron (h=1): exact blind spot, all 3 cycle traces = 0, kappa_4^tree = 0
+  Deformed tetrahedron: h=1/3 -> 1.26687e-05 > 0; h=1/2 -> -1.07687e-06 < 0; h=2 -> -4.94058e-09 < 0
+  Universal 2-loop AF ratio B_1/B_0^2 = 51/121 verified for SU(2)..SU(5)
+[NC] Negative controls passed: 8/8 (NC1_wrong_A4_residue, NC2_wrong_K4_numerator, NC3_wrong_J2_identity, NC4_dobrushin_supercritical_beta, NC5_dobrushin_wrong_degree, NC6_gaussian_mixture_obstruction, NC7_broken_demixing_partial_subtraction, NC8_false_universal_positivity_k4_tree)
+VERDICT: ALL_CHECKS_PASSED (pure exact rationals, elapsed=0.735s)
