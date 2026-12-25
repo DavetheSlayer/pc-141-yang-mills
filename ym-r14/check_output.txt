@@ -1,0 +1,20 @@
+=== PC-141 / YM-R14 Tier-C & Lattice-Equilibrium Verification Certificate ===
+Source audited: Bringmann-Cao-Hairer-Zhao, arXiv:2611.03640v1 (2 Nov 2026)
+Builds on: PC-141 accepted issue #4878 (Tier A/B + F1-F8)
+[PASS] Suite 1 (Theorem 1: SU(2)/SU(3) Mehler trace cancellation & decay mechanism): 24 exact checks
+[PASS] Suite 2 (Theorem 2: Sec 8.5 covariant LWP polytope & d=2,3,4 scaling):        9 exact checks
+[PASS] Suite 3 (Theorem 3: SU(2) 2D lattice YMH DeTurck-Langevin & O(eps^2) BCH):    20 exact checks
+[PASS] Suite 4 (Theorem 4: Harris-Hairer-Mattingly contraction & moment transfer):   6 exact checks
+[CAUGHT] NC1: F_X sign flip breaks negative Mehler trace
+[CAUGHT] NC2: Dropping Case 2 leaves tau^-1 singularity (>1000x blowup at u=1.0001)
+[CAUGHT] NC3: Abelian U(1) has ad_X = 0 and zero Nielsen-Olesen decay
+[CAUGHT] NC4: gamma0 = 2 violates LWP self-map polytope
+[CAUGHT] NC5: 2*lam1 >= lam2 (varkappa=1/2) violates Term 2 self-map closure
+[CAUGHT] NC6: d = 4 collapses parabolic subcriticality margin (4-d)/2 to 0
+[CAUGHT] NC7: Reversed gauge-action order breaks exact SU(2) lattice invariance
+[CAUGHT] NC8: Non-gauge-invariant observable has V_omega H != 0 on unquotiented M_N
+[CAUGHT] NC9: R <= 2K/(1-gamma) yields gamma0 >= 1 and breaks contraction
+[CAUGHT] NC10: alpha = 0 (no small-set minorization) yields bar_alpha >= 1
+[PASS] Negative controls: 10/10 caught
+Summary: 59 exact positive checks + 10 negative controls passed in 0.0644s
+ALL_CHECKS_PASSED
