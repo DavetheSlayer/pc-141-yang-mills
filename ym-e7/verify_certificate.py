@@ -335,7 +335,16 @@ def verify_theorem_2():
 
     # Universal upper bound: K_p = 2*cos^2(pi/(2p)) + 2*p^2*sin^2(pi/(2p)) < 2 + pi^2/2 < 7
     # Since sin(x) < x for x > 0 and cos^2(x) < 1, K_p < 2 + 2*p^2*(pi/(2p))^2 = 2 + pi^2/2
-    assert Fraction(2) + (pi_hi ** 2) / 2 < Fraction(7)
+    K_inf_lo = Fraction(2) + (pi_lo ** 2) / 2
+    K_inf_hi = Fraction(2) + (pi_hi ** 2) / 2
+    assert K_inf_hi < Fraction(7)
+
+    # Exact asymptotic improvement constant: 2 / (1 + sqrt(2 + pi^2/2))^2 ~ 0.1514967...
+    rtK_inf_lo, _ = isqrt_rat_bounds(K_inf_lo)
+    _, rtK_inf_hi = isqrt_rat_bounds(K_inf_hi)
+    asymp_lo = Fraction(2) / ((1 + rtK_inf_hi) ** 2)
+    asymp_hi = Fraction(2) / ((1 + rtK_inf_lo) ** 2)
+    assert Fraction(15149, 100000) < asymp_lo <= asymp_hi < Fraction(15150, 100000)
 
     # Certified improvement ratios c_p^sharp / c_p^#6471 = (1 + sqrt(2)*p)^2 / (1 + sqrt(K_p))^2
     min_ratios = {
@@ -641,8 +650,44 @@ def verify_negative_controls():
     if not ((s_t / 2 + r_t * A_t / J_bad) / (Fraction(1) - Fraction(1, J_bad)) <= s_t):
         triggered += 1
 
-    assert triggered == 8, f"Expected 8/8 negative controls triggered, got {triggered}/8"
-    return f"NEGATIVE_CONTROLS_OK ({triggered}/8)"
+    # NC9: Regime 1 (|H| = 2) counterexample to unguarded g/9 level count:
+    # g = 1/2, q_1 = q_3 = eps = 1/10000, 4*q_2 = -log(1 - g/20) = log(40/39).
+    # Then d_3 = 1 - exp(-8*eps) -> 0 while d_1 = d_2 = 1 - (39/40)*exp(-4*eps) in (g/20, g/19) < g/9,
+    # so all 8 sectors (not 2) lie strictly below g/9 even though d_1/g, d_2/g > 1/21 stay bounded away from 0.
+    g_ce = Fraction(1, 2)
+    eps_ce = Fraction(1, 10000)
+    e4_lo, e4_hi = exp_rational_bounds(4 * eps_ce, 16)
+    e8_lo, e8_hi = exp_rational_bounds(8 * eps_ce, 16)
+    d3_r1_hi = Fraction(1) - Fraction(1) / e8_hi
+    d12_r1_lo = Fraction(1) - Fraction(39, 40) / e4_lo
+    d12_r1_hi = Fraction(1) - Fraction(39, 40) / e4_hi
+    if (d3_r1_hi < g_ce / 500) and (d12_r1_lo > g_ce / 21) and (d12_r1_hi < g_ce / 9):
+        triggered += 1
+
+    # NC10: Regime 2 (|H| = 4) counterexample to unguarded g/9 level count:
+    # g = 1/2, q_1 = q_2 = eps = 1/10000, 2*q_3 = -log(1 - g/20) = log(40/39).
+    # Then d_2 = 1 - exp(-8*eps) -> 0 while d_1 = d_3 = 1 - (39/40)*exp(-6*eps) in (g/20, g/19) < g/9,
+    # so all 8 sectors (not 4) lie strictly below g/9 even though d_1/g, d_3/g > 1/21 stay bounded away from 0.
+    e6_lo, e6_hi = exp_rational_bounds(6 * eps_ce, 16)
+    d2_r2_hi = Fraction(1) - Fraction(1) / e8_hi
+    d13_r2_lo = Fraction(1) - Fraction(39, 40) / e6_lo
+    d13_r2_hi = Fraction(1) - Fraction(39, 40) / e6_hi
+    if (d2_r2_hi < g_ce / 500) and (d13_r2_lo > g_ce / 21) and (d13_r2_hi < g_ce / 9):
+        triggered += 1
+
+    # NC11: Erroneous Theorem 2A asymptotic factor 2 / (2 + pi^2/2) ~ 0.288 (omitting '1 +' in denominator)
+    # fails to match the true asymptotic factor 2 / (1 + sqrt(2 + pi^2/2))^2 < 0.1515.
+    pi_lo, pi_hi = pi_bounds()
+    K_inf_lo = Fraction(2) + (pi_lo ** 2) / 2
+    K_inf_hi = Fraction(2) + (pi_hi ** 2) / 2
+    rtK_inf_lo, _ = isqrt_rat_bounds(K_inf_lo)
+    true_asymp_hi = Fraction(2) / ((1 + rtK_inf_lo) ** 2)
+    wrong_asymp_lo = Fraction(2) / K_inf_hi
+    if wrong_asymp_lo > Fraction(28, 100) and true_asymp_hi < Fraction(15150, 100000):
+        triggered += 1
+
+    assert triggered == 11, f"Expected 11/11 negative controls triggered, got {triggered}/11"
+    return f"NEGATIVE_CONTROLS_OK ({triggered}/11)"
 
 
 def main():

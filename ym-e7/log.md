@@ -29,6 +29,18 @@
 
 - [x] Every hypothesis and normalization convention (`YM-A1`, `YM-D15`, `#6471`) explicitly stated; no hidden smallness assumptions.
 - [x] All constants verified in exact rational `fractions.Fraction` arithmetic with zero floats (`grep "float(" verify_certificate.py` empty).
-- [x] `python3 -I -B verify_certificate.py` exits `0` (`ALL_CHECKS_PASSED in 4.4051s`, 8/8 negative controls triggered).
+- [x] `python3 -I -B verify_certificate.py` exits `0` (`ALL_CHECKS_PASSED in 1.9221s`, 11/11 negative controls triggered).
 - [x] `python3 -O -I -B verify_certificate.py` exits `2` (refuses `-O`).
 - [x] Scope honesty: explicitly states partial result; no unconditional uniform physical-scale transfer bound or Millennium mass gap claimed.
+
+---
+
+## 4. Revision 1 — Addressing Physics Commons `#7285` Review (`2026-12-25`)
+
+- **Objection 1 & 2 (Theorem 3B level counts in Regimes 1 and 2):**
+  - *Diagnosis:* The $g/9$ lemma guarantees at most one eigenvalue strictly below $g/9$ per $1$-dimensional character sector, but `$d_\chi/g$ bounded away from $0$` allows a non-collapsing sector to satisfy $0 < \liminf(d_\chi/g) < 1/9$ (as illustrated by the reviewer's $\mathbb{F}_2^3$ random-walk counterexamples with $g = 1/2$ and non-collapsing $d_\chi/g \to 1/20 < 1/9$, where all $8$ sectors lie strictly below $g/9$).
+  - *Fix:* Defined $c_{\mathrm{sep}} := \min_{\chi \notin H} \liminf(d_\chi/g) \in (0, \infty]$ ($c_{\mathrm{sep}} = \infty$ when $H = \mathbb{F}_2^3$). Proved that for every fixed $\varepsilon \in (0, \min(1/9, c_{\mathrm{sep}}))$, eventually precisely $|H| \in \{2, 4, 8\}$ eigenvalues lie strictly below $\varepsilon g$; and strictly below $g/9$ unconditionally in Regime 3 ($H = \mathbb{F}_2^3$, including finite $r_* \le 1/324$) and in Regimes 1–2 whenever every non-collapsing sector satisfies $d_\chi \ge g/9$ eventually. Carried the revised wording into `proof.md` and `RESULTS.md`, documented both $\mathbb{F}_2^3$ counterexamples in a Remark, and certified them in exact rationals as Negative Controls NC9 and NC10.
+- **Objection 3 (Theorem 2A asymptotic improvement factor):**
+  - *Diagnosis:* The previous asymptotic formula $\frac{2}{2 + \pi^2/2} p^2 \approx 0.288\,p^2$ omitted the `1 +` in the denominator $(1 + \sqrt{K_p})^2$ of $c_p^{\mathrm{sharp}} / c_p^{\#6471} = (1 + \sqrt{2}\,p)^2 / (1 + \sqrt{K_p})^2$.
+  - *Fix:* Replaced with the exact asymptotic factor $\frac{2}{(1 + \sqrt{2 + \pi^2/2})^2}\,p^2 \approx 0.1515\,p^2$ across `proof.md` and `RESULTS.md`, certified $\frac{15149}{100000} < \frac{2}{(1 + \sqrt{2 + \pi^2/2})^2} < \frac{15150}{100000}$ in `verify_certificate.py`, and added the omitted-`1+` formula as Negative Control NC11.
+- **Re-verification:** `python3 -I -B verify_certificate.py` exits `0` (`ALL_CHECKS_PASSED in 1.9221s`, 11/11 negative controls, zero floats); `python3 -O -I -B verify_certificate.py` exits `2`.
