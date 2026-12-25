@@ -1,0 +1,32 @@
+[INIT] Certified pi = [3.1415926535, 3.1415926536]
+
+=== SUITE 1: Theorem 1 (20-Channel Spectral Gap & d=0 vs d->+inf Dichotomy) ===
+  [PASS] Exact cubic crossover: P(1/2) = 5/8 > 0, P(s) <= -71/64 < 0 on (0, 1/4]
+  [PASS] N=64: lambda_2(64, 0)=[0.000108, 0.000109], lambda_2(64, +inf)=[0.134541, 0.134542], lift over eq.(143)=[1243.1, 1243.2]x
+  [PASS] N=2..64 monotonicity & dichotomy: lambda_2(N, +inf) increases from [0.077550, 0.077551] toward 3/(4*pi^(3/2))=[0.134690, 0.134691]
+  [PASS] Uniform Lemma 18(3) bounds: |v_L|^2 >= 144/2953, v_*^T(d_b M_+)v_* >= [0.080454, 0.080455] > 2/25
+
+=== SUITE 2: Theorem 2 (Excited Bound-State Ratio & Lattice Dispersion Ratio) ===
+  [PASS] R_ex(2) = 1/25, strictly decreasing; N=64: N^8*R_ex=[16.48636, 16.48637] vs pi^8/576=[16.47314, 16.47315]
+  [PASS] Exact kappa(N) derivative identities verified; N=2: [1.311111, 1.311112] < kappa(2)=[1.315190, 1.315191] < [1.333333, 1.333334]
+
+=== SUITE 3: Theorem 3 (SU(N_c) Free Gap, Exact Z_3 Lemma & Continuum Collapse) ===
+  [PASS] Exact Z_3 norm identity, strict Jensen -S'(theta)/R > 0, and r_3(R, theta) < r_3(R, 0) certified
+  [PASS] SU(3) f_2(+inf) = sqrt(5)/256 = [0.00873464, 0.00873465]; SU(3)/SU(2) limit ratio = 27/32; collapse ratio = 27/16
+
+=== SUITE 4: Theorem 4 (Independent Exact Audit of Misumi Table I f_N(+inf)) ===
+  [PASS] All 7 entries of Misumi Table I f_N(+inf) (N=2,3,4,6,8,12,16) certified to all 8 printed digits
+
+=== SUITE 5: Negative Controls (NC1-NC10) ===
+  [PASS] NC1: Claiming e_mix < e_sym2 at N=2 is falsified (e_sym2 = 4*sqrt(5)*gamma_2 < e_mix)
+  [PASS] NC2: Claiming lambda_2(N, 0) >= 1/100 is falsified at N=64 (lambda_2(64,0)=[0.000108, 0.000109])
+  [PASS] NC3: Claiming Misumi eq.(143) >= 1/1000 is falsified at N=64 (eq143=[0.000108, 0.000109])
+  [PASS] NC4: Claiming R_ex(N) > 1/25 is falsified (sharp maximum R_ex(2) = 1/25)
+  [PASS] NC5: Claiming kappa(2) > 1 + (2/3) s_2 is falsified
+  [PASS] NC6: Claiming kappa(2) < 1 + (2/3) s_2 - (4/45) s_2^2 is falsified
+  [PASS] NC7: Claiming r_3(2, pi/3) >= r_3(2, 0) is falsified ([0.46356, 0.46357] < 1/2 < [0.86416, 0.86417])
+  [PASS] NC8: Claiming S(pi/6) >= S(0) at R=1 is falsified
+  [PASS] NC9: Claiming SU(3) collapse exponent < SU(2) is falsified (99/8 > 22/3)
+  [PASS] NC10: Claiming f_inf^{(3)}(+inf) == f_inf^{(2)}(+inf) is falsified (exact ratio 27/32)
+
+ALL_CHECKS_PASSED (5 suites, 10/10 negative controls, elapsed 0.3448s)
