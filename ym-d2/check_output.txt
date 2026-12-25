@@ -1,0 +1,21 @@
+[Theorem 1] One-loop A^4 & A^2 counterterms, cutoff phase diagram, universal eta threshold...
+  [PASS] Theorem 1 verified.
+[Theorem 2] Constant-background Gram envelope & axial-gauge Young stability...
+  [PASS] Theorem 2 verified.
+[Theorem 3] Truncated gauge defect & exact finite-cutoff BRST/Slavnov identity...
+  [PASS] Theorem 3 verified.
+[Theorem 4] Exact pi-free 4D SU(2) 2-loop RG, Cauchy rate & Lemma II.1 suppression...
+  [PASS] Theorem 4 verified.
+[Theorem 5] Gauge-invariant comparison: Wilson plaquette & T^4 Wilson loops...
+  [PASS] Theorem 5 verified.
+[Negative Controls] Running 8 hypothesis-perturbation checks...
+  [PASS] NC1: Dropping ghost graph G4 breaks Ward cancellation (+3/2 != 0).
+  [PASS] NC2: Heat-kernel cutoff in Feynman gauge is destabilizing (243/256 < 1).
+  [PASS] NC3: Plateau h=3/4 > kappa_*(0)=2/3 gives W(0,3/4) = -81/128 < 0.
+  [PASS] NC4: Abelian flat cone has V_YM(B)=0 despite |B|=1000 (F4 alone fails confinement).
+  [PASS] NC5: Linearized gauge transform lin1 has Theta(1) defect (>50) at s=1000.
+  [PASS] NC6: Cutoff kappa(3)=1/2 produces nonzero tree BRST defect (+9 != 0).
+  [PASS] NC7: Unrenormalized O(x_i) scale sum fails Cauchy convergence (tail [500,2000] > 0.12).
+  [PASS] NC8: Open gauge-variant path breaks zeta-independence (1/6 != 5/36).
+
+ALL_CHECKS_PASSED (5 theorems, 8 negative controls, exact Fraction arithmetic, 0.264s)
