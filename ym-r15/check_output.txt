@@ -1,0 +1,22 @@
+[Suite 1] Theorem 1: All-coupling Bessel ratio, plaquette & vortex free-energy bounds
+  - Exact algebraic identity verified: numerator of Q(1 - 3/(2x+6)) = 27x + 54 > 0 for all x > 0.
+  - Exact Bessel ratio I_2(12b)/I_1(12b) certified at 8 couplings b in [1/1000, 10].
+[Suite 2] Theorem 2: Percolation bound, minimal closed surface, Kotecky-Preiss & Z_2^2 sectors
+  - Percolation constants: (19/18)^2 = 361/324 < 9/8; 19*(19/18)^18 = 50.282091 < 51.
+  - Exhaustive check on (Z/2Z)^2: no closed subset of size 1, 2, 3; size 4 is closed (all edge mult = 2).
+  - Kotecky-Preiss certified: LHS = 63/512 < alpha = 1/4; 612*b <= 153/250 < 1 for b <= 1/1000.
+  - Exact Z_2^2 orthogonal projection & Fourier cancellation identities verified.
+[Suite 3] Theorem 3: Exact rational free-gap envelope, no-go theorem & crossover exponents
+  - Exact polynomial certificates: Q_lo(u) >= 41/72 > 0, Q_hi(u) >= 5371/10080 > 1/2 on [0, 5/8].
+  - Exact rational brackets: omega_0(N) > 3/N (N >= 5), omega_0(N) < 355/(113 N) (N >= 2).
+  - Exact SU(2) 2-loop exponents: 1/(4 b_0) = (6/11) pi^2, b_1/(2 b_0^2) = 51/121.
+[Suite 4] Theorem 4: Discrete-to-continuum YM-A7 spectral-rate transfer checks
+  - Discrete-time step enclosure tau - a < floor(tau/a)*a <= tau and spectral gap inequalities verified.
+[Suite 5] Negative Controls (6 independent falsification checks)
+  - NC1 PASS: false tighter lower bound 1 - (11/12)t^2 rejected (P_bad1(1/100) < 0).
+  - NC2 PASS: false tighter upper bound 1 - t^2 + (4/5)t^4 rejected (P_bad2(1/100) < 0).
+  - NC3 PASS: b = 1/100 outside certified Kotecky-Preiss radius rejected (153*b = 153/100 > 1/4).
+  - NC4 PASS: 2-plaquette subset on (Z/2Z)^2 rejected as non-closed (4 unmatched links).
+  - NC5 PASS: false Bessel upper bound 1 - 3/(2x) at x = 1 rejected.
+  - NC6 PASS: free-gap physical mass pi/L < 1 at L = 4 refutes uniform positive gap.
+ALL_CHECKS_PASSED in 0.014s
