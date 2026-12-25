@@ -1,0 +1,12 @@
+PC-141 YM-D14 Exact-Rational Certificate Verifier
+=================================================
+Check 1 (Theorem 1a - Graded FrameBounds exponent cancellation): PASS (14460 cases)
+Check 2 (Theorem 1b - Non-perturbative rational threshold):      PASS (54 cases)
+Check 3 (Theorem 2  - Centered-trace OS Schur complement):       PASS (4 cases)
+Check 4 (Theorem 3  - Diagonal-flat E0' Taylor & centering):     PASS (25 cases)
+Check 5 (Theorem 4a - Finite-output OPE cutoff compatibility):   PASS (5 cases)
+Check 6 (Theorem 4b - Exact Casimir C_G & trajectory envelope):  PASS (14 cases)
+Negative Controls (NC1-NC8):                                     PASS (8/8 rejected as expected)
+Total positive checks: 14562
+Runtime: 615.461 ms
+ALL_CHECKS_PASSED
